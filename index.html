@@ -816,7 +816,9 @@ function drawExport(){
   if(!cross){if(vP.includes('a'))groups.push([{head:1,label:'2021 y 2025 (escala común):'},...seqLegend(v)]);
     if(vP.includes('d'))groups.push([{head:1,label:(isMoney(v)?'Variación % nominal:':v.u==='%'?'Variación en puntos porcentuales:':'Diferencia:')},...varLegend(v)]);
     if(vP.includes('d')&&$('#showX').checked&&extremes(v,ci).ok)groups.push([{head:1,label:'Cambios destacados:'},{label:'▲1–3 mayores aumentos'},{label:'▼1–3 mayores disminuciones'},{label:'! atípico (z robusta ≥ 2)'},{label:'⇄ en sentido contrario a Bogotá (trazo discontinuo)'}]);}
-  const legH=cross?52*s:legendRow(ctx,groups,M,0,iw,s,true)+8*s;const top=y+14*s,bot=yEnd-legH;
+  const legH=cross?52*s:legendRow(ctx,groups,M,0,iw,s,true)+8*s;
+  const rkBelow=mode==='pl'||mode==='tr'||(mode==='va'&&!wide&&!story),rkH=rkBelow?drawRank(ctx,v,ci,M,0,iw,s,true)+10*s:0;
+  const top=y+14*s,bot=yEnd-legH-rkH;
   if(mode==='pl'||mode==='tr'||mode==='va'){
     const panels=mode==='pl'?['a','b']:mode==='tr'?['a','b','d']:['d'];
     const stacked=!wide&&mode==='tr',vstack=story&&mode==='pl',vaS=story&&mode==='va';
@@ -845,23 +847,17 @@ function drawExport(){
       const sc=sigCounts(v,ci);let yy=top+(bot-top)*.64+30*s;const cw=iw/3;
       [[sc.up,'con aumento significativo','--d5'],[sc.down,'con disminución significativa','--d1'],[sc.ns,'sin cambio significativo','--muted']].forEach(([nn,l,c],k)=>{
         txt(ctx,String(nn),M+k*cw,yy+54*s,`600 ${Math.round(60*s)}px ${FD}`,LIGHT[c]);para(ctx,'UPL '+l,M+k*cw,yy+80*s,cw-16*s,`500 ${Math.round(15*s)}px ${FB}`,LIGHT['--ink'],18*s,2)});
-      yy+=140*s;const X=extremes(v,ci);
-      if($('#showX').checked&&X.ok){const c2=(iw-30*s)/2;
-        [['Mayores aumentos',X.up,'▲'],['Mayores disminuciones',X.down,'▼']].forEach(([h,L,b],k)=>{const sx=M+k*(c2+30*s);let y2=yy;
-          txt(ctx,h.toUpperCase(),sx,y2,`700 ${Math.round(13*s)}px ${FB}`,LIGHT['--coral']);y2+=22*s;
-          if(!L.length)txt(ctx,'Ninguna significativa',sx,y2,`italic 400 ${Math.round(14*s)}px ${FB}`,LIGHT['--muted']);
-          L.forEach((r,j)=>{if(y2>bot-4*s)return;const tg=(r.atip?' !':'')+(r.contra?' ⇄':'');txt(ctx,`${b}${j+1} ${U[r.i].n}`,sx,y2,`500 ${Math.round(15*s)}px ${FB}`,LIGHT['--ink']);txt(ctx,varTxt(v,r.x)+tg,sx+c2,y2,`600 ${Math.round(15*s)}px ${FB}`,LIGHT['--fg'],'right');y2+=21*s})})}
+      yy+=140*s;drawRank(ctx,v,ci,M,yy,iw,s,false,bot);
     }
     if(mode==='va'&&wide){// side stats
       const sx=M+pw+40*s,sw2=iw-pw-40*s;const sc=sigCounts(v,ci);let yy=top+10*s;
       [[sc.up,'UPL con aumento significativo','--d5'],[sc.down,'UPL con disminución significativa','--d1'],[sc.ns,'UPL sin cambio significativo','--muted']].forEach(([nn,l,c])=>{
         txt(ctx,String(nn),sx,yy+58*s,`600 ${Math.round(64*s)}px ${FD}`,LIGHT[c]);txt(ctx,l,sx,yy+82*s,`500 ${Math.round(16*s)}px ${FB}`,LIGHT['--ink']);yy+=118*s});
       if(sc.nd)txt(ctx,`${sc.nd} sin prueba (falta CV)`,sx,yy+10*s,`italic 400 ${Math.round(14*s)}px ${FB}`,LIGHT['--muted']);
-      const X=extremes(v,ci);if($('#showX').checked&&X.ok&&(X.up.length||X.down.length)){yy+=(sc.nd?34:14)*s;
-        [['Mayores aumentos',X.up,'▲'],['Mayores disminuciones',X.down,'▼']].forEach(([h,L,b])=>{if(!L.length)return;txt(ctx,h.toUpperCase(),sx,yy,`700 ${Math.round(12.5*s)}px ${FB}`,LIGHT['--coral']);yy+=19*s;
-          L.forEach((r,k)=>{if(yy>bot-6*s)return;const tg=(r.atip?' !':'')+(r.contra?' ⇄':'');txt(ctx,`${b}${k+1} ${U[r.i].n}`,sx,yy,`500 ${Math.round(14*s)}px ${FB}`,LIGHT['--ink']);txt(ctx,varTxt(v,r.x)+tg,sx+sw2,yy,`600 ${Math.round(14*s)}px ${FB}`,LIGHT['--fg'],'right');yy+=19*s});yy+=8*s})}
+      drawRank(ctx,v,ci,sx,yy+(sc.nd?34:16)*s,sw2,s,false,bot+legH);
     }
     legendRow(ctx,groups,M,bot+20*s,iw,s);
+    if(rkBelow)drawRank(ctx,v,ci,M,bot+legH+16*s,iw,s,false);
   }else if(mode==='sc'){
     drawScatterC(ctx,[M,top,iw,bot-top-8*s],s);
     para(ctx,`${XS.n} UPL. Correlación de Pearson r = ${nf2.format(XS.r)} (Spearman ${nf2.format(XS.rho)}): relación ${XS.str}${Math.abs(XS.r)>=.2?(XS.r>0?', directa':', inversa'):''}. Asociación entre territorios, no entre hogares.`,M,bot+18*s,iw,`500 ${Math.round(15*s)}px ${FB}`,LIGHT['--ink'],19*s,2);
@@ -879,6 +875,28 @@ function drawExport(){
   ctx.fillStyle=LIGHT['--coral'];ctx.fillRect(M,yEnd,iw,1*s);fl.forEach((l,k)=>txt(ctx,l,M,yEnd+18*s+k*15*s,`italic 400 ${Math.round(12*s)}px ${FB}`,LIGHT['--muted']));
   finishExport();
 }
+// ranking de variaciones para las imágenes exportadas; devuelve la altura usada
+function drawRank(ctx,v,ci,x,y,w,s,dry,maxY){
+  const X=extremes(v,ci);const lh=20*s,f=`500 ${Math.round(14.5*s)}px ${FB}`,fb=`600 ${Math.round(14.5*s)}px ${FB}`;
+  if(!X.ok){if(!dry)txt(ctx,'Ranking de variaciones: menos de 8 UPL con dato en ambos años.',x,y+14*s,`italic 400 ${Math.round(13*s)}px ${FB}`,LIGHT['--muted']);return 22*s}
+  const two=w>=600*s,cw=two?(w-30*s)/2:w,cols=[['Mayores aumentos',X.up,'▲'],['Mayores disminuciones',X.down,'▼']];
+  const colH=k=>22*s+Math.max(1,cols[k][1].length)*lh;
+  const extra=[...X.atip.filter(r=>!X.up.includes(r)&&!X.down.includes(r)).map(r=>`! ${U[r.i].n} ${varTxt(v,r.x)} (z ${r.rz>0?'+':''}${nf1.format(r.rz)})`),...X.contra.filter(r=>!X.up.includes(r)&&!X.down.includes(r)&&!r.atip).map(r=>`⇄ ${U[r.i].n} ${varTxt(v,r.x)}`)];
+  const atTop=[...X.up,...X.down].filter(r=>r.atip||r.contra).length;
+  const note=(extra.length?'Otras atípicas o a contracorriente: '+extra.join(' · ')+'. ':'')+(atTop||extra.length?'':'Ninguna UPL atípica frente a la mediana de cambio ('+varTxt(v,X.md)+'). ')+'! atípico (z robusta ≥ 2) · ⇄ contra Bogotá · ▨ CV > 15 %.';
+  ctx.font=`italic 400 ${Math.round(13*s)}px ${FB}`;const nl=wrap(ctx,note,w).slice(0,3);
+  const head=24*s,body=two?Math.max(colH(0),colH(1)):colH(0)+colH(1)+6*s,H=head+body+nl.length*17*s+6*s;
+  if(dry)return H;
+  ctx.fillStyle=LIGHT['--fg'];ctx.fillRect(x,y,w,1*s);
+  txt(ctx,'RANKING DE VARIACIONES',x,y+18*s,`700 ${Math.round(13.5*s)}px ${FB}`,LIGHT['--fg']);ctx.font=`700 ${Math.round(13.5*s)}px ${FB}`;
+  txt(ctx,'  ·  solo cambios significativos o sin prueba',x+ctx.measureText('RANKING DE VARIACIONES').width,y+18*s,`italic 400 ${Math.round(13*s)}px ${FB}`,LIGHT['--muted']);
+  let yy=y+head;
+  cols.forEach(([h,Lr,b],k)=>{const sx=two?x+k*(cw+30*s):x;let y2=two?yy:yy+(k?colH(0)+6*s:0);
+    txt(ctx,h.toUpperCase(),sx,y2+12*s,`700 ${Math.round(12.5*s)}px ${FB}`,LIGHT['--coral']);y2+=22*s+10*s;
+    if(!Lr.length)txt(ctx,'Ninguna UPL con cambio significativo',sx,y2,`italic 400 ${Math.round(14*s)}px ${FB}`,LIGHT['--muted']);
+    Lr.forEach((r,j)=>{if(maxY&&y2>maxY)return;const tg=(r.atip?' !':'')+(r.contra?' ⇄':'')+(r.lowp?' ▨':'');txt(ctx,`${b}${j+1}  ${U[r.i].n}`,sx,y2,f,LIGHT['--ink']);txt(ctx,varTxt(v,r.x)+tg,sx+cw,y2,fb,LIGHT['--fg'],'right');y2+=lh})});
+  yy+=body+12*s;nl.forEach((l,k)=>txt(ctx,l,x,yy+k*17*s,`italic 400 ${Math.round(13*s)}px ${FB}`,LIGHT['--muted']));
+  return H}
 function drawScatterC(ctx,box,s){
   const [bx0,by0,bw,bh]=box,ml=70*s,mb=40*s,mt=6*s,mr=10*s;const {x0,x1,y0,y1,tx,ty,P,vx,vy,mX,mY}=XS;
   const X=x=>bx0+ml+(x-x0)/(x1-x0)*(bw-ml-mr),Y=y=>by0+bh-mb-(y-y0)/(y1-y0)*(bh-mt-mb);
