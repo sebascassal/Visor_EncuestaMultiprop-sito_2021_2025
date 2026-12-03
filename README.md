@@ -8,6 +8,7 @@ Visor interactivo que compara los resultados de la **Encuesta Multipropósito (E
 
 - **723 indicadores comparables**: preguntas idénticas o recodificadas entre años, indicadores compuestos (pobreza, IPM, mercado laboral, déficit habitacional…) y 37 componentes de gasto del hogar.
 - **Planos 2021, 2025 y variación**: escala por quintiles común a los dos años; variación en puntos porcentuales (porcentajes) o en % nominal (montos), con rayado para CV > 15 % y atenuación de cambios no significativos.
+- **Números estimados**: cada porcentaje por UPL y para Bogotá se traduce en hogares, personas o viviendas (porcentaje × universo de los cuadros de salida de cada año), en el detalle, la tabla, la ficha emergente y la exportación; se puede apagar.
 - **Cruce de indicadores**: dispersión y mapa bivariado por terciles, con correlaciones de Pearson y Spearman y cuadrantes frente a Bogotá.
 - **Fichas de localidad 2025** (SDP) enlazadas desde cada UPL.
 - **Exportación PNG** en 16:9, 4:5 o 1:1, fondo claro u oscuro, con título, unidades, escala, valor de Bogotá, fuente y notas de lectura.
@@ -47,6 +48,7 @@ Los scripts de `scripts/` documentan cómo se construyeron los datos a partir de
 4. `adic.py`: carga los indicadores compuestos y variables adicionales → `adic.pkl`.
 5. `prep.py`: arma las series por UPL y Bogotá con sus CV → `viz/vars.json`.
 6. `finalize.py`: limpia nombres de tema y escribe `data.json` y `meta.js`.
+6b. `addN.py`: añade a `data.json` el universo N de cada porcentaje (por UPL y Bogotá, 2021 y 2025), calculado como total ÷ (porcentaje ÷ 100) en los cuadros de salida, y la unidad (personas, hogares o viviendas).
 7. `mkxlsx.py`: genera el inventario y mapeo de comparabilidad en Excel.
 
 Los límites de las UPL se descargaron de Datos Abiertos Bogotá, se simplificaron (Douglas–Peucker) y se codificaron en deltas; las fichas se rasterizaron desde el PDF de SDP con `pdftoppm -r 90`. Esos dos pasos se hicieron con comandos puntuales y su resultado está en `src/meta.js` y `fichas/`.
@@ -97,3 +99,7 @@ La **tasa de desempleo de 2021** no se publica por UPL; se deriva como 1 − TO/
 
 ### 9. Cruce de indicadores
 El cruce compara promedios de UPL, es decir, es un análisis ecológico. Una correlación alta indica que las UPL con más X tienden a tener más (o menos) Y, pero **no que los mismos hogares o personas tengan ambas condiciones**; para eso se necesitan los microdatos. El mapa bivariado clasifica cada indicador en terciles de las UPL, y los cuadrantes comparan cada UPL con el valor de Bogotá. Con 33 observaciones, la correlación es sensible a valores extremos como Sumapaz: conviene leer también la de Spearman.
+
+### 10. Números estimados
+Cada porcentaje se acompaña del número de hogares, personas o viviendas al que equivale. El total de cada UPL (el universo) sale de los mismos cuadros de salida de cada año: N = total expandido ÷ (porcentaje ÷ 100), tomado de la categoría con mayor porcentaje para minimizar el redondeo. El número mostrado es **porcentaje × N ÷ 100** y se recalcula en cada consulta, para la categoría, la UPL y el año elegidos. Al venir de cifras expandidas, el número hereda el CV del porcentaje: si la cifra está rayada, el número también es poco preciso. La diferencia de números combina el cambio en el porcentaje y el crecimiento de la población, así que puede subir aunque el porcentaje baje. Los totales de 2025 son provisionales. La tasa de desempleo de 2021 no tiene número porque se deriva (§8), y en las variables laborales el universo es la población en edad de trabajar o la fuerza de trabajo, según el indicador.
+

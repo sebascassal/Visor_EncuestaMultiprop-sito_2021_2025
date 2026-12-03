@@ -118,8 +118,8 @@ function render(){
   if(tot&&low/tot>.5)chips.push(`<span class="chip warn">${Math.round(100*low/tot)} % de las cifras con CV &gt; 15 %: leer con cautela</span>`);
   $('#indChips').innerHTML=chips.join('');$('#indNote').textContent=notes(v);
   const B=v.bog[ci];
-  const bf=(x,cv)=>`<strong>${fmt(v,x)}</strong><span>Bogotá${cv?'<br><i>CV '+nf1.format(cv)+' %</i>':''}</span>`;
-  $('#bog21').innerHTML=bf(B[0],B[1]);$('#bog25').innerHTML=bf(B[2],B[3]);
+  const bf=(x,cv,n)=>`<strong>${fmt(v,x)}</strong><span>Bogotá${cv?'<br><i>CV '+nf1.format(cv)+' %</i>':''}${n!=null?`<br><i>≈ ${fmtNs(n)} ${unoun(v)}</i>`:''}</span>`;
+  $('#bog21').innerHTML=bf(B[0],B[1],hasN(v)?cntB(v,ci,21):null);$('#bog25').innerHTML=bf(B[2],B[3],hasN(v)?cntB(v,ci,25):null);
   computeBreaks(v,ci);
   const hatch=$('#hatch').checked,labels=labMode()!=='no';
   ['#m21','#m25','#mvar','#mbv'].forEach(id=>$(id).dataset.lab=labMode()==='num'?'num':'nm');
@@ -154,31 +154,45 @@ function render(){
 function renderTable(){
   const v=V[st.vi],ci=st.ci;
   const rows=U.map((u,i)=>{const c=cell(v,ci,i);return {i,u,c,ch:change(v,c)}});
-  const key={num:r=>unum(r.u),name:r=>r.u.n,a:r=>r.c.a??-Infinity,b:r=>r.c.b??-Infinity,chg:r=>r.ch?(v.u==='prom'&&isMoney(v)?r.ch.rel:r.ch.d):-Infinity}[st.sort];
+  const key={na:r=>cntU(v,ci,r.i,21)??-Infinity,nb:r=>cntU(v,ci,r.i,25)??-Infinity,num:r=>unum(r.u),name:r=>r.u.n,a:r=>r.c.a??-Infinity,b:r=>r.c.b??-Infinity,chg:r=>r.ch?(v.u==='prom'&&isMoney(v)?r.ch.rel:r.ch.d):-Infinity}[st.sort];
   rows.sort((x,y)=>{const a=key(x),b=key(y);return (typeof a==='string'?a.localeCompare(b,'es'):a-b)*st.dir});
   const ar=k=>st.sort===k?(st.dir>0?' ▲':' ▼'):'';
-  $('#tbl thead').innerHTML=`<tr><th data-k="num">Nº${ar('num')}</th><th data-k="name">UPL${ar('name')}</th><th data-k="a">2021${ar('a')}</th><th>CV</th><th data-k="b">2025${ar('b')}</th><th>CV</th><th data-k="chg">Cambio${ar('chg')}</th><th>Prueba</th></tr>`;
+  $('#tbl thead').innerHTML=`<tr><th data-k="num">Nº${ar('num')}</th><th data-k="name">UPL${ar('name')}</th><th data-k="a">2021${ar('a')}</th><th>CV</th><th data-k="b">2025${ar('b')}</th><th>CV</th><th data-k="chg">Cambio${ar('chg')}</th><th>Prueba</th>${hasN(v)?`<th data-k="na" title="Número estimado de ${unoun(v)} 2021">N.º 2021${ar('na')}</th><th data-k="nb" title="Número estimado de ${unoun(v)} 2025">N.º 2025${ar('nb')}</th><th>Dif. N.º</th>`:''}</tr>`;
   $('#tbl tbody').innerHTML=rows.map(r=>{const cvs=x=>x==null?'–':`<span class="${x>15?'lp':''}">${nf1.format(x)}</span>`;
-    return `<tr data-i="${r.i}" class="${st.sel===r.i?'on':''}"><td><span class="num-b">${unum(r.u)}</span></td><td>${r.u.n}${CAUTION.has(r.u.code)?' *':''}</td><td>${fmt(v,r.c.a)}</td><td>${cvs(r.c.a!=null?r.c.ca:null)}</td><td>${fmt(v,r.c.b)}</td><td>${cvs(r.c.b!=null?r.c.cb:null)}</td><td>${chgTxt(v,r.ch)}</td><td>${r.ch?`<span class="sig ${r.ch.sig==='nd'?'ns':r.ch.sig}">${{up:'↑',down:'↓',ns:'=',nd:'·'}[r.ch.sig]}</span>`:''}</td></tr>`}).join('');
+    return `<tr data-i="${r.i}" class="${st.sel===r.i?'on':''}"><td><span class="num-b">${unum(r.u)}</span></td><td>${r.u.n}${CAUTION.has(r.u.code)?' *':''}</td><td>${fmt(v,r.c.a)}</td><td>${cvs(r.c.a!=null?r.c.ca:null)}</td><td>${fmt(v,r.c.b)}</td><td>${cvs(r.c.b!=null?r.c.cb:null)}</td><td>${chgTxt(v,r.ch)}</td><td>${r.ch?`<span class="sig ${r.ch.sig==='nd'?'ns':r.ch.sig}">${{up:'↑',down:'↓',ns:'=',nd:'·'}[r.ch.sig]}</span>`:''}</td>${hasN(v)?`<td>${fmtN(cntU(v,ci,r.i,21))}</td><td>${fmtN(cntU(v,ci,r.i,25))}</td><td>${fmtD(dN(cntU(v,ci,r.i,21),cntU(v,ci,r.i,25)))}</td>`:''}</tr>`}).join('');
 }
 function renderDetail(){
   const v=V[st.vi],ci=st.ci,el=$('#detail');
   if(st.sel==null){
     const B=v.bog[ci];const ch=change(v,{a:B[0],ca:B[1],b:B[2],cb:B[3]});
-    el.innerHTML=`<h3>Bogotá</h3><div class="kv"><span></span><span class="h">2021</span><span class="h">2025</span><span class="h">Valor</span><span class="big">${fmt(v,B[0])}</span><span class="big">${fmt(v,B[2])}</span><span class="h">CV</span><span>${B[1]!=null?nf1.format(B[1])+' %':'–'}</span><span>${B[3]!=null?nf1.format(B[3])+' %':'–'}</span></div><p style="margin:10px 0 6px">Cambio: <b>${chgTxt(v,ch)}</b> ${sigChip(ch)}</p><p class="note">Haga clic en una UPL del plano o de la tabla para ver su detalle y las fichas de las localidades que la cubren.</p>`;return}
+    el.innerHTML=`<h3>Bogotá</h3><div class="kv"><span></span><span class="h">2021</span><span class="h">2025</span><span class="h">Valor</span><span class="big">${fmt(v,B[0])}</span><span class="big">${fmt(v,B[2])}</span><span class="h">CV</span><span>${B[1]!=null?nf1.format(B[1])+' %':'–'}</span><span>${B[3]!=null?nf1.format(B[3])+' %':'–'}</span>${nRows(v,cntB(v,ci,21),cntB(v,ci,25),v.nb21,v.nb25)}</div><p style="margin:10px 0 6px">Cambio: <b>${chgTxt(v,ch)}</b> ${sigChip(ch)}${nChg(v,cntB(v,ci,21),cntB(v,ci,25))}</p><p class="note">Haga clic en una UPL del plano o de la tabla para ver su detalle y las fichas de las localidades que la cubren.</p>`;return}
   const u=U[st.sel],c=cell(v,ci,st.sel),ch=change(v,c);
   const lp=x=>x>15?' <span class="lowp">poca precisión</span>':'';
   const locs=u.l.filter(([n,p])=>p>=3).map(([n,p])=>{const k=LOCS.indexOf(n);return k>=0?`<button class="btn" data-loc="${k}" type="button">${LOCNICE[k]} · ${p} %</button>`:`<span class="chip">${n.charAt(0)+n.slice(1).toLowerCase()} · ${p} % (sin ficha)</span>`}).join('');
-  el.innerHTML=`<h3><span class="num-b">${unum(u)}</span>${u.n}${u.rural?' (rural)':''}</h3><div class="kv"><span></span><span class="h">2021</span><span class="h">2025</span><span class="h">Valor</span><span class="big">${fmt(v,c.a)}</span><span class="big">${fmt(v,c.b)}</span><span class="h">CV</span><span>${c.a!=null&&c.ca!=null?nf1.format(c.ca)+' %'+lp(c.ca):'–'}</span><span>${c.b!=null&&c.cb!=null?nf1.format(c.cb)+' %'+lp(c.cb):'–'}</span></div>
-  <p style="margin:10px 0 6px">Cambio: <b>${chgTxt(v,ch)}</b> ${sigChip(ch)}</p>
+  el.innerHTML=`<h3><span class="num-b">${unum(u)}</span>${u.n}${u.rural?' (rural)':''}</h3><div class="kv"><span></span><span class="h">2021</span><span class="h">2025</span><span class="h">Valor</span><span class="big">${fmt(v,c.a)}</span><span class="big">${fmt(v,c.b)}</span><span class="h">CV</span><span>${c.a!=null&&c.ca!=null?nf1.format(c.ca)+' %'+lp(c.ca):'–'}</span><span>${c.b!=null&&c.cb!=null?nf1.format(c.cb)+' %'+lp(c.cb):'–'}</span>${nRows(v,cntU(v,ci,st.sel,21),cntU(v,ci,st.sel,25),v.n21?.[st.sel],v.n25?.[st.sel])}</div>
+  <p style="margin:10px 0 6px">Cambio: <b>${chgTxt(v,ch)}</b> ${sigChip(ch)}${nChg(v,cntU(v,ci,st.sel,21),cntU(v,ci,st.sel,25))}</p>${hasN(v)?'<p class="note">N.º estimado = porcentaje × total de '+unoun(v)+' de la UPL según los cuadros de salida de cada año. Si el CV es alto, el número es igual de impreciso.</p>':''}
   ${CAUTION.has(u.code)?'<p class="note">* SDP recomienda precaución con esta UPL en 2021 (baja correspondencia con las UPZ de la muestra).</p>':''}
   <p class="note" style="margin-top:8px">Localidades que cubre (porcentaje del área de la UPL):</p><div class="locs">${locs}</div>`;
   el.querySelectorAll('[data-loc]').forEach(b=>b.addEventListener('click',()=>{setLoc(+b.dataset.loc);$('#fichas').scrollIntoView({behavior:'smooth',block:'start'})}));
 }
 function selectUpl(i){st.sel=st.sel===i?null:i;render()}
 function showTip(e,i){const v=V[st.vi],c=cell(v,st.ci,i),ch=change(v,c),t=$('#tip');
-  t.innerHTML=`<b>${unum(U[i])} · ${U[i].n}</b><br>2021: ${fmt(v,c.a)}${c.a!=null&&c.ca>15?' ▨':''}<br>2025: ${fmt(v,c.b)}${c.b!=null&&c.cb>15?' ▨':''}<br>Cambio: ${chgTxt(v,ch)}${ch&&ch.sig!=='nd'?' · '+(ch.sig==='ns'?'no signif.':'signif.'):''}`;
+  t.innerHTML=`<b>${unum(U[i])} · ${U[i].n}</b><br>2021: ${fmt(v,c.a)}${c.a!=null&&c.ca>15?' ▨':''}<br>2025: ${fmt(v,c.b)}${c.b!=null&&c.cb>15?' ▨':''}<br>Cambio: ${chgTxt(v,ch)}${ch&&ch.sig!=='nd'?' · '+(ch.sig==='ns'?'no signif.':'signif.'):''}${hasN(v)?`<br><span style="color:var(--muted)">${unoun(v)}: ${fmtN(cntU(v,st.ci,i,21))} → ${fmtN(cntU(v,st.ci,i,25))}</span>`:''}`;
   t.hidden=false;const x=Math.min(e.clientX+14,innerWidth-270),y=Math.min(e.clientY+14,innerHeight-110);t.style.left=x+'px';t.style.top=y+'px'}
+
+// ---- números estimados: porcentaje × universo (N) de los cuadros de salida ----
+const LABOR=new Set(['n_pet','n_fuerza_trabajo','n_ocupados','td']);
+function unoun(v){return v.un?v.un.toLowerCase():(LABOR.has(v.id)?'personas':'casos')}
+function hasN(v){return v.u==='%'&&(v.nb21||v.nb25)&&$('#showN').checked}
+function cntU(v,ci,i,yr){const c=cell(v,ci,i),p=yr===21?c.a:c.b,N=(yr===21?v.n21:v.n25)?.[i];return p!=null&&N?p*N/100:null}
+function cntB(v,ci,yr){const p=v.bog[ci][yr===21?0:2],N=yr===21?v.nb21:v.nb25;return p!=null&&N?p*N/100:null}
+const nfN=new Intl.NumberFormat('es-CO',{maximumFractionDigits:0});
+function fmtN(x){return x==null?'–':nfN.format(Math.round(x))}
+function fmtNs(x){if(x==null)return '–';const a=Math.abs(x);return a>=1e6?nf1.format(x/1e6)+' millones':a>=1e4?nf1.format(x/1e3)+' mil':nfN.format(Math.round(x))}
+function dN(a,b){return a!=null&&b!=null?b-a:null}
+function fmtD(x){return x==null?'–':(x>0?'+':x<0?'−':'')+nfN.format(Math.abs(Math.round(x)))}
+function nRows(v,a,b,Na,Nb){if(!hasN(v))return '';const un=unoun(v);return `<span class="h">N.º ${un}</span><span><b>${fmtN(a)}</b></span><span><b>${fmtN(b)}</b></span><span class="h">Total ${un}</span><span>${fmtN(Na)}</span><span>${fmtN(Nb)}</span>`}
+function nChg(v,a,b){if(!hasN(v))return '';const d=dN(a,b);return d==null?'':` <span class="note">· ${fmtD(d)} ${unoun(v)}</span>`}
 // ---- cruce ----
 const AX={X:{v:-1,c:0},Y:{v:-1,c:0}};
 function measure(v,ci,i,m){const c=cell(v,ci,i);if(m==='a')return c.a;if(m==='b')return c.b;const x=chgVal(v,change(v,c));return x==null||!isFinite(x)?null:x}
@@ -271,7 +285,7 @@ function init(){
   $('#q').addEventListener('input',()=>fillInd());
   $('#ind').addEventListener('change',e=>{st.vi=+e.target.value;fillCat()});
   $('#cat').addEventListener('change',e=>{st.ci=+e.target.value;render()});
-  ['#hatch','#labels','#dimns'].forEach(s=>$(s).addEventListener('change',render));
+  ['#hatch','#labels','#dimns','#showN'].forEach(s=>$(s).addEventListener('change',render));
   $('#rural').addEventListener('change',()=>{setView();render()});
   $('#tbl thead').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;if(st.sort===k)st.dir*=-1;else{st.sort=k;st.dir=(k==='name'||k==='num')?1:-1}renderTable()});
   $('#tbl tbody').addEventListener('click',e=>{const tr=e.target.closest('tr');if(tr)selectUpl(+tr.dataset.i)});
@@ -379,7 +393,7 @@ function drawExport(){
         if(p==='d'){px=M;py=top+(bot-top)/2+6*s;pw=iw;ph=(bot-top)/2-6*s}else{const w2=(iw-gap)/2;px=M+k*(w2+gap);pw=w2;ph=(bot-top)/2-6*s}}
       ctx.fillStyle=p==='d'?LIGHT['--fg']:LIGHT['--coral'];ctx.fillRect(px,py,pw,1.2*s);
       let big,sub;if(p==='d'){const chB=change(v,{a:B[0],ca:B[1],b:B[2],cb:B[3]});big=varTxt(v,chgVal(v,chB));sub='Bogotá'+(chB&&chB.sig!=='nd'?(chB.sig==='ns'?' · sin cambio significativo':' · cambio significativo'):'')}
-      else{const x=p==='a'?B[0]:B[2],c=p==='a'?B[1]:B[3];big=fmt(v,x);sub='Bogotá'+(c?` · CV ${nf1.format(c)} %`:'')}
+      else{const x=p==='a'?B[0]:B[2],c=p==='a'?B[1]:B[3];big=fmt(v,x);sub='Bogotá'+(c?` · CV ${nf1.format(c)} %`:'')+(hasN(v)&&cntB(v,ci,p==='a'?21:25)!=null?` · ≈ ${fmtNs(cntB(v,ci,p==='a'?21:25))} ${unoun(v)}`:'')}
       const fs=Math.round((n===3&&!stacked?38:46)*s);
       const hatch=$('#hatch').checked,dim=$('#dimns').checked;
       drawMapC(ctx,[px,py+8*s,pw,ph-8*s],i=>{const c=cell(v,ci,i);if(p==='d'){const ch=change(v,c);return {color:varColor(chgVal(v,ch)),alpha:dim&&ch&&ch.sig==='ns'?.35:1}}
@@ -455,7 +469,7 @@ function threadText(){
     return `Cruce por UPL de Bogotá: ${XS.vx.d.toLowerCase()} (${ML[XS.mX]}) frente a ${XS.vy.d.toLowerCase()} (${ML[XS.mY]}). Correlación r = ${nf2.format(XS.r)}, relación ${XS.str}. Es una asociación entre territorios, no entre hogares. Fuente: EM 2021 y 2025 (SDP, DANE).`}
   const v=V[st.vi],ci=st.ci,B=v.bog[ci],chB=change(v,{a:B[0],ca:B[1],b:B[2],cb:B[3]}),sc=sigCounts(v,ci);
   const cat=v.u==='%'&&v.cats.length>1?` (${v.cats[ci]})`:'';
-  return `${v.d}${cat}, Bogotá: ${fmt(v,B[0])} en 2021 y ${fmt(v,B[2])} en 2025 (${varTxt(v,chgVal(v,chB))}${chB&&chB.sig==='ns'?', sin cambio significativo':chB&&chB.sig!=='nd'?', cambio significativo':''}). Por UPL: ${sc.up} suben y ${sc.down} bajan de forma significativa; ${sc.ns} sin cambio significativo.${isMoney(v)?' Pesos corrientes.':''} Fuente: EM 2021 y 2025 (SDP, DANE; 2025 provisional).`;
+  return `${v.d}${cat}, Bogotá: ${fmt(v,B[0])} en 2021 y ${fmt(v,B[2])} en 2025 (${varTxt(v,chgVal(v,chB))}${chB&&chB.sig==='ns'?', sin cambio significativo':chB&&chB.sig!=='nd'?', cambio significativo':''}). ${hasN(v)&&cntB(v,ci,21)!=null&&cntB(v,ci,25)!=null?`Equivale a unas ${fmtNs(cntB(v,ci,21))} ${unoun(v)} en 2021 y ${fmtNs(cntB(v,ci,25))} en 2025. `:''}Por UPL: ${sc.up} suben y ${sc.down} bajan de forma significativa; ${sc.ns} sin cambio significativo.${isMoney(v)?' Pesos corrientes.':''} Fuente: EM 2021 y 2025 (SDP, DANE; 2025 provisional).`;
 }
 async function saveExport(){
   const cv=$('#expCanvas'),msg=$('#expMsg');const mode=$('#expMode').value,f=$('#expFmt').value;
@@ -499,7 +513,7 @@ function initPal(){
 
 function renderSelbar(){const el=$('#selbar');if(st.sel==null||!V.length){el.hidden=true;return}
   const v=V[st.vi],u=U[st.sel],c=cell(v,st.ci,st.sel),ch=change(v,c);el.hidden=false;
-  el.innerHTML=`<span class="num-b">${unum(u)}</span><b>${u.n}</b><span class="v">2021 <strong>${fmt(v,c.a)}</strong></span><span class="v">2025 <strong>${fmt(v,c.b)}</strong></span><span class="v">Cambio <strong>${chgTxt(v,ch)}</strong></span>${sigChip(ch)}<span class="sp"></span><button class="btn" type="button" id="selGo">Detalle ↓</button><button class="btn" type="button" id="selX" aria-label="Quitar selección">✕</button>`;
+  el.innerHTML=`<span class="num-b">${unum(u)}</span><b>${u.n}</b><span class="v">2021 <strong>${fmt(v,c.a)}</strong></span><span class="v">2025 <strong>${fmt(v,c.b)}</strong></span><span class="v">Cambio <strong>${chgTxt(v,ch)}</strong></span>${sigChip(ch)}${hasN(v)?`<span class="v">≈ <strong>${fmtNs(cntU(v,st.ci,st.sel,25))}</strong> ${unoun(v)} en 2025</span>`:''}<span class="sp"></span><button class="btn" type="button" id="selGo">Detalle ↓</button><button class="btn" type="button" id="selX" aria-label="Quitar selección">✕</button>`;
   $('#selGo').addEventListener('click',()=>$('#detail').scrollIntoView({behavior:'smooth',block:'start'}));
   $('#selX').addEventListener('click',()=>{st.sel=null;render()});
 }

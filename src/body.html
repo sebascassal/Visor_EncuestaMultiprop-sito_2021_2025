@@ -26,6 +26,7 @@
       <label><input type="checkbox" id="hatch" checked> Rayar CV &gt; 15 %</label>
       <label><input type="checkbox" id="rural"> Bogotá completa (con zona rural)</label>
       <label><input type="checkbox" id="dimns" checked> Atenuar cambios no significativos</label>
+      <label><input type="checkbox" id="showN" checked> Mostrar números estimados</label>
       <label>Paleta de los años <select id="palS"></select></label>
       <label>Paleta de la variación <select id="palD"></select></label>
       <span class="palprev" id="palPrev" aria-hidden="true"></span>
@@ -154,6 +155,8 @@
         <p>La <b>tasa de desempleo de 2021</b> no se publica por UPL; se deriva como 1 − TO/TGP y por eso no tiene CV ni prueba. En 2025 la TD usa otros denominadores. En el <b>ingreso per cápita</b>, 2021 usa n_ingpcugaj8 y 2025 n_ingpcugaj13: hay que confirmar con SDP que el ajuste sea el mismo. La <b>pobreza monetaria</b> de 2021 corresponde a un año pospandemia. La <b>seguridad alimentaria</b> se midió con ELCSA en 2021 y con FIES en 2025, que son escalas distintas, así que no se compara. Los compuestos UPL de 2021 rotulan «No» como «NA»; en el visor eso ya está corregido.</p>
         <h4>9. Cruce de indicadores</h4>
         <p>El cruce compara promedios de UPL, es decir, es un análisis ecológico. Una correlación alta indica que las UPL con más X tienden a tener más (o menos) Y, pero <b>no que los mismos hogares o personas tengan ambas condiciones</b>; para eso se necesitan los microdatos. El mapa bivariado clasifica cada indicador en terciles de las UPL, y los cuadrantes comparan cada UPL con el valor de Bogotá. Con 33 observaciones, la correlación es sensible a valores extremos como Sumapaz: conviene leer también la de Spearman.</p>
+        <h4>10. Números estimados</h4>
+        <p>Cada porcentaje se acompaña del número de hogares, personas o viviendas al que equivale. El total de cada UPL (el universo) sale de los mismos cuadros de salida de cada año: N = total expandido ÷ (porcentaje ÷ 100), tomado de la categoría con mayor porcentaje para minimizar el redondeo. El número mostrado es <b>porcentaje × N ÷ 100</b> y se recalcula en cada consulta, para la categoría, la UPL y el año elegidos. Al venir de cifras expandidas, el número hereda el CV del porcentaje: si la cifra está rayada, el número también es poco preciso. La diferencia de números combina el cambio en el porcentaje y el crecimiento de la población, así que puede subir aunque el porcentaje baje. Los totales de 2025 son provisionales. La tasa de desempleo de 2021 no tiene número porque se deriva (§8), y en las variables laborales el universo es la población en edad de trabajar o la fuerza de trabajo, según el indicador.</p>
       </div>
     </div>
   </section>
