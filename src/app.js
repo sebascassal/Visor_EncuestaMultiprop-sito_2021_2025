@@ -370,9 +370,19 @@ function drawMapC(ctx,box,fill,s,align,ov){
   U.forEach((u,i)=>{if(lm==='no'&&st.sel!==i)return;const x=ox+u.c[0]*k,y=oy+u.c[1]*k;
     if(lm==='num'){const r=Math.max(8,10*s);ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=LIGHT['--navy'];ctx.fill();txt(ctx,String(unum(u)),x,y+r*.42,`600 ${Math.round(r*1.15)}px ${FD}`,LIGHT['--bg'],'center')}
     else{ctx.font=`600 ${Math.round(Math.max(9,10.5*s*Math.min(1.25,k*vw/430)))}px ${FB}`;ctx.textAlign='center';ctx.lineWidth=3*s;ctx.strokeStyle=LIGHT['--bg'];ctx.lineJoin='round';ctx.strokeText(u.n,x,y);ctx.fillStyle=LIGHT['--fg'];ctx.fillText(u.n,x,y)}});
-  if(ov)ov.forEach((f,i)=>{if(!f.badge)return;const u=U[i],x=ox+u.c[0]*k,y=oy+u.c[1]*k-(lm==='num'?17:15)*s;const fs=Math.round(12.5*s);ctx.font=`700 ${fs}px ${FB}`;const tw=ctx.measureText(f.badge).width,bw=tw+10*s,bh=fs+6*s;
-    ctx.beginPath();ctx.roundRect?ctx.roundRect(x-bw/2,y-bh+3*s,bw,bh,bh/2):ctx.rect(x-bw/2,y-bh+3*s,bw,bh);ctx.fillStyle=LIGHT['--fg'];ctx.fill();ctx.lineWidth=1.5*s;ctx.strokeStyle=LIGHT['--bg'];ctx.stroke();
-    ctx.textAlign='center';ctx.fillStyle=LIGHT['--bg'];ctx.fillText(f.badge,x,y-1*s)});
+  if(ov){// marcas del ranking escaladas al tamaño del mapa; se ubican donde menos tapan nombres u otras marcas
+    const lf=Math.max(9,10.5*s*Math.min(1.25,k*vw/430)),fs=Math.round(lf*.95),bh=fs+4*Math.max(.7,lf/12);
+    ctx.font=`600 ${Math.round(lf)}px ${FB}`;
+    const lab=U.map((u,i)=>{const x=ox+u.c[0]*k,y=oy+u.c[1]*k;if(lm==='no'&&st.sel!==i)return null;if(lm==='num'){const r=Math.max(8,10*s);return [x-r,y-r,x+r,y+r]}const w=ctx.measureText(u.n).width;return [x-w/2,y-lf*.8,x+w/2,y+lf*.25]});
+    const ovl=(r,q)=>q?Math.max(0,Math.min(r[2],q[2])-Math.max(r[0],q[0]))*Math.max(0,Math.min(r[3],q[3])-Math.max(r[1],q[1])):0;
+    ctx.font=`700 ${fs}px ${FB}`;ctx.textAlign='center';const placed=[];
+    ov.forEach((f,i)=>{if(!f.badge)return;const u=U[i],cx=ox+u.c[0]*k,cy=oy+u.c[1]*k,bw=ctx.measureText(f.badge).width+fs*.75,L=lab[i]||[cx,cy,cx,cy];
+      const my=(L[1]+L[3])/2;
+      const cands=[[cx,L[1]-bh/2-1],[L[0]-bw/2-2,my],[L[2]+bw/2+2,my],[cx,L[3]+bh/2+1],[L[0]-bw/2,L[1]-bh/2],[L[2]+bw/2,L[1]-bh/2],[L[0]-bw/2,L[3]+bh/2],[L[2]+bw/2,L[3]+bh/2]];
+      let best=null;cands.forEach(([x1,y1],n)=>{const r=[x1-bw/2,y1-bh/2,x1+bw/2,y1+bh/2];const sc=lab.reduce((t,q,m)=>t+(m===i?0:ovl(r,q)),0)+placed.reduce((t,q)=>t+3*ovl(r,q),0)+n*.5;if(!best||sc<best[0])best=[sc,x1,y1]});
+      const [,x,y]=best;placed.push([x-bw/2-1,y-bh/2-1,x+bw/2+1,y+bh/2+1]);
+      ctx.beginPath();ctx.roundRect?ctx.roundRect(x-bw/2,y-bh/2,bw,bh,bh/2):ctx.rect(x-bw/2,y-bh/2,bw,bh);ctx.fillStyle=LIGHT['--fg'];ctx.fill();ctx.lineWidth=Math.max(1,lf/9);ctx.strokeStyle=LIGHT['--bg'];ctx.stroke();
+      ctx.fillStyle=LIGHT['--bg'];ctx.textBaseline='middle';ctx.fillText(f.badge,x,y+.5);ctx.textBaseline='alphabetic'})}
   ctx.restore();
 }
 let devK=1;
