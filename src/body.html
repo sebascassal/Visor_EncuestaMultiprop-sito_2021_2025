@@ -27,6 +27,7 @@
       <label><input type="checkbox" id="rural"> Bogotá completa (con zona rural)</label>
       <label><input type="checkbox" id="dimns" checked> Atenuar cambios no significativos</label>
       <label><input type="checkbox" id="showN" checked> Mostrar números estimados</label>
+      <label><input type="checkbox" id="showX" checked> Destacar mayores cambios y atípicos</label>
       <label>Paleta de los años <select id="palS"></select></label>
       <label>Paleta de la variación <select id="palD"></select></label>
       <span class="palprev" id="palPrev" aria-hidden="true"></span>
@@ -52,6 +53,7 @@
   </section>
   <div class="selbar" id="selbar" hidden></div>
   <div class="legends"><div class="legend" id="legend"></div><div class="legend" id="legendVar"></div></div>
+  <section class="xpanel" id="xpanel" hidden></section>
   <div class="toggles expq"><span class="expl">Exportar imagen:</span><button class="btn" type="button" data-exp="pl">2021 y 2025</button><button class="btn" type="button" data-exp="va">Variación</button><button class="btn" type="button" data-exp="tr">Los tres planos</button></div>
 
   <section class="below">
@@ -157,6 +159,8 @@
         <p>El cruce compara promedios de UPL, es decir, es un análisis ecológico. Una correlación alta indica que las UPL con más X tienden a tener más (o menos) Y, pero <b>no que los mismos hogares o personas tengan ambas condiciones</b>; para eso se necesitan los microdatos. El mapa bivariado clasifica cada indicador en terciles de las UPL, y los cuadrantes comparan cada UPL con el valor de Bogotá. Con 33 observaciones, la correlación es sensible a valores extremos como Sumapaz: conviene leer también la de Spearman.</p>
         <h4>10. Números estimados</h4>
         <p>Cada porcentaje se acompaña del número de hogares, personas o viviendas al que equivale. El total de cada UPL (el universo) sale de los mismos cuadros de salida de cada año: N = total expandido ÷ (porcentaje ÷ 100), tomado de la categoría con mayor porcentaje para minimizar el redondeo. El número mostrado es <b>porcentaje × N ÷ 100</b> y se recalcula en cada consulta, para la categoría, la UPL y el año elegidos. Al venir de cifras expandidas, el número hereda el CV del porcentaje: si la cifra está rayada, el número también es poco preciso. La diferencia de números combina el cambio en el porcentaje y el crecimiento de la población, así que puede subir aunque el porcentaje baje. Los totales de 2025 son provisionales. En las variables laborales el universo es la población en edad de trabajar o la fuerza de trabajo, según el indicador. La tasa de desempleo de 2021 no se publica por UPL (§8): su universo es la fuerza laboral, calculada como TGP × población en edad de trabajar ÷ 100, y el número de desocupados resulta de aplicarle la tasa derivada. Los <b>promedios</b> (montos, horas, tiempos, conteos medios) no traen conteos en los cuadros de salida; para ellos se muestra el <b>universo de referencia</b> de su unidad (total de personas, hogares o viviendas de la UPL en ese año), que es un límite superior: el promedio puede referirse solo a un subgrupo, como las personas ocupadas o los hogares que pagan un servicio. Así, todos los indicadores, categorías y temas tienen su número.</p>
+        <h4>11. Cambios destacados y atípicos</h4>
+        <p>Sobre el plano de variación se marcan las tres UPL con mayor aumento (▲1 a ▲3) y las tres con mayor disminución (▼1 a ▼3), contando solo cambios significativos o sin prueba por falta de CV. Para detectar situaciones atípicas se compara el cambio de cada UPL con el de las demás mediante una <b>z robusta</b>: (cambio − mediana) ÷ (MAD × 1,4826), donde MAD es la mediana de las desviaciones absolutas. Se usa la mediana y no el promedio para que una sola UPL extrema no mueva la referencia. Una UPL es <b>atípica (!)</b> si su z robusta es de 2 o más en valor absoluto y el cambio no es «sin cambio significativo». Se marca <b>a contracorriente (⇄, trazo discontinuo)</b> la UPL cuyo cambio significativo va en sentido opuesto al de Bogotá. Ambas señales sugieren un factor propio de la UPL (endógeno) más que una tendencia de la ciudad, pero no lo prueban: un CV alto, un cambio en el marco muestral de 2021 (§2a) o pocos casos pueden producir el mismo patrón. Por eso se advierte cuando la cifra tiene CV &gt; 15 %. Sin la zona rural activada, el cálculo usa solo las 30 UPL urbanas, y con menos de 8 UPL con dato no se calcula.</p>
       </div>
     </div>
   </section>

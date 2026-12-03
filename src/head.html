@@ -199,4 +199,20 @@ textarea{font:inherit;font-size:.9rem;text-transform:none;letter-spacing:0;font-
 .metodo p{margin:0 0 14px;font-size:.9rem;break-inside:avoid-column}
 .metodo b{color:var(--fg)}
 @media (max-width:860px){.expgrid{grid-template-columns:1fr}}
+svg.map path.xo{fill:none;stroke:var(--fg);stroke-width:2.6;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+svg.map path.xo.atip{stroke-width:3.4}
+svg.map path.xo.contra{stroke-dasharray:5 4}
+svg.map text.xb{fill:var(--fg);paint-order:stroke;stroke:var(--bg);font-family:var(--f-body);font-weight:700}
+.xpanel{margin:22px 0 4px}
+.xcols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:10px 0 6px}
+.xcols h5{margin:0 0 6px;font-size:.74rem;color:var(--coral);text-transform:uppercase;letter-spacing:.06em}
+.xcols ol,.xcols ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.xcols li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.xcols li button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;flex:1 1 100%;font-size:.9rem;color:var(--ink)}
+.xcols li button:hover,.xcols li button:focus-visible{color:var(--fg);text-decoration:underline}
+.xcols li button strong{margin-left:auto;color:var(--fg);font-variant-numeric:tabular-nums}
+.xcols .xbg{min-width:2.1em;color:var(--fg)}
+.xt{font-size:.7rem;border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:var(--muted)}
+.xt.at{border-color:var(--fg);color:var(--fg);font-weight:600}.xt.lp{color:var(--coral);border-color:var(--coral)}
+@media (max-width:860px){.xcols{grid-template-columns:1fr}}
 </style>

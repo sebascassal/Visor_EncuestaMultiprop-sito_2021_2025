@@ -28,22 +28,24 @@ function buildMap(svg,yr){
   svg.appendChild(defs);
   const g=document.createElementNS(svgNS,'g');svg.appendChild(g);
   const gh=document.createElementNS(svgNS,'g');gh.setAttribute('pointer-events','none');svg.appendChild(gh);
+  const gx=document.createElementNS(svgNS,'g');gx.setAttribute('pointer-events','none');svg.appendChild(gx);
   const gl=document.createElementNS(svgNS,'g');svg.appendChild(gl);
   U.forEach((u,i)=>{
     const p=document.createElementNS(svgNS,'path');p.setAttribute('d',u.d);p.setAttribute('class','u');p.dataset.i=i;p.setAttribute('tabindex','0');p.setAttribute('aria-label',u.n);g.appendChild(p);
     const h=document.createElementNS(svgNS,'path');h.setAttribute('d',u.d);h.setAttribute('fill',`url(#h${yr})`);h.setAttribute('fill-opacity','.55');h.setAttribute('stroke','none');gh.appendChild(h);
+    const xo=document.createElementNS(svgNS,'path');xo.setAttribute('d',u.d);xo.setAttribute('class','xo');xo.setAttribute('visibility','hidden');gx.appendChild(xo);
     const t=document.createElementNS(svgNS,'g');t.setAttribute('class','lab');
-    t.innerHTML=`<circle class="mk" cx="${u.c[0]}" cy="${u.c[1]}"/><text class="num" x="${u.c[0]}" y="${u.c[1]}" text-anchor="middle" dominant-baseline="central">${unum(u)}</text><text class="nm" x="${u.c[0]}" y="${u.c[1]}" text-anchor="middle">${u.n}</text>`;gl.appendChild(t);
+    t.innerHTML=`<circle class="mk" cx="${u.c[0]}" cy="${u.c[1]}"/><text class="num" x="${u.c[0]}" y="${u.c[1]}" text-anchor="middle" dominant-baseline="central">${unum(u)}</text><text class="nm" x="${u.c[0]}" y="${u.c[1]}" text-anchor="middle">${u.n}</text><text class="xb" x="${u.c[0]}" y="${u.c[1]}" text-anchor="middle"></text>`;gl.appendChild(t);
     p.addEventListener('mousemove',e=>showTip(e,i));p.addEventListener('mouseleave',()=>$('#tip').hidden=true);
     p.addEventListener('click',()=>selectUpl(i));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectUpl(i)}});
   });
-  svg._p=[...g.children];svg._h=[...gh.children];svg._t=[...gl.children];
+  svg._p=[...g.children];svg._h=[...gh.children];svg._t=[...gl.children];svg._x=[...gx.children];
 }
 function setView(){
   const bb=$('#rural').checked?BB_ALL:BB_URB;const pad=(bb[2]-bb[0])*0.03;
   const vb=[bb[0]-pad,bb[1]-pad,bb[2]-bb[0]+2*pad,bb[3]-bb[1]+2*pad];
   const k=vb[2]/430; // font scale
-  for(const id of ['#m21','#m25','#mvar','#mbv']){const s=$(id);s.setAttribute('viewBox',vb.join(' '));s.style.setProperty('--k',k);s._t.forEach(t=>{const [c,n,m]=t.children;c.setAttribute('r',8.5*k);n.style.fontSize=(10*k)+'px';m.style.fontSize=(9.5*k)+'px';m.style.strokeWidth=(2.4*k)+'px'})}
+  for(const id of ['#m21','#m25','#mvar','#mbv']){const s=$(id);s.setAttribute('viewBox',vb.join(' '));s.style.setProperty('--k',k);s._t.forEach(t=>{const [c,n,m,xb]=t.children;c.setAttribute('r',8.5*k);xb.style.fontSize=(10.5*k)+'px';xb.style.strokeWidth=(2.6*k)+'px';xb.setAttribute('dy',(-11*k));n.style.fontSize=(10*k)+'px';m.style.fontSize=(9.5*k)+'px';m.style.strokeWidth=(2.4*k)+'px'})}
 }
 // helpers
 const nf1=new Intl.NumberFormat('es-CO',{maximumFractionDigits:1,minimumFractionDigits:1});
@@ -138,6 +140,11 @@ function render(){
     p.classList.toggle('hl',!!(hl&&hl.has(u.c)));p.classList.toggle('on',st.sel===i);sv._h[i].setAttribute('visibility','hidden');
     sv._t[i].setAttribute('visibility',(labels||st.sel===i||(hl&&hl.has(u.c)))?'visible':'hidden')});
   if(st.sel!=null)sv._p[st.sel].parentNode.appendChild(sv._p[st.sel]);
+  const XT=extremes(v,ci),showX=$('#showX').checked;
+  U.forEach((u,i)=>{const f=showX?XT.flag.get(i):null,xo=sv._x[i],xb=sv._t[i].children[3];
+    xo.setAttribute('visibility',f?'visible':'hidden');xo.setAttribute('class','xo'+(f&&f.contra?' contra':'')+(f&&f.atip?' atip':''));
+    xb.textContent=f?f.badge:'';if(f)sv._t[i].setAttribute('visibility','visible')});
+  renderX(v,XT,showX);
   const Bv=v.bog[ci],chB=change(v,{a:Bv[0],ca:Bv[1],b:Bv[2],cb:Bv[3]});
   $('#bogvar').innerHTML=`<strong>${varTxt(v,chgVal(v,chB))}</strong><span>Bogotá${isMoney(v)?'<br><i>variación nominal</i>':''}${chB&&chB.sig!=='nd'?'<br><i>'+(chB.sig==='ns'?'sin cambio significativo':'cambio significativo')+'</i>':''}</span>`;
   const vb=vbreak,lab=[`≤ ${varTxt(v,-vb/2)}`,`${varTxt(v,-vb/2)} a ${varTxt(v,-vb/10)}`,`± ${varTxt(v,vb/10).replace('+','')}`,`${varTxt(v,vb/10)} a ${varTxt(v,vb/2)}`,`≥ ${varTxt(v,vb/2)}`];
@@ -171,7 +178,7 @@ function renderDetail(){
   const locs=u.l.filter(([n,p])=>p>=3).map(([n,p])=>{const k=LOCS.indexOf(n);return k>=0?`<button class="btn" data-loc="${k}" type="button">${LOCNICE[k]} · ${p} %</button>`:`<span class="chip">${n.charAt(0)+n.slice(1).toLowerCase()} · ${p} % (sin ficha)</span>`}).join('');
   el.innerHTML=`<h3><span class="num-b">${unum(u)}</span>${u.n}${u.rural?' (rural)':''}</h3><div class="kv"><span></span><span class="h">2021</span><span class="h">2025</span><span class="h">Valor</span><span class="big">${fmt(v,c.a)}</span><span class="big">${fmt(v,c.b)}</span><span class="h">CV</span><span>${c.a!=null&&c.ca!=null?nf1.format(c.ca)+' %'+lp(c.ca):'–'}</span><span>${c.b!=null&&c.cb!=null?nf1.format(c.cb)+' %'+lp(c.cb):'–'}</span>${nRows(v,cntU(v,ci,st.sel,21),cntU(v,ci,st.sel,25),v.n21?.[st.sel],v.n25?.[st.sel])}</div>
   <p style="margin:10px 0 6px">Cambio: <b>${chgTxt(v,ch)}</b> ${sigChip(ch)}${nChg(v,cntU(v,ci,st.sel,21),cntU(v,ci,st.sel,25))}</p>${hasN(v)?(v.nref?'<p class="note">Los promedios no traen conteos publicados: se muestra el universo de referencia (total de '+unoun(v)+' de la UPL). El promedio puede referirse a un subgrupo de ese total.</p>':'<p class="note">N.º estimado = porcentaje × total de '+unoun(v)+' de la UPL según los cuadros de salida de cada año. Si el CV es alto, el número es igual de impreciso.</p>'):''}
-  ${CAUTION.has(u.code)?'<p class="note">* SDP recomienda precaución con esta UPL en 2021 (baja correspondencia con las UPZ de la muestra).</p>':''}
+  ${(()=>{const f=$('#showX').checked&&extremes(v,ci).flag.get(st.sel);return f?`<p class="note">Cambio destacado ${f.badge}: ${xTags(v,f.r)||'entre los mayores de la ciudad'}</p>`:''})()}${CAUTION.has(u.code)?'<p class="note">* SDP recomienda precaución con esta UPL en 2021 (baja correspondencia con las UPZ de la muestra).</p>':''}
   <p class="note" style="margin-top:8px">Localidades que cubre (porcentaje del área de la UPL):</p><div class="locs">${locs}</div>`;
   el.querySelectorAll('[data-loc]').forEach(b=>b.addEventListener('click',()=>{setLoc(+b.dataset.loc);$('#fichas').scrollIntoView({behavior:'smooth',block:'start'})}));
 }
@@ -194,6 +201,37 @@ function dN(a,b){return a!=null&&b!=null?b-a:null}
 function fmtD(x){return x==null?'–':(x>0?'+':x<0?'−':'')+nfN.format(Math.abs(Math.round(x)))}
 function nRows(v,a,b,Na,Nb){if(!hasN(v))return '';const un=unoun(v);if(v.nref)return `<span class="h">Universo ${un}</span><span><b>${fmtN(Na)}</b></span><span><b>${fmtN(Nb)}</b></span>`;return `<span class="h">N.º ${un}</span><span><b>${fmtN(a)}</b></span><span><b>${fmtN(b)}</b></span><span class="h">Total ${un}</span><span>${fmtN(Na)}</span><span>${fmtN(Nb)}</span>`}
 function nChg(v,a,b){if(!hasN(v))return '';const d=dN(a,b);return d==null?'':` <span class="note">· ${fmtD(d)} ${unoun(v)}</span>`}
+
+// ---- cambios destacados: mayores aumentos/disminuciones, atípicos y contracorriente ----
+function median(a){const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):null}
+function extremes(v,ci){
+  const out={R:[],up:[],down:[],atip:[],contra:[],flag:new Map(),md:null,sc:null,ok:false};const rural=$('#rural').checked;
+  U.forEach((u,i)=>{if(u.rural&&!rural)return;const c=cell(v,ci,i),ch=change(v,c),x=chgVal(v,ch);if(x!=null&&isFinite(x))out.R.push({i,x,ch,lowp:(c.ca>15||c.cb>15)})});
+  if(out.R.length<8)return out;out.ok=true;
+  const xs=out.R.map(r=>r.x),md=median(xs);let sc=1.4826*median(xs.map(x=>Math.abs(x-md)));
+  if(!sc){const m=xs.reduce((s,x)=>s+x,0)/xs.length;sc=Math.sqrt(xs.reduce((s,x)=>s+(x-m)**2,0)/(xs.length-1))||0}
+  out.md=md;out.sc=sc;const Bv=v.bog[ci],chB=change(v,{a:Bv[0],ca:Bv[1],b:Bv[2],cb:Bv[3]});out.bsig=chB?chB.sig:'nd';
+  out.R.forEach(r=>{r.rz=sc?(r.x-md)/sc:0;const real=r.ch.sig!=='ns';
+    r.atip=real&&Math.abs(r.rz)>=2;
+    r.contra=chB&&((r.ch.sig==='up'&&chB.sig==='down')||(r.ch.sig==='down'&&chB.sig==='up'))});
+  out.up=out.R.filter(r=>r.x>0&&r.ch.sig!=='ns').sort((a,b)=>b.x-a.x).slice(0,3);
+  out.down=out.R.filter(r=>r.x<0&&r.ch.sig!=='ns').sort((a,b)=>a.x-b.x).slice(0,3);
+  out.atip=out.R.filter(r=>r.atip).sort((a,b)=>Math.abs(b.rz)-Math.abs(a.rz));out.contra=out.R.filter(r=>r.contra);
+  const put=(r,b)=>{const f=out.flag.get(r.i)||{r,badge:'',atip:r.atip,contra:r.contra};if(b&&!f.badge)f.badge=b;out.flag.set(r.i,f)};
+  out.up.forEach((r,k)=>put(r,'▲'+(k+1)));out.down.forEach((r,k)=>put(r,'▼'+(k+1)));out.atip.forEach(r=>put(r,'!'));out.contra.forEach(r=>put(r,'⇄'));
+  return out}
+function xTags(v,r){const t=[];if(r.atip)t.push(`<span class="xt at">atípico · z ${r.rz>0?'+':''}${nf1.format(r.rz)}</span>`);if(r.contra)t.push('<span class="xt">contra Bogotá</span>');if(r.ch.sig==='nd')t.push('<span class="xt">sin prueba</span>');if(r.lowp)t.push('<span class="xt lp">CV &gt; 15 %</span>');return t.join('')}
+function renderX(v,X,show){const el=$('#xpanel');if(!el)return;if(!show){el.hidden=true;return}el.hidden=false;
+  if(!X.ok){el.innerHTML='<p class="note">Hay menos de 8 UPL con dato en los dos años: no se calculan cambios destacados.</p>';return}
+  const li=(r,b)=>`<li><button type="button" data-xi="${r.i}"><b class="xbg">${b}</b><span class="num-b">${unum(U[r.i])}</span>${U[r.i].n}<strong>${varTxt(v,r.x)}</strong></button>${xTags(v,r)}</li>`;
+  const col=(h,L,s)=>`<div><h5>${h}</h5>${L.length?`<ol>${L.map((r,k)=>li(r,s+(k+1))).join('')}</ol>`:'<p class="note">Ninguna UPL con cambio significativo en este sentido.</p>'}</div>`;
+  const others=X.atip.filter(r=>!X.up.includes(r)&&!X.down.includes(r)),contra=X.contra.filter(r=>!X.up.includes(r)&&!X.down.includes(r)&&!r.atip);
+  el.innerHTML=`<div class="kick"><b>Cambios destacados</b><i>Dónde crece o cae más la variable, y qué UPL se salen del patrón</i></div>
+  <div class="xcols">${col('Mayores aumentos',X.up,'▲')}${col('Mayores disminuciones',X.down,'▼')}
+  <div><h5>Atípicos y a contracorriente</h5>${others.length||contra.length?`<ul>${others.map(r=>li(r,'!')).join('')}${contra.map(r=>li(r,'⇄')).join('')}</ul>`:'<p class="note">Fuera de las anteriores, ninguna UPL se aparta del patrón.</p>'}</div></div>
+  <p class="note">Cambio típico de las UPL (mediana): <b>${varTxt(v,X.md)}</b>; dispersión robusta (MAD × 1,4826): ${varTxt(v,X.sc).replace('+','')}. <b>Atípico</b>: cambio significativo (o sin prueba) que se aleja dos o más dispersiones de la mediana (z robusta ≥ 2), señal de un comportamiento propio de la UPL. <b>⇄ Contra Bogotá</b>: cambio significativo en sentido opuesto al de la ciudad. Solo entran en los rankings cambios significativos o sin prueba; si la cifra tiene CV &gt; 15 %, se advierte.${$('#rural').checked?'':' Se excluyen las UPL rurales (active «Bogotá completa» para incluirlas).'}</p>`;
+  el.querySelectorAll('[data-xi]').forEach(b=>b.addEventListener('click',()=>selectUpl(+b.dataset.xi)));
+}
 // ---- cruce ----
 const AX={X:{v:-1,c:0},Y:{v:-1,c:0}};
 function measure(v,ci,i,m){const c=cell(v,ci,i);if(m==='a')return c.a;if(m==='b')return c.b;const x=chgVal(v,change(v,c));return x==null||!isFinite(x)?null:x}
@@ -286,7 +324,7 @@ function init(){
   $('#q').addEventListener('input',()=>fillInd());
   $('#ind').addEventListener('change',e=>{st.vi=+e.target.value;fillCat()});
   $('#cat').addEventListener('change',e=>{st.ci=+e.target.value;render()});
-  ['#hatch','#labels','#dimns','#showN'].forEach(s=>$(s).addEventListener('change',render));
+  ['#hatch','#labels','#dimns','#showN','#showX'].forEach(s=>$(s).addEventListener('change',render));
   $('#rural').addEventListener('change',()=>{setView();render()});
   $('#tbl thead').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;if(st.sort===k)st.dir*=-1;else{st.sort=k;st.dir=(k==='name'||k==='num')?1:-1}renderTable()});
   $('#tbl tbody').addEventListener('click',e=>{const tr=e.target.closest('tr');if(tr)selectUpl(+tr.dataset.i)});
@@ -316,7 +354,7 @@ function txt(ctx,t,x,y,font,color,align){ctx.font=font;ctx.fillStyle=color;ctx.t
 function para(ctx,t,x,y,w,font,color,lh,maxL){ctx.font=font;ctx.fillStyle=color;ctx.textAlign='left';let L=wrap(ctx,t,w);if(maxL&&L.length>maxL){L=L.slice(0,maxL);L[maxL-1]=L[maxL-1].replace(/\s*\S*$/,'')+'…'}L.forEach((l,k)=>ctx.fillText(l,x,y+k*lh));return y+L.length*lh}
 function getHatch(ctx){if(hatchPat)return hatchPat;const c=document.createElement('canvas');c.width=c.height=9;const g=c.getContext('2d');g.strokeStyle=LIGHT['--hatch'];g.globalAlpha=.6;g.lineWidth=2;g.beginPath();g.moveTo(-1,10);g.lineTo(10,-1);g.moveTo(-1,1);g.lineTo(1,-1);g.moveTo(8,10);g.lineTo(10,8);g.stroke();hatchPat=ctx.createPattern(c,'repeat');return hatchPat}
 // draw the UPL map into box [bx,by,bw,bh]; fill(i)->{color,alpha,hatch}
-function drawMapC(ctx,box,fill,s,align){
+function drawMapC(ctx,box,fill,s,align,ov){
   const bb=$('#rural').checked?BB_ALL:BB_URB;const pad=(bb[2]-bb[0])*.008;const vw=bb[2]-bb[0]+2*pad,vh=bb[3]-bb[1]+2*pad;
   const k=Math.min(box[2]/vw,box[3]/vh),ox=box[0]+(box[2]-vw*k)*(align==='end'?.82:.5)-(bb[0]-pad)*k,oy=box[1]+(box[3]-vh*k)/2-(bb[1]-pad)*k;
   ctx.save();ctx.beginPath();ctx.rect(box[0],box[1],box[2],box[3]);ctx.clip();
@@ -326,11 +364,13 @@ function drawMapC(ctx,box,fill,s,align){
     if(f.hatch){ctx.setTransform(devK,0,0,devK,0,0);ctx.save();T();ctx.clip(P2[i]);ctx.setTransform(devK,0,0,devK,0,0);ctx.fillStyle=getHatch(ctx);ctx.fillRect(box[0],box[1],box[2],box[3]);ctx.restore()}
     ctx.restore()});
   ctx.save();T();ctx.lineJoin='round';U.forEach((u,i)=>{ctx.strokeStyle=LIGHT['--bg'];ctx.lineWidth=1.3/k;ctx.stroke(P2[i])});
+  if(ov)ov.forEach((f,i)=>{ctx.strokeStyle=LIGHT['--fg'];ctx.lineWidth=(f.atip?3.4:2.6)/k;ctx.setLineDash(f.contra?[5/k,4/k]:[]);ctx.stroke(P2[i])});ctx.setLineDash([]);
   if(st.sel!=null){ctx.strokeStyle=LIGHT['--fg'];ctx.lineWidth=3.2/k;ctx.stroke(P2[st.sel])}ctx.restore();
   const lm=labMode();
   U.forEach((u,i)=>{if(lm==='no'&&st.sel!==i)return;const x=ox+u.c[0]*k,y=oy+u.c[1]*k;
     if(lm==='num'){const r=Math.max(8,10*s);ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=LIGHT['--navy'];ctx.fill();txt(ctx,String(unum(u)),x,y+r*.42,`600 ${Math.round(r*1.15)}px ${FD}`,LIGHT['--bg'],'center')}
     else{ctx.font=`600 ${Math.round(Math.max(9,10.5*s*Math.min(1.25,k*vw/430)))}px ${FB}`;ctx.textAlign='center';ctx.lineWidth=3*s;ctx.strokeStyle=LIGHT['--bg'];ctx.lineJoin='round';ctx.strokeText(u.n,x,y);ctx.fillStyle=LIGHT['--fg'];ctx.fillText(u.n,x,y)}});
+  if(ov)ov.forEach((f,i)=>{if(!f.badge)return;const u=U[i],x=ox+u.c[0]*k,y=oy+u.c[1]*k-(lm==='num'?15:13)*s;ctx.font=`700 ${Math.round(13*s)}px ${FB}`;ctx.textAlign='center';ctx.lineWidth=3.4*s;ctx.strokeStyle=LIGHT['--bg'];ctx.strokeText(f.badge,x,y);ctx.fillStyle=LIGHT['--fg'];ctx.fillText(f.badge,x,y)});
   ctx.restore();
 }
 let devK=1;
@@ -381,7 +421,8 @@ function drawExport(){
   // body
   const vP=mode==='pl'?['a','b']:mode==='tr'?['a','b','d']:['d'];const groups=[];
   if(!cross){if(vP.includes('a'))groups.push([{head:1,label:'2021 y 2025 (escala común):'},...seqLegend(v)]);
-    if(vP.includes('d'))groups.push([{head:1,label:(isMoney(v)?'Variación % nominal:':v.u==='%'?'Variación en puntos porcentuales:':'Diferencia:')},...varLegend(v)]);}
+    if(vP.includes('d'))groups.push([{head:1,label:(isMoney(v)?'Variación % nominal:':v.u==='%'?'Variación en puntos porcentuales:':'Diferencia:')},...varLegend(v)]);
+    if(vP.includes('d')&&$('#showX').checked&&extremes(v,ci).ok)groups.push([{head:1,label:'Cambios destacados:'},{label:'▲1–3 mayores aumentos'},{label:'▼1–3 mayores disminuciones'},{label:'! atípico (z robusta ≥ 2)'},{label:'⇄ en sentido contrario a Bogotá (trazo discontinuo)'}]);}
   const legH=cross?52*s:legendRow(ctx,groups,M,0,iw,s,true)+8*s;const top=y+14*s,bot=yEnd-legH;
   if(mode==='pl'||mode==='tr'||mode==='va'){
     const panels=mode==='pl'?['a','b']:mode==='tr'?['a','b','d']:['d'];
@@ -398,7 +439,7 @@ function drawExport(){
       const fs=Math.round((n===3&&!stacked?38:46)*s);
       const hatch=$('#hatch').checked,dim=$('#dimns').checked;
       drawMapC(ctx,[px,py+8*s,pw,ph-8*s],i=>{const c=cell(v,ci,i);if(p==='d'){const ch=change(v,c);return {color:varColor(chgVal(v,ch)),alpha:dim&&ch&&ch.sig==='ns'?.35:1}}
-        const x=p==='a'?c.a:c.b,cvv=p==='a'?c.ca:c.cb;return {color:colorOf(x),hatch:hatch&&x!=null&&cvv>15}},s,'end');
+        const x=p==='a'?c.a:c.b,cvv=p==='a'?c.ca:c.cb;return {color:colorOf(x),hatch:hatch&&x!=null&&cvv>15}},s,'end',p==='d'&&$('#showX').checked?extremes(v,ci).flag:null);
       // header drawn over the empty upper-left corner of the panel, with a paper halo
       const halo=(t,x,yy,font,col)=>{ctx.font=font;ctx.textAlign='left';ctx.lineJoin='round';ctx.lineWidth=7*s;ctx.strokeStyle=LIGHT['--bg'];ctx.strokeText(t,x,yy);ctx.fillStyle=col;ctx.fillText(t,x,yy)};
       halo(p==='a'?'2021':p==='b'?'2025':'VARIACIÓN 2021–2025',px,py+28*s,`700 ${Math.round(15*s)}px ${FB}`,p==='d'?LIGHT['--fg']:LIGHT['--coral']);
@@ -410,6 +451,9 @@ function drawExport(){
       [[sc.up,'UPL con aumento significativo','--d5'],[sc.down,'UPL con disminución significativa','--d1'],[sc.ns,'UPL sin cambio significativo','--muted']].forEach(([nn,l,c])=>{
         txt(ctx,String(nn),sx,yy+58*s,`600 ${Math.round(64*s)}px ${FD}`,LIGHT[c]);txt(ctx,l,sx,yy+82*s,`500 ${Math.round(16*s)}px ${FB}`,LIGHT['--ink']);yy+=118*s});
       if(sc.nd)txt(ctx,`${sc.nd} sin prueba (falta CV)`,sx,yy+10*s,`italic 400 ${Math.round(14*s)}px ${FB}`,LIGHT['--muted']);
+      const X=extremes(v,ci);if($('#showX').checked&&X.ok&&(X.up.length||X.down.length)){yy+=(sc.nd?34:14)*s;
+        [['Mayores aumentos',X.up,'▲'],['Mayores disminuciones',X.down,'▼']].forEach(([h,L,b])=>{if(!L.length)return;txt(ctx,h.toUpperCase(),sx,yy,`700 ${Math.round(12.5*s)}px ${FB}`,LIGHT['--coral']);yy+=19*s;
+          L.forEach((r,k)=>{if(yy>bot-6*s)return;const tg=(r.atip?' !':'')+(r.contra?' ⇄':'');txt(ctx,`${b}${k+1} ${U[r.i].n}`,sx,yy,`500 ${Math.round(14*s)}px ${FB}`,LIGHT['--ink']);txt(ctx,varTxt(v,r.x)+tg,sx+sw2,yy,`600 ${Math.round(14*s)}px ${FB}`,LIGHT['--fg'],'right');yy+=19*s});yy+=8*s})}
     }
     legendRow(ctx,groups,M,bot+20*s,iw,s);
   }else if(mode==='sc'){
