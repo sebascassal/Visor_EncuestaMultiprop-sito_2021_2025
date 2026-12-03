@@ -1,0 +1,884 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>Visor UPL Bogotá 2021–2025</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
+<style>
+/* Editorial yearbook style: paper ground, navy condensed figures, coral section kickers with hairline rules, flat block maps with numbered markers */
+:root{
+  --bg:#f7f4ee; --panel:#fffdf9; --soft:#efe9de; --fg:#26265e; --ink:#2b2b3a; --muted:#6c6a78; --line:#ddd6c9;
+  --navy:#2a2a6e; --coral:#e8594a; --orange:#f29a2e; --sky:#1e9ad6; --sun:#f6c445;
+  --accent:var(--navy); --accent-soft:#e7e5f1;
+  --nodata:#e4ded3; --hatch:#5d5a6e; --sel:#1e9ad6; --up:#c9372c; --down:#2563a6; --ns:#8d8a96;
+  --d1:#24589c; --d2:#8fbde3; --d3:#efe9de; --d4:#f1a089; --d5:#c9372c;
+  --s1:#fcebc4; --s2:#f8cb78; --s3:#f29a2e; --s4:#d4652a; --s5:#8f3d1d;
+  --b11:#e9e4da; --b21:#efb3a2; --b31:#d65a48; --b12:#a9cfe6; --b22:#b39aa5; --b32:#9c4d55; --b13:#3f93c8; --b23:#4f6f96; --b33:#3b3563;
+  --f-display:"Oswald","Arial Narrow",system-ui,sans-serif; --f-body:"Barlow",system-ui,sans-serif;
+  --r:4px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16172c; --panel:#1d1f38; --soft:#24264a; --fg:#ecebff; --ink:#e4e2ee; --muted:#a3a1b8; --line:#363863;
+  --navy:#c9c8ff; --coral:#ff7f6e; --orange:#ffad4d; --sky:#5cc0f2; --sun:#ffd466;
+  --accent-soft:#2a2c55;
+  --nodata:#2a2c4d; --hatch:#c3c1d6; --sel:#5cc0f2; --up:#ff8a77; --down:#7fb6f0; --ns:#8d8ba3;
+  --d1:#86bbf2; --d2:#3e6aa0; --d3:#34365a; --d4:#a9493c; --d5:#ff8a77;
+  --s1:#3b2f2a; --s2:#7a4a23; --s3:#c06f25; --s4:#f29a2e; --s5:#fcd48a;
+  --b11:#34365a; --b21:#8a4a45; --b31:#e0705e; --b12:#35608a; --b22:#7a6680; --b32:#c46d72; --b13:#4fa6dc; --b23:#8b9bd0; --b33:#e7e3ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16172c; --panel:#1d1f38; --soft:#24264a; --fg:#ecebff; --ink:#e4e2ee; --muted:#a3a1b8; --line:#363863;
+  --navy:#c9c8ff; --coral:#ff7f6e; --orange:#ffad4d; --sky:#5cc0f2; --sun:#ffd466;
+  --accent-soft:#2a2c55;
+  --nodata:#2a2c4d; --hatch:#c3c1d6; --sel:#5cc0f2; --up:#ff8a77; --down:#7fb6f0; --ns:#8d8ba3;
+  --d1:#86bbf2; --d2:#3e6aa0; --d3:#34365a; --d4:#a9493c; --d5:#ff8a77;
+  --s1:#3b2f2a; --s2:#7a4a23; --s3:#c06f25; --s4:#f29a2e; --s5:#fcd48a;
+  --b11:#34365a; --b21:#8a4a45; --b31:#e0705e; --b12:#35608a; --b22:#7a6680; --b32:#c46d72; --b13:#4fa6dc; --b23:#8b9bd0; --b33:#e7e3ff; color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding-block:14px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:26px}
+/* running head, like a printed page */
+.run{display:flex;justify-content:space-between;gap:12px;font-size:.78rem;color:var(--muted);border-bottom:1px solid var(--coral);padding-bottom:6px}
+.run i{font-style:italic}
+/* section kicker: coral caps + italic subline over a hairline */
+.kick{display:grid;gap:0;border-top:1px solid var(--coral);padding-top:6px;margin-bottom:12px}
+.kick b{font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--coral)}
+.kick i{font-size:.8rem;color:var(--coral);opacity:.85}
+header.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:end}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.02;margin:0;color:var(--fg);letter-spacing:-.005em;text-wrap:balance}
+.sub{color:var(--ink);margin:10px 0 0;max-width:66ch}
+.sub i{color:var(--muted)}
+.figs{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:flex-end;align-items:flex-end}
+.fig{display:grid;line-height:1}
+.fig strong{font-family:var(--f-display);font-weight:600;font-size:clamp(2.4rem,5vw,3.6rem);color:var(--fg);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.fig span{font-size:.85rem;color:var(--ink);margin-top:4px}
+.fig em{font-size:.8rem;color:var(--muted)}
+.btn{font:inherit;font-size:.88rem;font-weight:600;border:1.5px solid var(--fg);background:transparent;color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;line-height:1.2}
+.btn:hover{background:var(--fg);color:var(--bg)}
+.btn.primary{background:var(--fg);color:var(--bg)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.controls{display:grid;grid-template-columns:minmax(150px,1fr) minmax(220px,2.6fr) minmax(150px,1fr) auto;gap:14px;align-items:end;background:var(--soft);border-radius:var(--r);padding:14px 16px}
+.controls label,.cross .ctl label{display:grid;gap:4px;font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--coral);font-weight:700;min-width:0}
+select,input[type=search]{font:inherit;font-size:.95rem;text-transform:none;letter-spacing:0;color:var(--fg);font-weight:500;background:var(--panel);border:0;border-bottom:1.5px solid var(--fg);border-radius:2px;padding:7px 9px;width:100%;min-width:0}
+.toggles{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.88rem}
+.toggles label{display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-size:.88rem;color:var(--ink);font-weight:500}
+.toggles select{width:auto;padding:4px 6px;font-size:.88rem}
+input[type=checkbox]{accent-color:var(--coral)}
+.ind{display:grid;gap:8px}
+.ind h2{font-family:var(--f-display);font-weight:500;font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.15;margin:0;color:var(--fg);text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.76rem;padding:2px 10px;border-radius:999px;background:transparent;color:var(--fg);border:1px solid var(--fg);font-weight:500}
+.chip.warn{border-color:var(--coral);color:var(--coral);background:transparent}
+.note{font-size:.86rem;color:var(--muted);margin:0;max-width:110ch;font-style:italic}
+.planes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.plane{min-width:0;display:grid;gap:6px;align-content:start}
+.plane-h{display:grid;gap:2px;border-top:1px solid var(--coral);padding-top:6px}
+.plane-h .yr{font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--coral)}
+.plane.var .plane-h{border-top-color:var(--fg)}
+.plane.var .yr{color:var(--fg)}
+.bogfig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;line-height:1.05}
+.bogfig strong{font-family:var(--f-display);font-weight:600;font-size:clamp(1.9rem,3.4vw,2.6rem);color:var(--fg);font-variant-numeric:tabular-nums}
+.bogfig span{font-size:.82rem;color:var(--ink)}
+.bogfig span i{color:var(--muted)}
+svg.map{width:100%;height:auto;max-height:min(64vh,540px);display:block;margin:0 auto;touch-action:manipulation}
+svg.map path.u{stroke:var(--bg);stroke-width:1.1;cursor:pointer;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+svg.map path.u:hover{stroke:var(--fg);stroke-width:1.8}
+svg.map path.hl{stroke:var(--sky);stroke-width:2.8}
+svg.map path.on{stroke:var(--fg);stroke-width:3}
+svg.map g.lab{pointer-events:none}
+svg.map text.nm{fill:var(--fg);paint-order:stroke;stroke:var(--bg);font-family:var(--f-body);font-weight:600}
+svg.map circle.mk{fill:var(--navy)}
+svg.map text.num{fill:var(--bg);font-family:var(--f-display);font-weight:600}
+svg.map[data-lab="num"] text.nm{display:none}
+svg.map:not([data-lab="num"]) circle.mk,svg.map:not([data-lab="num"]) text.num{display:none}
+.legends{display:grid;grid-template-columns:2fr 1fr;gap:22px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:.8rem;color:var(--ink)}
+.legend .sw{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:18px;height:12px;display:inline-block}
+.below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:26px;align-items:start}
+.card{min-width:0}
+.card h3{font-family:var(--f-display);font-weight:500;font-size:1.4rem;margin:0 0 8px;color:var(--fg);display:flex;align-items:center;gap:10px}
+.kv{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 14px;font-variant-numeric:tabular-nums;align-items:baseline}
+.kv .h{font-size:.74rem;color:var(--coral);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.kv .big{font-family:var(--f-display);font-size:clamp(1.8rem,3vw,2.4rem);font-weight:600;color:var(--fg);line-height:1.05}
+.lowp{color:var(--coral);font-size:.76rem;font-style:italic}
+.sig{display:inline-block;font-size:.76rem;font-weight:600;padding:1px 9px;border-radius:999px;border:1.5px solid currentColor}
+.sig.up{color:var(--up)}.sig.down{color:var(--down)}.sig.ns{color:var(--ns)}
+.locs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.num-b{display:inline-grid;place-items:center;min-width:1.75em;height:1.75em;padding:0 .3em;border-radius:999px;background:var(--navy);color:var(--bg);font-family:var(--f-display);font-weight:600;font-size:.78rem;line-height:1}
+.card h3 .num-b{font-size:1rem}
+.tbl{overflow:auto;max-height:540px;border-top:1.5px solid var(--fg)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.88rem}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--bg);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--coral);font-weight:700;cursor:pointer;user-select:none}
+td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}
+td:first-child{width:2.4em}
+tr{cursor:pointer}tr:hover td{background:var(--soft)}tr.on td{background:var(--accent-soft);font-weight:600}
+td .lp{color:var(--coral)}
+.fichas{display:grid;gap:10px}
+.fichas .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fichas .bar select{width:auto;min-width:220px}
+.pages{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pages img{width:100%;border-radius:2px;cursor:zoom-in;background:#fff;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(38,38,94,.12)}
+.lb{position:fixed;inset:0;background:rgba(22,23,44,.86);display:flex;align-items:center;justify-content:center;z-index:50;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lb img{max-height:100%;max-width:100%;border-radius:2px;background:#fff}
+.lb button{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));background:#fff;color:#26265e;border-color:#fff}
+.tip{position:fixed;pointer-events:none;background:var(--panel);border-top:3px solid var(--coral);border-radius:2px;padding:8px 10px;font-size:.84rem;box-shadow:0 8px 22px rgba(22,23,44,.2);z-index:40;max-width:270px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tip b{font-family:var(--f-display);font-weight:600;font-size:1rem;color:var(--fg)}
+.foot{font-size:.8rem;color:var(--muted);font-style:italic;border-top:1px solid var(--coral);padding-top:8px}
+@media (max-width:860px){header.hero{grid-template-columns:1fr}.figs{justify-content:flex-start}.controls{grid-template-columns:1fr 1fr}.below{grid-template-columns:1fr}.planes{grid-template-columns:1fr 1fr}.plane.var{grid-column:1/-1}.legends{grid-template-columns:1fr}}
+@media (max-width:560px){.controls{grid-template-columns:1fr}.planes{grid-template-columns:1fr}.plane.var{grid-column:auto}.pages{grid-template-columns:1fr}.run span:last-child{display:none}}
+@media (prefers-reduced-motion:no-preference){svg.map path.u{transition:fill .25s}}
+/* cruce */
+.cross{display:grid;gap:14px}
+.cross .ctl{display:grid;grid-template-columns:auto minmax(150px,1fr) minmax(220px,2.6fr) minmax(150px,1fr) minmax(150px,1fr);gap:14px;align-items:end;background:var(--soft);border-radius:var(--r);padding:12px 14px}
+.axb{font-family:var(--f-display);font-weight:600;font-size:1.6rem;color:var(--bg);background:var(--fg);width:44px;height:44px;border-radius:999px;display:grid;place-items:center;align-self:center}
+.xgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
+svg.sc{width:100%;height:auto;display:block}
+svg.sc text{font-size:10px;fill:var(--muted);font-family:var(--f-body)}
+svg.sc .pl{fill:var(--fg);font-size:9.5px;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:2.5px;pointer-events:none}
+svg.sc circle{stroke:var(--bg);stroke-width:1.4;cursor:pointer}
+svg.sc circle.on{stroke:var(--fg);stroke-width:2.5}
+svg.sc line.ax{stroke:var(--line)}svg.sc line.ref{stroke:var(--coral);stroke-dasharray:4 3}
+.bvleg{display:grid;grid-template-columns:auto auto;gap:6px 12px;align-items:center;font-size:.8rem;color:var(--ink)}
+.bvgrid{display:grid;grid-template-columns:repeat(3,16px);grid-template-rows:repeat(3,16px);gap:2px}
+.quads{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
+.quad{border-top:1px solid var(--coral);padding-top:6px;font-size:.86rem;min-width:0}
+.quad b{display:block;font-weight:700;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--coral);margin-bottom:4px}
+.stat{font-variant-numeric:tabular-nums}
+@media (max-width:860px){.cross .ctl{grid-template-columns:auto 1fr 1fr}.cross .ctl label:nth-of-type(2){grid-column:2/-1}.xgrid{grid-template-columns:1fr}}
+@media (max-width:560px){.cross .ctl{grid-template-columns:1fr}.cross .ctl label:nth-of-type(2){grid-column:auto}.quads{grid-template-columns:1fr}}
+/* mobile: plane tabs, selection bar, options drawer */
+.ptabs{display:none;gap:0;border:1.5px solid var(--fg);border-radius:999px;overflow:hidden;position:sticky;top:6px;z-index:5;background:var(--bg)}
+.ptabs button{flex:1;font:inherit;font-weight:600;font-size:.92rem;border:0;background:transparent;color:var(--fg);padding:10px 4px;min-height:44px;cursor:pointer}
+.ptabs button+button{border-left:1.5px solid var(--fg)}
+.ptabs button[aria-selected="true"]{background:var(--fg);color:var(--bg)}
+.opts>summary{cursor:pointer;font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--coral);font-weight:700;list-style:none;padding:4px 0}
+.opts>summary::-webkit-details-marker{display:none}
+.opts>summary::after{content:" ▾"}.opts[open]>summary::after{content:" ▴"}
+.opts[open]>summary{margin-bottom:8px}
+.selbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--soft);border-left:3px solid var(--coral);padding:10px 12px;font-variant-numeric:tabular-nums}
+.selbar b{font-family:var(--f-display);font-weight:500;font-size:1.15rem;color:var(--fg)}
+.selbar .v{font-size:.9rem}.selbar .v strong{font-family:var(--f-display);font-weight:600;font-size:1.1rem;color:var(--fg)}
+.selbar .sp{flex:1}
+@media (min-width:701px){.opts>summary{display:none}}
+@media (max-width:700px){
+  body{font-size:15px}
+  .wrap{gap:20px}
+  .ptabs{display:flex}
+  .planes{grid-template-columns:1fr!important}
+  .planes[data-tab="a"] .plane:not([data-p="a"]),.planes[data-tab="b"] .plane:not([data-p="b"]),.planes[data-tab="d"] .plane:not([data-p="d"]){display:none}
+  .plane.var{grid-column:auto!important}
+  svg.map{max-height:72vh}
+  select,input[type=search],textarea{font-size:16px;min-height:44px}
+  .btn{min-height:44px;padding:9px 16px}
+  .toggles label{min-height:36px}
+  input[type=checkbox]{width:20px;height:20px}
+  .figs{gap:6px 18px;flex-wrap:nowrap;justify-content:space-between}.fig strong{font-size:2rem}.fig em{display:none}.fig span{font-size:.8rem}
+  header.hero{gap:14px}.sub{font-size:.95rem}
+  .tbl{max-height:65vh;-webkit-overflow-scrolling:touch}
+  table{font-size:.84rem}th,td{padding:8px 6px}
+  .kv .big{font-size:1.9rem}
+  .bogfig strong{font-size:2.3rem}
+  .cross .ctl{padding:12px}
+  .axb{width:38px;height:38px;font-size:1.3rem}
+  .expprev{padding:8px}
+  .run{font-size:.72rem}
+}
+/* palettes */
+.palprev{display:inline-flex;gap:10px;align-items:center}.palprev span{display:inline-flex}.palprev i{width:14px;height:12px;display:block}
+/* export + método */
+.expq{margin-top:-8px}.expl{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--coral);font-weight:700}
+a.btn{text-decoration:none;display:inline-block}
+.expgrid{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2.2fr);gap:24px;align-items:start}
+.expctl{display:grid;gap:12px;align-content:start}
+.expctl label{display:grid;gap:4px;font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--coral);font-weight:700}
+.expctl p{margin:0}
+textarea{font:inherit;font-size:.9rem;text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink);background:var(--panel);border:0;border-bottom:1.5px solid var(--fg);border-radius:2px;padding:8px;width:100%;resize:vertical}
+.expprev{background:var(--soft);padding:12px;border-radius:var(--r);display:grid;place-items:center}
+.expprev canvas{width:100%;height:auto;max-height:75vh;object-fit:contain;box-shadow:0 8px 24px rgba(38,38,94,.14);background:#f7f4ee}
+.mcols{columns:3 300px;column-gap:32px}
+.mcols>div{display:contents}
+.metodo h4{font-family:var(--f-display);font-weight:500;font-size:1.12rem;color:var(--fg);margin:0 0 4px;break-after:avoid}
+.metodo p{margin:0 0 14px;font-size:.9rem;break-inside:avoid-column}
+.metodo b{color:var(--fg)}
+@media (max-width:860px){.expgrid{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+  <div class="run"><span>Encuesta Multipropósito · <i>Bogotá por Unidades de Planeamiento Local</i></span><span>2021 | 2025</span></div>
+  <header class="hero">
+    <div>
+      <div class="kick"><b>Visor comparado</b><i>Dos años, un mismo plano</i></div>
+      <h1>Bogotá por UPL: 2021 frente a 2025</h1>
+      <p class="sub">Elija un tema y un indicador. Los planos de 2021 y 2025 comparten la escala de color; el tercero muestra la variación entre ambos años. <i>Haga clic en una UPL para ver su detalle.</i></p>
+      <p style="margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px"><button class="btn" id="goFichas" type="button">Ir a las fichas de localidad ↓</button><a class="btn" href="#exportar">Exportar imágenes ↓</a><a class="btn" href="#metodo">Nota metodológica ↓</a></p>
+    </div>
+    <div class="figs">
+      <div class="fig"><strong>33</strong><span>UPL</span><em>30 urbanas y 3 rurales</em></div>
+      <div class="fig"><strong id="nInd">723</strong><span>indicadores</span><em>comparables entre años</em></div>
+      <div class="fig"><strong>19</strong><span>fichas</span><em>de localidad 2025</em></div>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="Selección del indicador">
+    <label for="tema">Tema<select id="tema"></select></label>
+    <label for="q">Indicador
+      <input type="search" id="q" placeholder="Buscar: arriendo, internet, pobreza…" autocomplete="off">
+      <select id="ind"></select>
+    </label>
+    <label for="cat">Categoría que se mapea<select id="cat"></select></label>
+    <details class="opts" id="opts"><summary>Opciones de visualización</summary>
+    <div class="toggles">
+      <label><input type="checkbox" id="hatch" checked> Rayar CV &gt; 15 %</label>
+      <label><input type="checkbox" id="rural"> Bogotá completa (con zona rural)</label>
+      <label><input type="checkbox" id="dimns" checked> Atenuar cambios no significativos</label>
+      <label>Paleta de los años <select id="palS"></select></label>
+      <label>Paleta de la variación <select id="palD"></select></label>
+      <span class="palprev" id="palPrev" aria-hidden="true"></span>
+      <label>Etiquetas <select id="labels"><option value="nm">Nombres</option><option value="num">Números</option><option value="no">Ninguna</option></select></label>
+    </div>
+    </details>
+  </section>
+
+  <section class="ind" aria-live="polite">
+    <div class="kick" style="margin:0"><b>Indicador</b><i>Lo que muestran los planos</i></div>
+    <h2 id="indTitle">Cargando datos…</h2>
+    <div class="chips" id="indChips"></div>
+    <p class="note" id="indNote"></p>
+  </section>
+
+  <div class="ptabs" role="tablist" aria-label="Plano visible">
+    <button type="button" role="tab" data-t="a" aria-selected="true">2021</button><button type="button" role="tab" data-t="b" aria-selected="false">2025</button><button type="button" role="tab" data-t="d" aria-selected="false">Variación</button><button type="button" role="tab" data-t="all" aria-selected="false">Los tres</button>
+  </div>
+  <section class="planes" id="planes" data-tab="a">
+    <div class="plane" data-p="a"><div class="plane-h"><span class="yr">2021</span><div class="bogfig" id="bog21"></div></div><svg class="map" id="m21" role="img" aria-label="Plano de UPL, 2021"></svg></div>
+    <div class="plane" data-p="b"><div class="plane-h"><span class="yr">2025</span><div class="bogfig" id="bog25"></div></div><svg class="map" id="m25" role="img" aria-label="Plano de UPL, 2025"></svg></div>
+    <div class="plane var" data-p="d"><div class="plane-h"><span class="yr">Variación 2021–2025</span><div class="bogfig" id="bogvar"></div></div><svg class="map" id="mvar" role="img" aria-label="Plano de UPL, variación 2021 a 2025"></svg></div>
+  </section>
+  <div class="selbar" id="selbar" hidden></div>
+  <div class="legends"><div class="legend" id="legend"></div><div class="legend" id="legendVar"></div></div>
+  <div class="toggles expq"><span class="expl">Exportar imagen:</span><button class="btn" type="button" data-exp="pl">2021 y 2025</button><button class="btn" type="button" data-exp="va">Variación</button><button class="btn" type="button" data-exp="tr">Los tres planos</button></div>
+
+  <section class="below">
+    <div class="card"><div class="kick"><b>Detalle</b><i>Bogotá o la UPL elegida</i></div><div id="detail"></div></div>
+    <div class="card">
+      <div class="kick"><b>Las 33 UPL</b><i>Ordene por cualquier columna</i></div>
+      <div class="tbl"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="card cross" id="cruce">
+    <div>
+      <div class="kick"><b>Cruce de indicadores</b><i>Dos variables, un mismo territorio</i></div>
+      <p class="note">Elija un indicador para cada eje, de cualquier tema, y si cada uno se mide en 2021, en 2025 o como variación. Es un cruce entre promedios territoriales: muestra qué UPL combinan ambas situaciones, no cuántas personas u hogares las tienen a la vez (para eso se necesitan los microdatos).</p>
+    </div>
+    <div class="ctl">
+      <span class="axb" aria-hidden="true">X</span>
+      <label for="temaX">Tema del eje X<select id="temaX"></select></label>
+      <label for="qX">Indicador del eje X
+        <input type="search" id="qX" placeholder="Buscar indicador…" autocomplete="off">
+        <select id="indX"></select>
+      </label>
+      <label for="catX">Categoría X<select id="catX"></select></label>
+      <label for="medX">Medida X<select id="medX"><option value="b">Valor 2025</option><option value="a">Valor 2021</option><option value="d">Variación 2021–2025</option></select></label>
+    </div>
+    <div class="ctl">
+      <span class="axb" aria-hidden="true">Y</span>
+      <label for="temaY">Tema del eje Y<select id="temaY"></select></label>
+      <label for="qY">Indicador del eje Y
+        <input type="search" id="qY" placeholder="Buscar indicador…" autocomplete="off">
+        <select id="indY"></select>
+      </label>
+      <label for="catY">Categoría Y<select id="catY"></select></label>
+      <label for="medY">Medida Y<select id="medY"><option value="b">Valor 2025</option><option value="a">Valor 2021</option><option value="d">Variación 2021–2025</option></select></label>
+    </div>
+    <div class="toggles"><button class="btn" type="button" id="useTop">Usar en X el indicador de los planos</button><button class="btn" type="button" id="swapXY">Intercambiar ejes</button><span class="expl">Exportar:</span><button class="btn" type="button" data-exp="sc">Dispersión</button><button class="btn" type="button" data-exp="bv">Mapa bivariado</button></div>
+    <div class="xgrid">
+      <div><svg class="sc" id="scatter" viewBox="0 0 560 400" role="img" aria-label="Diagrama de dispersión por UPL"></svg><p class="note stat" id="corr"></p></div>
+      <div style="display:grid;gap:8px">
+        <svg class="map" id="mbv" role="img" aria-label="Mapa bivariado por UPL"></svg>
+        <div class="bvleg" id="bvleg"></div>
+      </div>
+    </div>
+    <div class="quads" id="quads"></div>
+  </section>
+
+  <section class="card" id="exportar">
+    <div class="kick"><b>Exportar imagen</b><i>Imágenes autoexplicativas para compartir o publicar</i></div>
+    <div id="exp" class="expgrid">
+      <div class="expctl">
+        <label for="expMode">Contenido<select id="expMode">
+          <option value="pl">Planos 2021 y 2025</option><option value="va">Variación 2021–2025</option><option value="tr">Los tres planos</option>
+          <option value="sc">Cruce: dispersión</option><option value="bv">Cruce: mapa bivariado</option></select></label>
+        <label for="expFmt">Formato<select id="expFmt"><option value="169">Horizontal 16:9 (1600 × 900)</option><option value="45">Vertical 4:5 (1080 × 1350)</option><option value="11">Cuadrado 1:1 (1080 × 1080)</option></select></label>
+        <label for="expBg">Fondo<select id="expBg"><option value="light">Claro (papel)</option><option value="dark">Oscuro (azul noche)</option></select></label>
+        <p class="note">La imagen usa el indicador, la categoría, las etiquetas, el rayado de CV y la UPL elegida tal como están en el visor, y añade título, unidades, escala, valor de Bogotá, fuente y notas de lectura. Se exporta al doble de resolución.</p>
+        <p><button class="btn primary" type="button" id="expSave">Descargar PNG</button></p>
+        <p class="note" id="expMsg" aria-live="polite"></p>
+        <label for="expText">Texto descriptivo sugerido (pie de imagen o texto alternativo)<textarea id="expText" rows="6"></textarea></label>
+      </div>
+      <div class="expprev"><canvas id="expCanvas" aria-label="Vista previa de la imagen a exportar"></canvas></div>
+    </div>
+  </section>
+
+  <section class="card fichas" id="fichas">
+    <div class="kick" style="margin:0"><b>Fichas de localidad 2025</b><i>Secretaría Distrital de Planeación, cifras preliminares</i></div>
+    <div class="bar">
+      <select id="loc" aria-label="Localidad"></select>
+      <button class="btn" id="resumen" type="button">Ranking de las 19 localidades</button>
+    </div>
+    <p class="note" id="locNote">Elija una localidad para ver su ficha (SDP, cifras 2025 preliminares) y resaltar en los planos las UPL que la cubren.</p>
+    <div class="pages" id="pages"></div>
+  </section>
+
+  <section class="card metodo" id="metodo">
+    <div class="kick"><b>Nota metodológica</b><i>Cómo se construyó el visor y cómo leerlo</i></div>
+    <div class="mcols">
+      <div>
+        <h4>1. Fuentes</h4>
+        <p>Encuesta Multipropósito (EM) de Bogotá, de la Secretaría Distrital de Planeación (SDP) y el DANE. Para 2021 se usaron los cuadros de salida por UPL con coeficiente de variación (cálculos del 13 de septiembre de 2023) y los indicadores compuestos por UPL. Para 2025 se usaron la salida general con CV (cálculos del 25 de octubre de 2026) y las variables adicionales con CV (22 de octubre de 2026). <b>Las cifras de 2025 son provisionales.</b> Las fichas de localidad son las de SDP 2025, también preliminares. El visor no recalcula nada desde microdatos: reproduce las cifras publicadas.</p>
+        <h4>2. Unidad territorial</h4>
+        <p>Se usan las 33 Unidades de Planeamiento Local (UPL) del Decreto 555 de 2021: 30 urbanas y 3 rurales (Sumapaz, Cuenca del Tunjuelo y Cerros Orientales). La UPL es la única desagregación publicada en ambos años: 2021 no trae localidades en la base principal, y 2025 agrega localidades y UTIEM, que no tienen par en 2021. Los límites vienen de Datos Abiertos Bogotá y se simplificaron solo para dibujarlos. Las localidades que cubre cada UPL se calcularon por superposición de áreas: se listan las que ocupan al menos el 3 % de la UPL y se resaltan las que ocupan al menos el 5 %.</p>
+        <h4>2a. De dónde sale el dato UPL de 2021</h4>
+        <p>Las UPL nacen con el POT (Decreto 555, diciembre de 2021), así que la EM 2021 no se diseñó ni se recolectó por UPL: según la ficha del DANE (catálogo de microdatos 743), su muestra se estratificó en 80 UPZ y 15 grupos de UPZ en la cabecera de Bogotá, y por localidad en la zona rural. Las tablas por UPL de 2021 son un <b>reprocesamiento posterior de los microdatos hecho por SDP</b>, con fecha de cálculo del 13 de septiembre de 2023 (los compuestos «cantidad», del 6 de octubre de 2023). Así lo indican los cuadros: «Fuente: DANE y SDP… Cálculos: SDP-Dirección de Información y Estadísticas». SDP pide precaución con Cuenca del Tunjuelo, Cerros Orientales y Torca porque «tienen una menor correspondencia con las UPZ de la encuesta». Eso sugiere que cada hogar se asignó a una UPL según su UPZ de muestra, y que en esas tres UPL los límites no coinciden bien con las UPZ. Ni los archivos ni la documentación pública revisada del DANE describen ese procedimiento, así que conviene confirmarlo con SDP.</p>
+        <p>Esto tiene tres consecuencias. Primero, en 2021 la UPL es un <b>dominio no planeado</b>: el número de hogares por UPL no se controló en el diseño y los factores de expansión siguen calibrados a las proyecciones por localidad y UPZ (Censo 2018), no por UPL. Por eso cabe esperar CV más altos que en las localidades, sobre todo en las UPL con pocos hogares en la muestra. Segundo, el CV de SDP (método de conglomerado último) mide el error de muestreo, pero no el error de asignar a una UPL una UPZ que en realidad cae en dos; ese sesgo puede pesar justo en las tres UPL señaladas. Tercero, en la zona rural de 2021 se hizo censo en seis de las ocho localidades con ruralidad y no hay CV, así que en las UPL rurales la prueba de significancia queda incompleta. En 2025, en cambio, la salida trae UPL urbanas y rurales y UTIEM como desagregaciones propias, lo que apunta a un diseño que ya considera las UPL. Esa asimetría también entra en la comparación.</p>
+        <h4>3. Comparabilidad</h4>
+        <p>De 861 preguntas en 2021 y 783 en 2025, 686 son comparables: 643 idénticas, 9 recodificadas con el mismo concepto y 34 con categorías distintas, de las que solo se muestran las categorías comunes. El visor reúne 723 indicadores entre preguntas, indicadores compuestos y 37 componentes de gasto del hogar. Quedan fuera 175 preguntas que solo existen en 2021 y 97 que solo existen en 2025. 2025 no publica los agregados de gasto, por lo que solo se comparan componentes.</p>
+      </div>
+      <div>
+        <h4>4. Variación entre años</h4>
+        <p>En los porcentajes, la variación es la diferencia en <b>puntos porcentuales</b> (2025 menos 2021). En los montos en pesos se usa la <b>variación porcentual nominal</b>: las cifras están en pesos corrientes de cada año, así que el cambio incluye la inflación (para un cambio real hay que deflactar con el IPC). En los demás promedios se usa la diferencia simple. En el plano de variación, el azul indica que el valor baja y el rojo que sube; el color no dice si el cambio es bueno o malo.</p>
+        <h4>5. Precisión (CV)</h4>
+        <p>El coeficiente de variación (CV) mide el error de muestreo relativo de cada cifra. Siguiendo el criterio del DANE, un CV de hasta 15 % se considera aceptable, y por encima de ese valor la cifra es poco precisa. Esas cifras aparecen rayadas en los planos y en rojo en la tabla. Alrededor del 35 % de las cifras por UPL de 2025 y el 31 % de las de 2021 superan el 15 %. Torca, Sumapaz, Cuenca del Tunjuelo y Cerros Orientales son las UPL menos precisas, y SDP pide precaución con Torca, Cuenca del Tunjuelo y Cerros Orientales en 2021. Un 0 publicado sin CV se trata como dato faltante.</p>
+        <h4>6. Prueba de significancia</h4>
+        <p>Cada cambio se contrasta con z = 100·(b − a) / √((a·CV<sub>a</sub>)² + (b·CV<sub>b</sub>)²), con los CV en porcentaje. Si |z| ≥ 1,96, el cambio es significativo al 95 %. Es una aproximación: trata las dos muestras como independientes y no usa el diseño muestral completo. Además, con 33 UPL por indicador, cabe esperar uno o dos «cambios significativos» por puro azar. Sin CV en alguno de los años no se hace la prueba.</p>
+      </div>
+      <div>
+        <h4>7. Escalas de color</h4>
+        <p>Los planos de 2021 y 2025 comparten una misma escala de cinco clases, formada por los quintiles de todas las cifras de UPL de los dos años, de modo que un mismo color significa lo mismo en ambos. La variación usa una escala divergente simétrica centrada en cero. Sus cortes están en el 10 % y el 50 % del percentil 85 del cambio absoluto, y los cambios sin significancia pueden atenuarse.</p>
+        <h4>8. Indicadores que piden cautela</h4>
+        <p>La <b>tasa de desempleo de 2021</b> no se publica por UPL; se deriva como 1 − TO/TGP y por eso no tiene CV ni prueba. En 2025 la TD usa otros denominadores. En el <b>ingreso per cápita</b>, 2021 usa n_ingpcugaj8 y 2025 n_ingpcugaj13: hay que confirmar con SDP que el ajuste sea el mismo. La <b>pobreza monetaria</b> de 2021 corresponde a un año pospandemia. La <b>seguridad alimentaria</b> se midió con ELCSA en 2021 y con FIES en 2025, que son escalas distintas, así que no se compara. Los compuestos UPL de 2021 rotulan «No» como «NA»; en el visor eso ya está corregido.</p>
+        <h4>9. Cruce de indicadores</h4>
+        <p>El cruce compara promedios de UPL, es decir, es un análisis ecológico. Una correlación alta indica que las UPL con más X tienden a tener más (o menos) Y, pero <b>no que los mismos hogares o personas tengan ambas condiciones</b>; para eso se necesitan los microdatos. El mapa bivariado clasifica cada indicador en terciles de las UPL, y los cuadrantes comparan cada UPL con el valor de Bogotá. Con 33 observaciones, la correlación es sensible a valores extremos como Sumapaz: conviene leer también la de Spearman.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">Fuentes: SDP y DANE, Encuesta Multipropósito 2021 (cálculos 2023-09-13) y 2025 (cálculos 2026-10-25, provisionales); límites de UPL del Decreto 555 de 2021 (Datos Abiertos Bogotá), simplificados para el visor. Cambio significativo: prueba aproximada al 95 % con los CV publicados de ambos años. Los montos están en pesos corrientes. SDP pide precaución con Torca, Cuenca del Tunjuelo y Cerros Orientales en 2021.</p>
+</div>
+<div class="tip" id="tip" hidden></div>
+<div class="lb" id="lb" hidden><img id="lbImg" alt="Página de la ficha ampliada"><button class="btn" id="lbClose" type="button">Cerrar</button></div>
+<script>
+window.META={"upl":[{"c":"UPL01","n":"Sumapaz","g":"8893,41817 15,-122 -86,-332 184,-127 97,-10 -111,-162 -289,-146 -29,-125 65,-101 14,-121 -81,-218 -140,-170 -35,-135 -86,129 -166,-17 -74,-77 -119,75 -227,-55 -120,-165 -147,-384 -70,-57 -89,-10 71,-32 -47,-28 12,-140 -168,-34 -28,-147 -218,-295 -118,74 -66,-82 30,-163 82,-128 -30,-95 84,-26 47,-85 -17,-102 -216,-51 -17,101 -83,26 -115,-162 -41,21 -113,-56 13,-76 -108,-124 -84,-10 -35,-117 -42,16 -120,-64 70,-164 -34,-31 -45,33 -41,-18 -30,-145 -225,44 -140,-117 -30,18 -60,54 -33,123 166,147 29,204 63,10 276,381 102,440 126,111 136,342 49,270 -18,293 -69,102 -109,63 116,227 -37,267 50,120 105,95 2,175 79,262 122,182 8,113 108,-52 193,-201 197,-35 163,-109 54,5 66,104 54,1 36,315 -27,72 55,318 -1,138 -45,28 2,56 20,30 51,-14 59,208 119,92 34,105 99,49 -13,217 56,192 70,73 96,-82 249,18 281,224 80,6 -282,-520 99,-210 66,-50 -28,-139 79,-171 65,-23 10,-131 128,-6","l":[["SUMAPAZ",100]],"rural":true},{"c":"UPL02","n":"Cuenca del Tunjuelo","g":"9148,44883 -19,-111 60,-186 -90,5 -136,-71 -94,-213 -7,-442 87,-79 62,-1 44,-118 -125,-417 -40,-12 -38,-105 -96,-66 -131,-25 -230,-205 -249,-18 -96,82 -70,-73 -38,-131 -104,33 -49,92 50,46 18,172 -68,606 89,97 -8,219 96,232 46,70 46,4 -5,80 85,179 36,273 46,64 -35,177 81,37 -28,47 -60,5 -10,145 -49,55 148,77 6,-59 40,8 13,-40 96,145 14,-187 107,2 -9,36 69,49 121,-31 73,-271 -77,-16 62,-48 -32,-27 45,-116 -122,-131 17,-69 127,53 9,30 -50,15 22,77 60,-65 212,-7 -29,61 35,115 118,3 -46,-51","l":[["USME",64],["CIUDAD BOLIVAR",36]],"rural":true},{"c":"UPL03","n":"Arborizadora","g":"8496,45969 6,-12 -20,9 -25,-34 8,-8 14,9 5,-6 -6,-16 17,-32 -17,-23 17,-11 -10,-15 7,-5 24,8 12,-14 -21,-3 -7,-32 12,-20 3,17 14,-16 -4,-28 11,10 16,-17 22,43 16,-12 -23,-33 15,-10 -2,-10 15,-4 1,-11 -13,-5 12,-4 0,-33 15,-14 -3,-20 -19,8 -77,-24 -20,-23 -12,0 0,11 -45,-15 -121,-87 -27,-41 -26,-11 -24,23 23,32 3,26 -9,16 -24,7 7,66 -14,33 -7,64 29,15 3,37 -25,23 -16,-7 -15,109 -29,85 51,6 154,-13 111,41 18,-29","l":[["CIUDAD BOLIVAR",99]],"rural":false},{"c":"UPL04","n":"Lucero","g":"8733,45256 -9,74 -8,-8 -11,21 -54,-15 -9,14 -39,19 -15,-21 -28,2 -8,-27 -18,-3 9,-36 -28,-2 -21,-19 -58,19 8,30 -15,5 15,44 -24,8 -16,32 21,11 12,24 -15,33 -18,-9 -12,-25 2,-37 -18,-18 -14,2 7,-22 -18,-2 -25,-34 -13,40 -40,-8 6,40 -19,47 26,11 27,41 119,86 47,16 0,-11 12,0 20,23 77,24 19,-8 3,20 9,-1 6,-12 37,-18 -2,-31 -13,-4 21,-9 -7,-10 19,-26 0,-30 49,0 17,-21 -9,-14 -6,11 -31,-10 16,-12 19,5 16,-14 -4,-14 22,-104 -1,-48 -16,1 -19,-20","l":[["CIUDAD BOLIVAR",100]],"rural":false},{"c":"UPL05","n":"Usme - Entrenubes","g":"9183,45299 6,-11 -10,-13 -7,3 -25,-50 -20,-7 -2,-14 35,-16 -9,-6 -55,11 -1,-9 26,-20 -9,-7 10,-8 -7,-8 0,-57 30,-5 23,8 5,-15 -30,-6 -3,-11 -22,-7 17,-31 61,18 15,-14 -68,-25 12,-18 -6,-5 28,-26 1,-20 -64,9 -38,-8 -11,-39 -15,-15 -9,-61 35,-55 -41,-5 -26,18 -113,9 -37,-21 -24,13 -9,32 -28,20 -19,-53 9,-13 -12,-11 2,-10 18,14 16,-9 3,-13 11,3 -9,-30 -11,-16 -40,-7 -28,-31 -27,-3 -13,10 -8,-6 1,23 -22,34 4,12 20,21 4,20 20,-15 24,31 17,9 37,65 -8,29 9,22 -29,12 20,14 -12,38 -23,-6 -2,7 37,7 -5,20 -18,17 -29,4 -15,27 21,-1 3,-11 7,11 28,1 18,16 -11,54 57,-23 21,-20 86,-6 63,-65 29,-5 8,8 -6,16 -17,-2 -17,23 10,10 -2,40 15,-2 25,16 -10,67 11,8 7,58 -9,18 -15,129 -12,18 -10,-10 -8,13 10,10 -7,16 -41,33 9,19 5,6 10,-11 27,-5 114,-75 24,-24 -3,-27 27,-22 -10,-25 6,0","l":[["USME",79],["SAN CRISTOBAL",20]],"rural":false},{"c":"UPL06","n":"Cerros Orientales","g":"9699,48234 245,-17 6,-114 46,-48 -57,-81 -83,-23 -40,-270 24,-77 71,-54 17,-127 3,-258 -79,-192 35,-34 1,-106 76,-38 16,-49 -68,-108 -165,-7 -62,-181 222,-62 4,-127 223,27 -81,-150 -3,-164 -78,-52 -38,-327 -115,8 -54,-46 -61,22 2,-104 -131,-369 -141,-26 -85,-215 -102,-19 -29,-237 -89,164 0,89 65,72 -51,65 68,25 -76,-4 -17,31 55,24 -58,12 -20,100 65,4 -33,30 116,184 -3,85 -64,65 67,76 -13,50 15,-32 20,36 44,-20 17,-78 4,86 -74,21 -17,47 62,29 72,112 -37,82 72,51 -49,24 -9,80 77,119 -37,30 60,2 -60,20 10,46 26,74 40,-21 0,53 57,53 25,150 57,39 29,98 124,46 -34,6 31,29 -22,51 32,11 -21,98 39,21 -40,29 38,79 -17,45 41,38 -25,92 99,-24 -5,48 -71,59 47,15 -42,12 -36,253 -46,25 -41,247 14,272","l":[["SANTA FE",28],["SAN CRISTOBAL",23],["USAQUEN",20],["CHAPINERO",19],["USME",10]],"rural":true},{"c":"UPL07","n":"Torca","g":"9244,48368 20,-6 19,-20 11,-59 36,-2 -4,46 16,28 9,-10 4,-43 4,37 13,16 1,-33 20,-48 5,12 42,3 27,42 30,-26 13,1 -10,46 34,-51 25,29 29,-41 4,-24 72,-7 20,-14 6,-119 12,-63 -17,-101 34,-60 -1,-58 21,-73 -13,-52 3,-20 -41,-3 -32,10 -88,6 -5,-30 -118,33 -37,-20 -36,27 -5,-10 -10,5 24,59 -23,68 -71,-128 -48,-62 -10,-65 -75,1 -5,-9 -35,-5 -9,15 -14,-5 7,13 -15,-16 -41,21 3,10 -58,7 13,33 -4,27 -20,-56 -22,10 -11,-7 7,24 -6,9 -19,-30 5,-4 -11,-3 5,-9 -27,-17 -11,-1 -25,24 -4,-13 -25,11 13,54 -2,8 -26,-12 36,38 4,14 -23,0 15,17 12,44 -8,5 -25,-11 29,26 -4,8 -25,-2 28,15 -4,34 25,-11 0,11 -21,13 15,33 29,1 -24,-9 8,-22 36,16 4,32 24,49 20,5 -7,-24 11,2 21,39 46,1 2,-36 20,-48 64,48 2,12 -43,-1 30,15 -4,32 19,7 -17,8 83,50 7,15 -49,27 -2,9 20,6 -3,7 -37,12 3,55 32,11 14,-57 30,47 -12,39 -65,68 62,35 49,15","l":[["SUBA",88],["USAQUEN",12]],"rural":false},{"c":"UPL08","n":"Britalia","g":"9367,47711 5,10 36,-27 37,20 118,-33 -74,-448 -272,106 42,107 -18,39 0,27 35,27 -4,32 -46,19 9,56 52,69 70,128 24,-67 -24,-60 10,-5","l":[["SUBA",100]],"rural":false},{"c":"UPL09","n":"Suba","g":"9230,47588 42,-17 4,-32 -35,-27 0,-27 18,-39 -42,-107 -43,32 -38,13 -98,82 -96,49 25,111 14,4 15,50 4,-27 -13,-33 58,-7 -3,-10 41,-21 15,16 -7,-13 14,5 9,-15 35,5 5,9 76,-1","l":[["SUBA",100]],"rural":false},{"c":"UPL10","n":"Tibabuyes","g":"8943,47628 11,6 18,-10 -20,-62 -13,-84 30,-208 -3,-37 -7,25 -25,1 -21,15 -53,47 -6,26 -50,21 -11,26 -54,6 -13,-12 0,-15 -14,0 -9,17 -23,13 19,56 45,12 -3,22 -17,0 3,13 30,-6 16,-27 -11,39 -16,23 52,9 -10,54 11,14 43,7 15,-12 4,13 25,-24 11,1 27,17 -5,9 11,3 -5,4 19,30 6,-9 -7,-23","l":[["SUBA",100]],"rural":false},{"c":"UPL11","n":"Engativá","g":"8810,47364 44,-17 6,-26 72,-61 27,-2 7,-25 -50,-120 -76,-144 -44,-47 -344,254 -12,6 -3,-10 -40,30 2,31 22,22 10,0 -6,-13 10,-7 54,-8 25,32 112,48 18,-24 50,26 11,-6 9,-36 26,30 -24,56 17,14 -7,21 13,12 54,-6 2,-17 15,-13","l":[["ENGATIVA",100]],"rural":false},{"c":"UPL12","n":"Fontibón","g":"8549,47104 247,-182 20,-35 -57,-32 -19,-21 -31,-45 -46,-44 -17,-45 -54,-73 -11,3 -29,-18 -63,30 -35,1 -25,-28 -14,21 -26,11 4,24 -79,14 -20,19 13,17 29,12 19,-22 21,42 48,21 6,19 -19,33 -12,4 -21,-20 20,-27 -44,-26 -7,1 -6,24 -36,-28 -15,18 -5,-29 -35,25 13,58 61,54 -25,19 -23,45 0,17 28,27 4,21 -53,-3 -23,12 -2,10 58,18 34,-1 59,14 -3,14 18,9 43,-2 13,25 -7,75 104,-76","l":[["FONTIBON",100]],"rural":false},{"c":"UPL13","n":"Tintal","g":"8304,46563 24,4 10,32 17,-13 12,5 10,43 37,-7 15,-12 25,28 32,-1 66,-30 35,18 42,-42 48,-99 31,-4 35,-33 19,-43 55,-35 -41,-84 -327,28 -3,19 15,17 -23,50 -150,166 16,-7","l":[["KENNEDY",100]],"rural":false},{"c":"UPL14","n":"Patio Bonito","g":"8199,46526 87,47 152,-169 23,-50 -15,-17 3,-27 -89,-91 -20,-9 -28,38 -135,243 22,35","l":[["KENNEDY",100]],"rural":false},{"c":"UPL15","n":"Porvenir","g":"8134,46515 29,12 -22,-56 36,20 74,-130 -208,-72 -122,-53 12,-28 22,15 8,-27 -4,-18 -9,-3 -5,-35 -11,5 -6,23 -14,-21 -8,16 -24,-15 -7,10 4,18 -13,0 -5,-13 -28,6 -10,-11 -7,21 -13,-4 -4,14 -16,0 9,11 -16,11 11,1 6,19 -24,12 -5,12 12,36 15,11 46,-5 5,16 -17,38 28,22 -11,27 -42,17 -13,24 57,2 21,-39 65,2 15,17 -13,43 59,-28 -20,27 21,22 39,18 26,44 21,1 56,-35","l":[["BOSA",93],["KENNEDY",7]],"rural":false},{"c":"UPL16","n":"Edén","g":"7954,46168 -4,7 14,15 -9,33 -22,-15 -12,28 122,53 208,72 89,-151 -124,-98 -54,47 -47,-31 -37,17 11,38 -25,-5 -11,11 -17,-15 -15,12 0,12 -7,-25 -19,0 -12,21 -13,-22 -16,-4","l":[["BOSA",64],["KENNEDY",36]],"rural":false},{"c":"UPL17","n":"Bosa","g":"7830,46167 31,-4 5,13 11,0 2,-27 27,14 8,-16 14,21 6,-23 11,-5 3,18 25,16 3,16 9,4 10,-22 19,1 7,25 0,-12 15,-12 17,15 11,-11 25,5 -11,-38 37,-17 47,31 54,-47 124,98 47,-91 -8,-160 -166,11 -52,-6 -202,44 -2,-14 -116,147 -11,26","l":[["BOSA",76],["KENNEDY",24]],"rural":false},{"c":"UPL18","n":"Kennedy","g":"8508,45951 -30,47 -99,-39 8,160 -47,91 40,23 69,85 327,-28 -67,-198 -87,-143 -114,2","l":[["KENNEDY",95],["BOSA",5]],"rural":false},{"c":"UPL19","n":"Tunjuelito","g":"8503,45959 28,-9 65,4 121,-27 -3,-61 -23,-7 15,-58 11,1 30,-106 -13,-31 50,-103 5,-108 -28,-9 -61,15 31,12 6,-11 9,14 -17,21 -51,3 2,27 -19,26 7,10 -21,9 13,4 1,32 -65,43 -1,34 -12,4 13,5 -1,11 -15,4 2,10 -14,9 3,14 20,12 -2,10 -17,8 -21,-41 -15,17 -7,-10 -7,3 7,25 -14,16 -3,-17 -12,20 7,32 21,3 -12,14 -24,-8 -7,5 10,15 -17,11 17,23 -17,32 6,16 -5,6 -14,-9 -8,8 25,34 21,-7","l":[["TUNJUELITO",99]],"rural":false},{"c":"UPL20","n":"Rafael Uribe","g":"8869,45747 33,-13 -11,-13 13,-31 25,-33 25,-10 -17,-8 14,-19 2,-70 -8,-34 16,-16 7,-31 47,-39 7,-16 -10,-10 8,-13 10,10 14,-23 13,-124 9,-18 -7,-58 -11,-8 10,-67 -25,-16 -15,2 2,-40 -10,-10 17,-23 17,2 6,-16 -8,-8 -29,5 -63,65 -86,6 -21,20 -59,22 -3,45 -24,15 4,32 11,-2 -39,54 19,20 16,-1 1,17 -19,102 1,47 -12,7 22,-3 28,9 -5,109 -50,106 36,80 80,18 19,-20","l":[["USME",62],["RAFAEL URIBE URIBE",38]],"rural":false},{"c":"UPL21","n":"San Cristóbal","g":"9272,45768 -19,-24 -5,8 -9,-11 8,-33 11,-5 -1,-9 25,14 17,-7 -7,-10 32,-9 19,-38 -6,-16 -14,5 7,-12 -9,-4 8,-5 -12,-31 -10,9 8,13 -8,34 15,6 -7,16 -18,16 -9,-12 -23,22 -14,-24 -4,13 -2,-25 -5,26 -17,4 -2,-18 22,-30 -19,-1 5,-23 -20,-36 -20,7 -13,-23 23,-12 -10,-17 51,-36 4,-30 -13,-40 12,-15 -24,-32 -18,-64 -19,-14 5,29 -27,22 3,27 -46,44 -129,71 -14,-24 -6,5 -7,31 -17,21 9,29 -2,70 -14,19 20,10 97,109 97,135 38,-33 39,-65 18,-9 -1,-13 15,-10 11,12 1,-7","l":[["SAN CRISTOBAL",97],["RAFAEL URIBE URIBE",3]],"rural":false},{"c":"UPL22","n":"Restrepo","g":"8954,45647 -25,10 -25,33 -13,31 11,13 -29,8 -23,25 -80,-18 -23,-53 -30,106 -11,-1 -15,58 23,7 3,61 -25,7 99,4 138,44 39,-35 41,2 84,-24 58,-32 -97,-135 -100,-111","l":[["RAFAEL URIBE URIBE",55],["ANTONIO NARIÑO",45]],"rural":false},{"c":"UPL23","n":"Centro Histórico","g":"9423,46240 -34,-27 -40,-97 8,-7 -6,-30 6,6 5,-7 -3,-39 49,-24 -43,-25 -12,5 -1,-22 -16,-9 7,-37 -2,9 20,18 -9,-21 21,-51 -11,-21 -19,3 2,-30 -8,1 -6,-22 -19,-11 -6,-10 8,-6 -14,-16 -5,8 -11,-14 -5,13 -26,-11 -64,94 -79,58 -101,31 -41,-2 -39,35 80,68 159,197 44,-8 60,-85 31,62 20,114 58,-19 -4,-49 8,-9 21,4 3,-11 14,-6","l":[["LOS MARTIRES",42],["SANTA FE",42],["CANDELARIA",13],["CHAPINERO",3]],"rural":false},{"c":"UPL24","n":"Chapinero","g":"9435,46414 -11,-5 1,-31 -25,-42 10,-6 -4,-35 -16,-5 60,-20 -5,-17 -26,4 0,14 -29,-3 16,-11 -21,-4 -8,10 4,47 -58,20 36,194 16,33 53,311 88,-18 123,-62 -12,-20 2,-14 -27,-20 3,-50 -32,4 3,-45 -28,2 5,-41 -15,3 -8,-10 2,-47 -11,0 -7,-16 9,-39 -9,0 -1,-13 -47,-40 -12,-32 12,-21 -31,25","l":[["CHAPINERO",100]],"rural":false},{"c":"UPL25","n":"Usaquén","g":"9791,47297 -4,-38 18,-24 -26,-11 -14,-26 4,-17 10,-2 2,-27 -16,2 -22,-81 32,-14 -2,-10 10,-5 -14,-16 -15,9 -10,-14 -5,-47 26,-51 -14,-22 -18,11 2,-18 16,-19 -3,-12 7,-2 -31,-29 34,-6 -33,-19 -26,14 1,-12 -10,-8 -29,0 -22,-15 -123,62 -88,18 85,510 59,-13 182,-89 6,36 31,-15","l":[["USAQUEN",100]],"rural":false},{"c":"UPL26","n":"Toberín","g":"9574,47710 198,-20 -5,-69 4,-19 18,-3 -7,-33 22,-15 -9,-16 12,-26 -12,-17 20,-9 -7,-46 22,3 1,-9 19,-6 -6,-10 -43,10 2,-15 15,-13 0,-23 56,-23 -8,-34 13,-4 0,-11 -37,-8 -53,37 0,8 -9,-12 10,-9 1,-21 -31,15 -6,-36 -182,89 -59,13 61,332","l":[["USAQUEN",100]],"rural":false},{"c":"UPL27","n":"Niza","g":"9217,47339 272,-106 -61,-365 -119,29 -36,-9 -46,-34 -36,77 -38,13 -12,29 -25,12 4,72 -17,13 -13,37 -13,-3 -12,11 7,56 49,-1 10,-7 2,11 22,-2 -8,14 25,21 6,59 -11,15 8,21 -14,9 -2,20 58,8","l":[["SUBA",100]],"rural":false},{"c":"UPL28","n":"Rincón de Suba","g":"9212,47340 -53,-9 2,-20 14,-9 -8,-21 11,-15 -6,-59 -25,-21 8,-14 -22,2 -2,-11 -10,7 -49,1 -6,-42 -33,45 -31,6 -8,36 -28,17 3,39 -29,178 2,65 96,-49 98,-82 38,-13 38,-31","l":[["SUBA",100]],"rural":false},{"c":"UPL29","n":"Tabora","g":"9009,47175 24,-1 32,-42 1,-18 25,-9 12,-35 17,-13 -4,-72 25,-12 12,-29 38,-13 36,-77 -79,-65 -85,-128 -67,44 -39,46 -104,89 -57,82 44,47 76,144 50,120 28,-17 3,-29 12,-12","l":[["ENGATIVA",100]],"rural":false},{"c":"UPL30","n":"Salitre","g":"9053,46648 -131,-169 -105,-105 -55,35 -19,43 -35,33 -31,4 -48,99 -26,18 -11,21 54,73 17,45 46,44 31,45 19,21 57,32 37,-47 104,-89 39,-46 67,-44 -10,-13","l":[["FONTIBON",72],["ENGATIVA",28]],"rural":false},{"c":"UPL31","n":"Puente Aranda","g":"9168,46247 -159,-197 -80,-68 -150,-46 -87,-2 -70,15 87,143 46,147 50,122 91,90 189,-194 83,-10","l":[["PUENTE ARANDA",100]],"rural":false},{"c":"UPL32","n":"Teusaquillo","g":"9284,46177 -12,-23 -60,85 -127,18 -189,194 167,210 101,-128 190,-37 -49,-272 -21,-47","l":[["TEUSAQUILLO",100]],"rural":false},{"c":"UPL33","n":"Barrios Unidos","g":"9359,46524 -5,-28 -190,37 -101,128 87,131 111,89 35,14 38,-1 94,-26 -53,-311 -16,-33","l":[["BARRIOS UNIDOS",100]],"rural":false}]};</script><script>
+(function(){
+const $=s=>document.querySelector(s);
+const U=META.upl;
+const LOCS=["USAQUEN","CHAPINERO","SANTA FE","SAN CRISTOBAL","USME","TUNJUELITO","BOSA","KENNEDY","FONTIBON","ENGATIVA","SUBA","BARRIOS UNIDOS","TEUSAQUILLO","LOS MARTIRES","ANTONIO NARIÑO","PUENTE ARANDA","CANDELARIA","RAFAEL URIBE URIBE","CIUDAD BOLIVAR"];
+const LOCNICE=["Usaquén","Chapinero","Santa Fe","San Cristóbal","Usme","Tunjuelito","Bosa","Kennedy","Fontibón","Engativá","Suba","Barrios Unidos","Teusaquillo","Los Mártires","Antonio Nariño","Puente Aranda","La Candelaria","Rafael Uribe Uribe","Ciudad Bolívar"];
+const CAUTION=new Set(["UPL02","UPL06","UPL07"]);
+// geometry
+const COS=Math.cos(4.65*Math.PI/180);
+U.forEach(u=>{u.code=u.c;
+  u.rings=u.g.split(';').map(r=>{let x=0,y=0;return r.trim().split(' ').map(p=>{const [dx,dy]=p.split(',').map(Number);x+=dx;y+=dy;return [x*COS,-y]})});
+  const pts=u.rings.flat();u.bb=[Math.min(...pts.map(p=>p[0])),Math.min(...pts.map(p=>p[1])),Math.max(...pts.map(p=>p[0])),Math.max(...pts.map(p=>p[1]))];
+  u.d=u.rings.map(r=>'M'+r.map(p=>p[0].toFixed(0)+' '+p[1].toFixed(0)).join('L')+'Z').join('');
+  // label point: centroid of largest ring
+  const r=u.rings[0];let a=0,cx=0,cy=0;for(let i=0,j=r.length-1;i<r.length;j=i++){const f=r[j][0]*r[i][1]-r[i][0]*r[j][1];a+=f;cx+=(r[j][0]+r[i][0])*f;cy+=(r[j][1]+r[i][1])*f}
+  u.c=[cx/(3*a),cy/(3*a)];
+});
+function bbox(list){return [Math.min(...list.map(u=>u.bb[0])),Math.min(...list.map(u=>u.bb[1])),Math.max(...list.map(u=>u.bb[2])),Math.max(...list.map(u=>u.bb[3]))]}
+const BB_ALL=bbox(U), BB_U0=bbox(U.filter(u=>!u.rural));
+const BB_URB=[Math.max(BB_U0[0],(-74.222+75)*1e4*COS),Math.max(BB_U0[1],-4.832*1e4),Math.min(BB_U0[2],(-74.012+75)*1e4*COS),Math.min(BB_U0[3],-4.468*1e4)];
+let XS=null,V=[],st={vi:0,ci:0,sel:null,loc:-1,sort:'chg',dir:-1};
+const svgNS='http://www.w3.org/2000/svg';
+const unum=u=>parseInt(u.code.slice(3),10);
+const labMode=()=>$('#labels').value;
+function buildMap(svg,yr){
+  svg.innerHTML='';
+  const defs=document.createElementNS(svgNS,'defs');
+  defs.innerHTML=`<pattern id="h${yr}" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--hatch)" stroke-width="2.2"/></pattern>`;
+  svg.appendChild(defs);
+  const g=document.createElementNS(svgNS,'g');svg.appendChild(g);
+  const gh=document.createElementNS(svgNS,'g');gh.setAttribute('pointer-events','none');svg.appendChild(gh);
+  const gl=document.createElementNS(svgNS,'g');svg.appendChild(gl);
+  U.forEach((u,i)=>{
+    const p=document.createElementNS(svgNS,'path');p.setAttribute('d',u.d);p.setAttribute('class','u');p.dataset.i=i;p.setAttribute('tabindex','0');p.setAttribute('aria-label',u.n);g.appendChild(p);
+    const h=document.createElementNS(svgNS,'path');h.setAttribute('d',u.d);h.setAttribute('fill',`url(#h${yr})`);h.setAttribute('fill-opacity','.55');h.setAttribute('stroke','none');gh.appendChild(h);
+    const t=document.createElementNS(svgNS,'g');t.setAttribute('class','lab');
+    t.innerHTML=`<circle class="mk" cx="${u.c[0]}" cy="${u.c[1]}"/><text class="num" x="${u.c[0]}" y="${u.c[1]}" text-anchor="middle" dominant-baseline="central">${unum(u)}</text><text class="nm" x="${u.c[0]}" y="${u.c[1]}" text-anchor="middle">${u.n}</text>`;gl.appendChild(t);
+    p.addEventListener('mousemove',e=>showTip(e,i));p.addEventListener('mouseleave',()=>$('#tip').hidden=true);
+    p.addEventListener('click',()=>selectUpl(i));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectUpl(i)}});
+  });
+  svg._p=[...g.children];svg._h=[...gh.children];svg._t=[...gl.children];
+}
+function setView(){
+  const bb=$('#rural').checked?BB_ALL:BB_URB;const pad=(bb[2]-bb[0])*0.03;
+  const vb=[bb[0]-pad,bb[1]-pad,bb[2]-bb[0]+2*pad,bb[3]-bb[1]+2*pad];
+  const k=vb[2]/430; // font scale
+  for(const id of ['#m21','#m25','#mvar','#mbv']){const s=$(id);s.setAttribute('viewBox',vb.join(' '));s.style.setProperty('--k',k);s._t.forEach(t=>{const [c,n,m]=t.children;c.setAttribute('r',8.5*k);n.style.fontSize=(10*k)+'px';m.style.fontSize=(9.5*k)+'px';m.style.strokeWidth=(2.4*k)+'px'})}
+}
+// helpers
+const nf1=new Intl.NumberFormat('es-CO',{maximumFractionDigits:1,minimumFractionDigits:1});
+const nf0=new Intl.NumberFormat('es-CO',{maximumFractionDigits:0});
+const nf2=new Intl.NumberFormat('es-CO',{maximumFractionDigits:2,minimumFractionDigits:2});
+function isMoney(v){return v.u==='prom'&&Math.abs(v.bog[0][2]||v.bog[0][0]||0)>=1000}
+function fmt(v,x){if(x==null)return '–';if(v.u==='%')return nf1.format(x)+' %';if(isMoney(v))return '$'+nf0.format(x);return nf2.format(x)}
+function valid(x,cv){return x!=null&&!(x===0&&!cv)}
+function cell(v,ci,i){const a=v.v21[ci][i],ca=v.c21[ci][i],b=v.v25[ci][i],cb=v.c25[ci][i];return {a:valid(a,ca)?a:null,ca,b:valid(b,cb)?b:null,cb}}
+function change(v,c){
+  if(c.a==null||c.b==null)return null;
+  const d=c.b-c.a;let z=null;
+  if(c.ca&&c.cb){const se=Math.hypot(c.a*c.ca/100,c.b*c.cb/100);if(se>0)z=d/se}
+  const rel=c.a?100*d/Math.abs(c.a):null;
+  return {d,z,rel,sig:z==null?'nd':(Math.abs(z)>=1.96?(d>0?'up':'down'):'ns')};
+}
+function chgTxt(v,ch){if(!ch)return '–';if(v.u==='%')return (ch.d>0?'+':'')+nf1.format(ch.d)+' pp';if(isMoney(v))return (ch.rel>0?'+':'')+nf1.format(ch.rel)+' %';return (ch.d>0?'+':'')+nf2.format(ch.d)}
+const SIGTXT={up:'Sube (significativo)',down:'Baja (significativo)',ns:'Sin cambio significativo',nd:'Sin prueba (falta CV)'};
+function sigChip(ch){if(!ch)return '<span class="sig ns">Sin dato</span>';const k=ch.sig==='nd'?'ns':ch.sig;return `<span class="sig ${k}">${SIGTXT[ch.sig]}</span>`}
+// color scale
+let breaks=[];const SW=['--s1','--s2','--s3','--s4','--s5'];
+function computeBreaks(v,ci){
+  const vals=[];U.forEach((u,i)=>{const c=cell(v,ci,i);if(c.a!=null)vals.push(c.a);if(c.b!=null)vals.push(c.b)});
+  vals.sort((x,y)=>x-y);if(!vals.length){breaks=[];return}
+  const q=p=>vals[Math.min(vals.length-1,Math.floor(p*vals.length))];
+  let b=[q(.2),q(.4),q(.6),q(.8)];b=b.filter((x,i)=>i===0||x>b[i-1]);
+  breaks={b,min:vals[0],max:vals[vals.length-1]};
+}
+function colorOf(x){if(x==null)return 'var(--nodata)';let k=0;while(k<breaks.b.length&&x>breaks.b[k])k++;const idx=Math.round(k*(4/Math.max(1,breaks.b.length)));return `var(${SW[idx]})`}
+// diverging scale for change
+const DW=['--d1','--d2','--d3','--d4','--d5'];let vbreak=0;
+function chgVal(v,ch){if(!ch)return null;return isMoney(v)?ch.rel:ch.d}
+function computeVar(v,ci){const xs=[];U.forEach((u,i)=>{const x=chgVal(v,change(v,cell(v,ci,i)));if(x!=null&&isFinite(x))xs.push(Math.abs(x))});xs.sort((a,b)=>a-b);vbreak=xs.length?xs[Math.min(xs.length-1,Math.floor(.85*xs.length))]:0;if(!vbreak)vbreak=1}
+function varColor(x){if(x==null||!isFinite(x))return 'var(--nodata)';const t=x/vbreak;const k=t<=-0.5?0:t<-0.1?1:t<=0.1?2:t<0.5?3:4;return `var(${DW[k]})`}
+function varTxt(v,x){if(x==null)return '–';return (x>0?'+':'')+(isMoney(v)?nf1.format(x)+' %':v.u==='%'?nf1.format(x)+' pp':nf2.format(x))}
+// UI population
+function themes(){const order=['Indicadores compuestos','Gasto del hogar (componentes)'];const t=[...new Set(V.map(v=>v.t))];return order.concat(t.filter(x=>!order.includes(x)).sort((a,b)=>a.localeCompare(b,'es')))}
+function fillInd(){
+  const t=$('#tema').value,q=$('#q').value.trim().toLowerCase();
+  const list=V.map((v,i)=>[v,i]).filter(([v])=>(q?(v.d+' '+v.id+' '+v.k21).toLowerCase().includes(q):v.t===t));
+  const sel=$('#ind');sel.innerHTML='';
+  let lastSg=null,grp=sel;
+  list.forEach(([v,i])=>{
+    const key=q?v.t:(v.sg||null);
+    if(key&&key!==lastSg){grp=document.createElement('optgroup');grp.label=key;sel.appendChild(grp);lastSg=key}
+    const o=document.createElement('option');o.value=i;o.textContent=v.d.length>120?v.d.slice(0,118)+'…':v.d;(key?grp:sel).appendChild(o)
+  });
+  if(!list.length){const o=document.createElement('option');o.textContent='Sin resultados';o.disabled=true;sel.appendChild(o);return}
+  if(!list.some(([v,i])=>i===st.vi)){st.vi=list[0][1]}
+  sel.value=st.vi;fillCat();
+}
+function fillCat(){
+  const v=V[st.vi],sel=$('#cat');sel.innerHTML='';
+  v.cats.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c;sel.appendChild(o)});
+  const pref=v.cats.findIndex(c=>/^s[ií]$/i.test(c));st.ci=pref>=0?pref:0;sel.value=st.ci;sel.disabled=v.cats.length<2;render();
+}
+function notes(v){
+  const n=[];
+  if(v.t.startsWith('Gasto'))n.push('La EM 2025 no publica los agregados de gasto del hogar que sí trae 2021 (gasto corriente, por rubro y per cápita). Aquí están los componentes de gasto que la base 2025 sí reporta como pregunta y que tienen par en 2021. Montos en pesos corrientes: el cambio incluye la inflación.');
+  if(v.id==='td')n.push('2021 no trae desocupados por UPL; la tasa se deriva de la tasa de ocupación y la de participación (1 − TO/TGP), por eso no tiene CV ni prueba de significancia.');
+  if(v.id==='n_ingpcugaj13')n.push('El ingreso cambia de código entre años (n_ingpcugaj8 en 2021, n_ingpcugaj13 en 2025): confirmar con SDP que la imputación sea la misma. Pesos corrientes.');
+  if(/^n_(pobre_monetario|pobre_extremo)$/.test(v.id))n.push('Caída fuerte entre años: 2021 fue año pospandemia y conviene confirmar con SDP que las líneas de pobreza sean equivalentes.');
+  if(v.est==='Categorías distintas')n.push('Las categorías de esta pregunta cambiaron entre años; solo se muestran las que existen en ambos.');
+  if(v.est==='Recodificado (mismo concepto)')n.push(`Mismo concepto con otro código (2021: ${v.k21}; 2025: ${v.id}).`);
+  return n.join(' ');
+}
+function render(){
+  const v=V[st.vi],ci=st.ci;
+  $('#indTitle').textContent=v.d;
+  const chips=[`<span class="chip">${v.t}${v.sg?' · '+v.sg:''}</span>`,`<span class="chip">${v.u==='%'?'Porcentaje: '+v.cats[ci]:(isMoney(v)?'Promedio en pesos corrientes':'Promedio')}</span>`,`<span class="chip">2021: ${v.h21}</span>`,`<span class="chip">2025: ${v.h25}</span>`];
+  let low=0,tot=0;U.forEach((u,i)=>{const c=cell(v,ci,i);[[c.a,c.ca],[c.b,c.cb]].forEach(([x,cv])=>{if(x!=null){tot++;if(cv>15)low++}})});
+  if(tot&&low/tot>.5)chips.push(`<span class="chip warn">${Math.round(100*low/tot)} % de las cifras con CV &gt; 15 %: leer con cautela</span>`);
+  $('#indChips').innerHTML=chips.join('');$('#indNote').textContent=notes(v);
+  const B=v.bog[ci];
+  const bf=(x,cv)=>`<strong>${fmt(v,x)}</strong><span>Bogotá${cv?'<br><i>CV '+nf1.format(cv)+' %</i>':''}</span>`;
+  $('#bog21').innerHTML=bf(B[0],B[1]);$('#bog25').innerHTML=bf(B[2],B[3]);
+  computeBreaks(v,ci);
+  const hatch=$('#hatch').checked,labels=labMode()!=='no';
+  ['#m21','#m25','#mvar','#mbv'].forEach(id=>$(id).dataset.lab=labMode()==='num'?'num':'nm');
+  const hl=st.loc>=0?new Set(U.filter(u=>u.l.some(([n,p])=>n===LOCS[st.loc]&&p>=5)).map(u=>u.c)):null;
+  [['#m21','a','ca'],['#m25','b','cb']].forEach(([id,k,kc])=>{
+    const s=$(id);
+    U.forEach((u,i)=>{const c=cell(v,ci,i);const p=s._p[i];p.setAttribute('fill',colorOf(c[k]));
+      p.classList.toggle('hl',!!(hl&&hl.has(u.c)));p.classList.toggle('on',st.sel===i);
+      s._h[i].setAttribute('visibility',hatch&&c[k]!=null&&c[kc]>15?'visible':'hidden');
+      s._t[i].setAttribute('visibility',(labels||st.sel===i||(hl&&hl.has(u.c)))?'visible':'hidden');});
+    if(st.sel!=null)s._p[st.sel].parentNode.appendChild(s._p[st.sel]);
+  });
+  computeVar(v,ci);const dim=$('#dimns').checked,sv=$('#mvar');
+  U.forEach((u,i)=>{const ch=change(v,cell(v,ci,i)),x=chgVal(v,ch),p=sv._p[i];p.setAttribute('fill',varColor(x));
+    p.setAttribute('fill-opacity',dim&&ch&&ch.sig==='ns'?'.35':'1');
+    p.classList.toggle('hl',!!(hl&&hl.has(u.c)));p.classList.toggle('on',st.sel===i);sv._h[i].setAttribute('visibility','hidden');
+    sv._t[i].setAttribute('visibility',(labels||st.sel===i||(hl&&hl.has(u.c)))?'visible':'hidden')});
+  if(st.sel!=null)sv._p[st.sel].parentNode.appendChild(sv._p[st.sel]);
+  const Bv=v.bog[ci],chB=change(v,{a:Bv[0],ca:Bv[1],b:Bv[2],cb:Bv[3]});
+  $('#bogvar').innerHTML=`<strong>${varTxt(v,chgVal(v,chB))}</strong><span>Bogotá${isMoney(v)?'<br><i>variación nominal</i>':''}${chB&&chB.sig!=='nd'?'<br><i>'+(chB.sig==='ns'?'sin cambio significativo':'cambio significativo')+'</i>':''}</span>`;
+  const vb=vbreak,lab=[`≤ ${varTxt(v,-vb/2)}`,`${varTxt(v,-vb/2)} a ${varTxt(v,-vb/10)}`,`± ${varTxt(v,vb/10).replace('+','')}`,`${varTxt(v,vb/10)} a ${varTxt(v,vb/2)}`,`≥ ${varTxt(v,vb/2)}`];
+  $('#legendVar').innerHTML=DW.map((d,k)=>`<span class="sw"><i style="background:var(${d})"></i>${lab[k]}</span>`).join('')+`<span class="sw">${isMoney(v)?'Variación % nominal':v.u==='%'?'Puntos porcentuales':'Diferencia'}${dim?'; atenuadas: sin cambio significativo':''}</span>`;
+  // legend
+  const L=[];if(breaks.b){const edges=[breaks.min,...breaks.b,breaks.max];const n=breaks.b.length+1;
+    for(let k=0;k<n;k++){const idx=Math.round(k*(4/Math.max(1,n-1)));L.push(`<span class="sw"><i style="background:var(${SW[idx]})"></i>${fmt(v,edges[k])} – ${fmt(v,edges[k+1])}</span>`)}}
+  L.push('<span class="sw"><i style="background:var(--nodata)"></i>Sin dato</span>');
+  L.push('<span class="sw"><i style="background:repeating-linear-gradient(45deg,var(--hatch) 0 2px,transparent 2px 6px)"></i>CV &gt; 15 % (poca precisión)</span>');
+  L.push('<span class="sw">2021 y 2025: escala común (quintiles)</span>');
+  $('#legend').innerHTML=L.join('');
+  renderTable();renderDetail();renderCross();renderSelbar();queueExport();
+}
+function renderTable(){
+  const v=V[st.vi],ci=st.ci;
+  const rows=U.map((u,i)=>{const c=cell(v,ci,i);return {i,u,c,ch:change(v,c)}});
+  const key={num:r=>unum(r.u),name:r=>r.u.n,a:r=>r.c.a??-Infinity,b:r=>r.c.b??-Infinity,chg:r=>r.ch?(v.u==='prom'&&isMoney(v)?r.ch.rel:r.ch.d):-Infinity}[st.sort];
+  rows.sort((x,y)=>{const a=key(x),b=key(y);return (typeof a==='string'?a.localeCompare(b,'es'):a-b)*st.dir});
+  const ar=k=>st.sort===k?(st.dir>0?' ▲':' ▼'):'';
+  $('#tbl thead').innerHTML=`<tr><th data-k="num">Nº${ar('num')}</th><th data-k="name">UPL${ar('name')}</th><th data-k="a">2021${ar('a')}</th><th>CV</th><th data-k="b">2025${ar('b')}</th><th>CV</th><th data-k="chg">Cambio${ar('chg')}</th><th>Prueba</th></tr>`;
+  $('#tbl tbody').innerHTML=rows.map(r=>{const cvs=x=>x==null?'–':`<span class="${x>15?'lp':''}">${nf1.format(x)}</span>`;
+    return `<tr data-i="${r.i}" class="${st.sel===r.i?'on':''}"><td><span class="num-b">${unum(r.u)}</span></td><td>${r.u.n}${CAUTION.has(r.u.code)?' *':''}</td><td>${fmt(v,r.c.a)}</td><td>${cvs(r.c.a!=null?r.c.ca:null)}</td><td>${fmt(v,r.c.b)}</td><td>${cvs(r.c.b!=null?r.c.cb:null)}</td><td>${chgTxt(v,r.ch)}</td><td>${r.ch?`<span class="sig ${r.ch.sig==='nd'?'ns':r.ch.sig}">${{up:'↑',down:'↓',ns:'=',nd:'·'}[r.ch.sig]}</span>`:''}</td></tr>`}).join('');
+}
+function renderDetail(){
+  const v=V[st.vi],ci=st.ci,el=$('#detail');
+  if(st.sel==null){
+    const B=v.bog[ci];const ch=change(v,{a:B[0],ca:B[1],b:B[2],cb:B[3]});
+    el.innerHTML=`<h3>Bogotá</h3><div class="kv"><span></span><span class="h">2021</span><span class="h">2025</span><span class="h">Valor</span><span class="big">${fmt(v,B[0])}</span><span class="big">${fmt(v,B[2])}</span><span class="h">CV</span><span>${B[1]!=null?nf1.format(B[1])+' %':'–'}</span><span>${B[3]!=null?nf1.format(B[3])+' %':'–'}</span></div><p style="margin:10px 0 6px">Cambio: <b>${chgTxt(v,ch)}</b> ${sigChip(ch)}</p><p class="note">Haga clic en una UPL del plano o de la tabla para ver su detalle y las fichas de las localidades que la cubren.</p>`;return}
+  const u=U[st.sel],c=cell(v,ci,st.sel),ch=change(v,c);
+  const lp=x=>x>15?' <span class="lowp">poca precisión</span>':'';
+  const locs=u.l.filter(([n,p])=>p>=3).map(([n,p])=>{const k=LOCS.indexOf(n);return k>=0?`<button class="btn" data-loc="${k}" type="button">${LOCNICE[k]} · ${p} %</button>`:`<span class="chip">${n.charAt(0)+n.slice(1).toLowerCase()} · ${p} % (sin ficha)</span>`}).join('');
+  el.innerHTML=`<h3><span class="num-b">${unum(u)}</span>${u.n}${u.rural?' (rural)':''}</h3><div class="kv"><span></span><span class="h">2021</span><span class="h">2025</span><span class="h">Valor</span><span class="big">${fmt(v,c.a)}</span><span class="big">${fmt(v,c.b)}</span><span class="h">CV</span><span>${c.a!=null&&c.ca!=null?nf1.format(c.ca)+' %'+lp(c.ca):'–'}</span><span>${c.b!=null&&c.cb!=null?nf1.format(c.cb)+' %'+lp(c.cb):'–'}</span></div>
+  <p style="margin:10px 0 6px">Cambio: <b>${chgTxt(v,ch)}</b> ${sigChip(ch)}</p>
+  ${CAUTION.has(u.code)?'<p class="note">* SDP recomienda precaución con esta UPL en 2021 (baja correspondencia con las UPZ de la muestra).</p>':''}
+  <p class="note" style="margin-top:8px">Localidades que cubre (porcentaje del área de la UPL):</p><div class="locs">${locs}</div>`;
+  el.querySelectorAll('[data-loc]').forEach(b=>b.addEventListener('click',()=>{setLoc(+b.dataset.loc);$('#fichas').scrollIntoView({behavior:'smooth',block:'start'})}));
+}
+function selectUpl(i){st.sel=st.sel===i?null:i;render()}
+function showTip(e,i){const v=V[st.vi],c=cell(v,st.ci,i),ch=change(v,c),t=$('#tip');
+  t.innerHTML=`<b>${unum(U[i])} · ${U[i].n}</b><br>2021: ${fmt(v,c.a)}${c.a!=null&&c.ca>15?' ▨':''}<br>2025: ${fmt(v,c.b)}${c.b!=null&&c.cb>15?' ▨':''}<br>Cambio: ${chgTxt(v,ch)}${ch&&ch.sig!=='nd'?' · '+(ch.sig==='ns'?'no signif.':'signif.'):''}`;
+  t.hidden=false;const x=Math.min(e.clientX+14,innerWidth-270),y=Math.min(e.clientY+14,innerHeight-110);t.style.left=x+'px';t.style.top=y+'px'}
+// ---- cruce ----
+const AX={X:{v:-1,c:0},Y:{v:-1,c:0}};
+function measure(v,ci,i,m){const c=cell(v,ci,i);if(m==='a')return c.a;if(m==='b')return c.b;const x=chgVal(v,change(v,c));return x==null||!isFinite(x)?null:x}
+function bogMeasure(v,ci,m){const B=v.bog[ci];if(m==='a')return B[0];if(m==='b')return B[2];return chgVal(v,change(v,{a:B[0],ca:B[1],b:B[2],cb:B[3]}))}
+function mfmt(v,x,m){return m==='d'?varTxt(v,x):fmt(v,x)}
+function fillAx(k){
+  const A=AX[k],t=$('#tema'+k).value,q=$('#q'+k).value.trim().toLowerCase();
+  const list=V.map((v,i)=>[v,i]).filter(([v])=>(q?(v.d+' '+v.id+' '+v.k21).toLowerCase().includes(q):v.t===t));
+  const sel=$('#ind'+k);sel.innerHTML=list.length?list.map(([v,i])=>`<option value="${i}">${v.d.length>110?v.d.slice(0,108)+'…':v.d}</option>`).join(''):'<option disabled>Sin resultados</option>';
+  if(!list.length)return;if(!list.some(([v,i])=>i===A.v))A.v=list[0][1];sel.value=A.v;fillCatAx(k);
+}
+function fillCatAx(k,keep){const A=AX[k],v=V[A.v],sel=$('#cat'+k);sel.innerHTML=v.cats.map((c,i)=>`<option value="${i}">${c}</option>`).join('');if(!keep){const p=v.cats.findIndex(c=>/^s[ií]$/i.test(c));A.c=p>=0?p:0}sel.value=A.c;sel.disabled=v.cats.length<2;renderCross()}
+function setAx(k,vi,ci){AX[k].v=vi;$('#tema'+k).value=V[vi].t;$('#q'+k).value='';fillAx(k);AX[k].c=ci;fillCatAx(k,true)}
+function initCross(){
+  const ts=themes().map(t=>`<option>${t}</option>`).join('');
+  ['X','Y'].forEach(k=>{$('#tema'+k).innerHTML=ts;
+    $('#tema'+k).addEventListener('change',()=>{$('#q'+k).value='';AX[k].v=-1;fillAx(k)});
+    $('#q'+k).addEventListener('input',()=>fillAx(k));
+    $('#ind'+k).addEventListener('change',e=>{AX[k].v=+e.target.value;fillCatAx(k)});
+    $('#cat'+k).addEventListener('change',e=>{AX[k].c=+e.target.value;renderCross()});
+    $('#med'+k).addEventListener('change',renderCross)});
+  $('#useTop').addEventListener('click',()=>setAx('X',st.vi,st.ci));
+  $('#swapXY').addEventListener('click',()=>{const x={...AX.X},y={...AX.Y},mx=$('#medX').value,my=$('#medY').value;$('#medX').value=my;$('#medY').value=mx;setAx('X',y.v,y.c);setAx('Y',x.v,x.c)});
+  const j=V.findIndex(v=>v.id==='n_pobre_ipm');
+  setAx('X',st.vi,st.ci);setAx('Y',j>=0?j:0,0);
+}
+function nice(lo,hi,n){const span=hi-lo||1;const step0=span/n;const mag=Math.pow(10,Math.floor(Math.log10(step0)));const step=[1,2,2.5,5,10].map(s=>s*mag).find(s=>s>=step0);const t=[];for(let x=Math.ceil(lo/step)*step;x<=hi+1e-9;x+=step)t.push(+x.toFixed(10));return t}
+function tert(xs){const s=xs.filter(x=>x!=null).sort((a,b)=>a-b);return [s[Math.floor(s.length/3)],s[Math.floor(2*s.length/3)]]}
+function cls(x,t){return x==null?null:(x<t[0]?1:x<t[1]?2:3)}
+function shortName(n){return n.length>14?n.replace('Usme - Entrenubes','Usme-Entrenubes').replace('Centro Histórico','C. Histórico').replace('Rincón de Suba','Rincón Suba'):n}
+function renderCross(){
+  if(AX.X.v<0||AX.Y.v<0||!V.length)return;
+  const vx=V[AX.X.v],cx=AX.X.c,vy=V[AX.Y.v],cy=AX.Y.c,mX=$('#medX').value,mY=$('#medY').value;
+  const P=U.map((u,i)=>({i,u,x:measure(vx,cx,i,mX),y:measure(vy,cy,i,mY)})).filter(p=>p.x!=null&&p.y!=null);
+  const bx=bogMeasure(vx,cx,mX),by=bogMeasure(vy,cy,mY);
+  const sv=$('#scatter'),W=560,H=400,ml=64,mr=14,mt=14,mb=46;
+  if(P.length<3){XS=null;queueExport();sv.innerHTML=`<text x="280" y="200" text-anchor="middle">No hay suficientes UPL con dato en ambos indicadores</text>`;$('#corr').textContent='';$('#quads').innerHTML='';return}
+  const xs=P.map(p=>p.x).concat(bx??[]),ys=P.map(p=>p.y).concat(by??[]);
+  let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const px=(x1-x0)*.06||1,py=(y1-y0)*.06||1;x0-=px;x1+=px;y0-=py;y1+=py;
+  const X=x=>ml+(x-x0)/(x1-x0)*(W-ml-mr),Y=y=>H-mb-(y-y0)/(y1-y0)*(H-mt-mb);
+  const tx=nice(x0,x1,5),ty=nice(y0,y1,5);
+  const tq=tert(P.map(p=>p.x)),tqy=tert(P.map(p=>p.y));
+  let s='';
+  tx.forEach(t=>{s+=`<line class="ax" x1="${X(t)}" x2="${X(t)}" y1="${mt}" y2="${H-mb}"/><text x="${X(t)}" y="${H-mb+14}" text-anchor="middle">${mfmt(vx,t,mX)}</text>`});
+  ty.forEach(t=>{s+=`<line class="ax" x1="${ml}" x2="${W-mr}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${ml-6}" y="${Y(t)+3}" text-anchor="end">${mfmt(vy,t,mY)}</text>`});
+  if(bx!=null)s+=`<line class="ref" x1="${X(bx)}" x2="${X(bx)}" y1="${mt}" y2="${H-mb}"/>`;
+  if(by!=null)s+=`<line class="ref" x1="${ml}" x2="${W-mr}" y1="${Y(by)}" y2="${Y(by)}"/>`;
+  const ML={a:' (2021)',b:' (2025)',d:' (variación)'};
+  s+=`<text x="${(ml+W-mr)/2}" y="${H-8}" text-anchor="middle" style="fill:var(--fg)">X${ML[mX]}: ${vx.cats.length>1?vx.cats[cx]+' · ':''}${vx.d.slice(0,62)}${vx.d.length>62?'…':''}</text>`;
+  s+=`<text transform="translate(12 ${(mt+H-mb)/2}) rotate(-90)" text-anchor="middle" style="fill:var(--fg)">Y${ML[mY]}: ${vy.cats.length>1?vy.cats[cy]+' · ':''}${vy.d.slice(0,50)}${vy.d.length>50?'…':''}</text>`;
+  P.forEach(p=>{const k=`--b${cls(p.x,tq)}${cls(p.y,tqy)}`;s+=`<circle data-i="${p.i}" cx="${X(p.x)}" cy="${Y(p.y)}" r="6.5" style="fill:var(${k})" class="${st.sel===p.i?'on':''}"><title>${p.u.n}: X ${mfmt(vx,p.x,mX)} · Y ${mfmt(vy,p.y,mY)}</title></circle>`});
+  P.forEach(p=>{s+=`<text class="pl" x="${X(p.x)+8}" y="${Y(p.y)+3}">${shortName(p.u.n)}</text>`});
+  sv.innerHTML=s;sv.querySelectorAll('circle').forEach(c=>c.addEventListener('click',()=>selectUpl(+c.dataset.i)));
+  // correlation
+  const n=P.length,mx=P.reduce((a,p)=>a+p.x,0)/n,my=P.reduce((a,p)=>a+p.y,0)/n;
+  let sxy=0,sxx=0,syy=0;P.forEach(p=>{sxy+=(p.x-mx)*(p.y-my);sxx+=(p.x-mx)**2;syy+=(p.y-my)**2});const r=sxy/Math.sqrt(sxx*syy);
+  const rank=a=>{const o=a.map((x,i)=>[x,i]).sort((p,q)=>p[0]-q[0]);const rk=[];o.forEach(([x,i],k)=>rk[i]=k);return rk};
+  const rx=rank(P.map(p=>p.x)),ry=rank(P.map(p=>p.y));let d2=0;rx.forEach((v,i)=>d2+=(v-ry[i])**2);const rho=1-6*d2/(n*(n*n-1));
+  const str=Math.abs(r)>=.7?'fuerte':Math.abs(r)>=.4?'moderada':Math.abs(r)>=.2?'débil':'casi nula';
+  XS={vx,vy,cx,cy,mX,mY,P,bx,by,tq,tqy,r,rho,n,str,x0,x1,y0,y1,tx,ty};
+  $('#corr').textContent=`${n} UPL con dato. Correlación de Pearson r = ${nf2.format(r)} (Spearman ${nf2.format(rho)}): relación ${str}${Math.abs(r)>=.2?(r>0?', directa':', inversa'):''}. Líneas punteadas: valor de Bogotá.`;
+  // bivariate map
+  const mbv=$('#mbv');
+  U.forEach((u,i)=>{const p=P.find(q=>q.i===i);const path=mbv._p[i];path.setAttribute('fill',p?`var(--b${cls(p.x,tq)}${cls(p.y,tqy)})`:'var(--nodata)');path.classList.toggle('on',st.sel===i);mbv._h[i].setAttribute('visibility','hidden');mbv._t[i].setAttribute('visibility',labMode()!=='no'||st.sel===i?'visible':'hidden')});
+  let g='<div class="bvgrid">';for(let yy=3;yy>=1;yy--)for(let xx=1;xx<=3;xx++)g+=`<i style="background:var(--b${xx}${yy});width:16px;height:16px;display:block;border-radius:2px"></i>`;g+='</div>';
+  $('#bvleg').innerHTML=`${g}<div>Mapa bivariado por terciles.<br>→ más X (rojo) · ↑ más Y (azul)<br>Oscuro: alto en ambos. Gris claro: bajo en ambos.</div>`;
+  // quadrants vs Bogotá
+  if(bx!=null&&by!=null){
+    const Q={hh:[],hl:[],lh:[],ll:[]};P.forEach(p=>{Q[(p.x>=bx?'h':'l')+(p.y>=by?'h':'l')].push(p.u.n)});
+    const lab={hh:'X e Y por encima de Bogotá',hl:'X por encima, Y por debajo',lh:'X por debajo, Y por encima',ll:'X e Y por debajo de Bogotá'};
+    $('#quads').innerHTML=['hh','hl','lh','ll'].map(k=>`<div class="quad"><b>${lab[k]} (${Q[k].length})</b>${Q[k].join(', ')||'Ninguna'}</div>`).join('');
+  }else $('#quads').innerHTML='';
+  queueExport();
+}
+// fichas
+function setLoc(k){st.loc=k;$('#loc').value=k;
+  const p1=2*k+3,p2=p1+1,pad=n=>String(n).padStart(2,'0');
+  $('#pages').innerHTML=k<0?'':`<img src="fichas/p-${pad(p1)}.jpg" alt="Ficha de ${LOCNICE[k]}, página 1" loading="lazy"><img src="fichas/p-${pad(p2)}.jpg" alt="Ficha de ${LOCNICE[k]}, página 2" loading="lazy">`;
+  const ups=U.filter(u=>u.l.some(([n,p])=>n===LOCS[k]&&p>=5)).map(u=>u.n);
+  $('#locNote').textContent=k<0?'Elija una localidad para ver su ficha y resaltar en los planos las UPL que la cubren.':`${LOCNICE[k]}: resaltadas en naranja en los planos las UPL que la cubren (${ups.join(', ')}). Clic en una página para ampliarla.`;
+  bindZoom();render()}
+function bindZoom(){$('#pages').querySelectorAll('img').forEach(im=>im.addEventListener('click',()=>{$('#lbImg').src=im.src;$('#lb').hidden=false}))}
+// init
+function init(){
+  buildMap($('#m21'),21);buildMap($('#m25'),25);buildMap($('#mvar'),'v');buildMap($('#mbv'),'b');initMobile();initPal();setView();initCross();initExport();
+  const ts=themes();$('#tema').innerHTML=ts.map(t=>`<option>${t}</option>`).join('');
+  $('#loc').innerHTML='<option value="-1">Elegir localidad…</option>'+LOCNICE.map((n,i)=>`<option value="${i}">${i+1}. ${n}</option>`).join('');
+  const start=V.findIndex(v=>v.id==='n_pobre_monetario');st.vi=start>=0?start:0;$('#tema').value=V[st.vi].t;fillInd();
+  $('#tema').addEventListener('change',()=>{$('#q').value='';st.vi=-1;fillInd()});
+  $('#q').addEventListener('input',()=>fillInd());
+  $('#ind').addEventListener('change',e=>{st.vi=+e.target.value;fillCat()});
+  $('#cat').addEventListener('change',e=>{st.ci=+e.target.value;render()});
+  ['#hatch','#labels','#dimns'].forEach(s=>$(s).addEventListener('change',render));
+  $('#rural').addEventListener('change',()=>{setView();render()});
+  $('#tbl thead').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;if(st.sort===k)st.dir*=-1;else{st.sort=k;st.dir=(k==='name'||k==='num')?1:-1}renderTable()});
+  $('#tbl tbody').addEventListener('click',e=>{const tr=e.target.closest('tr');if(tr)selectUpl(+tr.dataset.i)});
+  $('#loc').addEventListener('change',e=>setLoc(+e.target.value));
+  $('#resumen').addEventListener('click',()=>{$('#pages').innerHTML='<img src="fichas/p-01.jpg" alt="Ranking de las 19 localidades"><img src="fichas/p-02.jpg" alt="Cómo leer las fichas">';$('#locNote').textContent='Ranking de las 19 localidades urbanas y guía de lectura de las fichas. Clic para ampliar.';bindZoom()});
+  $('#goFichas').addEventListener('click',()=>$('#fichas').scrollIntoView({behavior:'smooth'}));
+  $('#lbClose').addEventListener('click',()=>$('#lb').hidden=true);$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').hidden=true});
+  addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').hidden=true});
+}
+// ---------- export: self-explanatory PNG cards for X threads (canvas, always light palette) ----------
+const LIGHT={'--bg':'#f7f4ee','--soft':'#efe9de','--fg':'#26265e','--ink':'#2b2b3a','--muted':'#6c6a78','--line':'#ddd6c9','--coral':'#e8594a','--navy':'#2a2a6e','--nodata':'#e4ded3','--hatch':'#5d5a6e','--sky':'#1e9ad6',
+  '--d1':'#24589c','--d2':'#8fbde3','--d3':'#efe9de','--d4':'#f1a089','--d5':'#c9372c','--s1':'#fcebc4','--s2':'#f8cb78','--s3':'#f29a2e','--s4':'#d4652a','--s5':'#8f3d1d',
+  '--b11':'#e9e4da','--b21':'#efb3a2','--b31':'#d65a48','--b12':'#a9cfe6','--b22':'#b39aa5','--b32':'#9c4d55','--b13':'#3f93c8','--b23':'#4f6f96','--b33':'#3b3563'};
+const LIGHT_BASE={...LIGHT};
+const DARK_BASE={...LIGHT,'--bg':'#16172c','--soft':'#24264a','--fg':'#ecebff','--ink':'#e4e2ee','--muted':'#a3a1b8','--line':'#363863','--coral':'#ff7f6e','--navy':'#c9c8ff','--nodata':'#2a2c4d','--hatch':'#c3c1d6','--sky':'#5cc0f2',
+  '--d1':'#86bbf2','--d2':'#3e6aa0','--d3':'#34365a','--d4':'#a9493c','--d5':'#ff8a77','--s1':'#3b2f2a','--s2':'#7a4a23','--s3':'#c06f25','--s4':'#f29a2e','--s5':'#fcd48a',
+  '--b11':'#34365a','--b21':'#8a4a45','--b31':'#e0705e','--b12':'#35608a','--b22':'#7a6680','--b32':'#c46d72','--b13':'#4fa6dc','--b23':'#8b9bd0','--b33':'#e7e3ff'};
+function setExportTheme(){const dark=$('#expBg')&&$('#expBg').value==='dark';Object.assign(LIGHT,dark?DARK_BASE:LIGHT_BASE);
+  const sc=PAL_S[$('#palS').value]?.c,dc=PAL_D[$('#palD').value]?.c;if(sc)SW.forEach((k,i)=>LIGHT[k]=sc[i]);if(dc)DW.forEach((k,i)=>{if(!(dark&&i===2))LIGHT[k]=dc[i]});hatchPat=null}
+const C=s=>{const m=/var\((--[\w-]+)\)/.exec(s);return m?LIGHT[m[1]]:(LIGHT[s]||s)};
+const FMT={'169':[1600,900],'45':[1080,1350],'11':[1080,1080]};
+const FD='"Oswald","Arial Narrow",sans-serif',FB='"Barlow",system-ui,sans-serif';
+let expTimer=null,hatchPat=null;
+function queueExport(){if($('#exp')&&!$('#exp').hidden){clearTimeout(expTimer);expTimer=setTimeout(drawExport,120)}}
+function wrap(ctx,t,w){const out=[];String(t).split('\n').forEach(par=>{let line='';par.split(' ').forEach(wd=>{const tt=line?line+' '+wd:wd;if(ctx.measureText(tt).width>w&&line){out.push(line);line=wd}else line=tt});out.push(line)});return out}
+function txt(ctx,t,x,y,font,color,align){ctx.font=font;ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.fillText(t,x,y)}
+function para(ctx,t,x,y,w,font,color,lh,maxL){ctx.font=font;ctx.fillStyle=color;ctx.textAlign='left';let L=wrap(ctx,t,w);if(maxL&&L.length>maxL){L=L.slice(0,maxL);L[maxL-1]=L[maxL-1].replace(/\s*\S*$/,'')+'…'}L.forEach((l,k)=>ctx.fillText(l,x,y+k*lh));return y+L.length*lh}
+function getHatch(ctx){if(hatchPat)return hatchPat;const c=document.createElement('canvas');c.width=c.height=9;const g=c.getContext('2d');g.strokeStyle=LIGHT['--hatch'];g.globalAlpha=.6;g.lineWidth=2;g.beginPath();g.moveTo(-1,10);g.lineTo(10,-1);g.moveTo(-1,1);g.lineTo(1,-1);g.moveTo(8,10);g.lineTo(10,8);g.stroke();hatchPat=ctx.createPattern(c,'repeat');return hatchPat}
+// draw the UPL map into box [bx,by,bw,bh]; fill(i)->{color,alpha,hatch}
+function drawMapC(ctx,box,fill,s,align){
+  const bb=$('#rural').checked?BB_ALL:BB_URB;const pad=(bb[2]-bb[0])*.008;const vw=bb[2]-bb[0]+2*pad,vh=bb[3]-bb[1]+2*pad;
+  const k=Math.min(box[2]/vw,box[3]/vh),ox=box[0]+(box[2]-vw*k)*(align==='end'?.82:.5)-(bb[0]-pad)*k,oy=box[1]+(box[3]-vh*k)/2-(bb[1]-pad)*k;
+  ctx.save();ctx.beginPath();ctx.rect(box[0],box[1],box[2],box[3]);ctx.clip();
+  const P2=U.map(u=>{if(!u._p2)u._p2=new Path2D(u.d);return u._p2});
+  const T=()=>ctx.setTransform(k*devK,0,0,k*devK,ox*devK,oy*devK);
+  U.forEach((u,i)=>{const f=fill(i);ctx.save();T();ctx.fillStyle=LIGHT['--bg'];ctx.fill(P2[i]);ctx.globalAlpha=f.alpha??1;ctx.fillStyle=C(f.color);ctx.fill(P2[i]);ctx.globalAlpha=1;
+    if(f.hatch){ctx.setTransform(devK,0,0,devK,0,0);ctx.save();T();ctx.clip(P2[i]);ctx.setTransform(devK,0,0,devK,0,0);ctx.fillStyle=getHatch(ctx);ctx.fillRect(box[0],box[1],box[2],box[3]);ctx.restore()}
+    ctx.restore()});
+  ctx.save();T();ctx.lineJoin='round';U.forEach((u,i)=>{ctx.strokeStyle=LIGHT['--bg'];ctx.lineWidth=1.3/k;ctx.stroke(P2[i])});
+  if(st.sel!=null){ctx.strokeStyle=LIGHT['--fg'];ctx.lineWidth=3.2/k;ctx.stroke(P2[st.sel])}ctx.restore();
+  const lm=labMode();
+  U.forEach((u,i)=>{if(lm==='no'&&st.sel!==i)return;const x=ox+u.c[0]*k,y=oy+u.c[1]*k;
+    if(lm==='num'){const r=Math.max(8,10*s);ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=LIGHT['--navy'];ctx.fill();txt(ctx,String(unum(u)),x,y+r*.42,`600 ${Math.round(r*1.15)}px ${FD}`,LIGHT['--bg'],'center')}
+    else{ctx.font=`600 ${Math.round(Math.max(9,10.5*s*Math.min(1.25,k*vw/430)))}px ${FB}`;ctx.textAlign='center';ctx.lineWidth=3*s;ctx.strokeStyle=LIGHT['--bg'];ctx.lineJoin='round';ctx.strokeText(u.n,x,y);ctx.fillStyle=LIGHT['--fg'];ctx.fillText(u.n,x,y)}});
+  ctx.restore();
+}
+let devK=1;
+function legendRow(ctx,groups,x,y,w,s,dry){// groups: [[{color,label,hatch}]] — each group on exactly one line, shrunk to fit
+  const lh=26*s;if(dry)return groups.length*lh;
+  groups.forEach((items,gi)=>{
+    const meas=f=>{ctx.font=`500 ${Math.round(14*s*f)}px ${FB}`;return items.reduce((t,it,k)=>t+(it.color||it.hatch?(22+7)*s*f:0)+ctx.measureText(it.label).width+(k<items.length-1?(it.color||it.hatch?14:8)*s*f:0),0)};
+    let f=1;const w0=meas(1);if(w0>w)f=Math.max(.6,w/w0*.99);
+    const sw=22*s*f,font=`500 ${Math.round(14*s*f)}px ${FB}`;let cx=x;const cy=y+gi*lh;ctx.font=font;
+    items.forEach((it,k)=>{const sq=it.color||it.hatch;
+      if(it.color){ctx.fillStyle=C(it.color);ctx.fillRect(cx,cy-12*s*f,sw,14*s*f)}
+      if(it.hatch){ctx.fillStyle=LIGHT['--bg'];ctx.fillRect(cx,cy-12*s*f,sw,14*s*f);ctx.fillStyle=getHatch(ctx);ctx.fillRect(cx,cy-12*s*f,sw,14*s*f)}
+      const tx=cx+(sq?sw+7*s*f:0);txt(ctx,it.label,tx,cy,it.head?`700 ${Math.round(14*s*f)}px ${FB}`:font,it.head?LIGHT['--fg']:LIGHT['--ink']);ctx.font=it.head?`700 ${Math.round(14*s*f)}px ${FB}`:font;cx=tx+ctx.measureText(it.label).width+(sq?14:8)*s*f;ctx.font=font});
+  });
+  return y+groups.length*lh;
+}
+function seqLegend(v){const L=[];if(breaks.b){const e=[breaks.min,...breaks.b,breaks.max],n=breaks.b.length+1;for(let k=0;k<n;k++){const idx=Math.round(k*(4/Math.max(1,n-1)));L.push({color:`var(${SW[idx]})`,label:`${fmt(v,e[k])} – ${fmt(v,e[k+1])}`})}}
+  L.push({color:'var(--nodata)',label:'Sin dato'});if($('#hatch').checked)L.push({hatch:1,label:'CV > 15 %'});return L}
+function varLegend(v){const vb=vbreak,lab=[`≤ ${varTxt(v,-vb/2)}`,`${varTxt(v,-vb/2)} a ${varTxt(v,-vb/10)}`,`± ${varTxt(v,vb/10).replace('+','')}`,`${varTxt(v,vb/10)} a ${varTxt(v,vb/2)}`,`≥ ${varTxt(v,vb/2)}`];return DW.map((d,k)=>({color:`var(${d})`,label:lab[k]}))}
+function unitTxt(v,ci){return v.u==='%'?`Porcentaje · categoría: ${v.cats[ci]}`:isMoney(v)?'Promedio en pesos corrientes':'Promedio'}
+function sigCounts(v,ci){const c={up:0,down:0,ns:0,nd:0};U.forEach((u,i)=>{const ch=change(v,cell(v,ci,i));if(ch)c[ch.sig]++});return c}
+function drawExport(){
+  const cv=$('#expCanvas');if(!cv||!V.length)return;const mode=$('#expMode').value,[W,H]=FMT[$('#expFmt').value];
+  setExportTheme();devK=2;cv.width=W*devK;cv.height=H*devK;const ctx=cv.getContext('2d');ctx.setTransform(devK,0,0,devK,0,0);
+  const s=Math.sqrt(W*H)/1100,M=Math.round(54*s),iw=W-2*M;const wide=W/H>1.3;
+  ctx.fillStyle=LIGHT['--bg'];ctx.fillRect(0,0,W,H);
+  const v=V[st.vi],ci=st.ci,B=v.bog[ci];const cross=mode==='sc'||mode==='bv';
+  // running head
+  let y=M*.75;txt(ctx,'Encuesta Multipropósito · Bogotá por UPL',M,y,`italic 400 ${Math.round(14*s)}px ${FB}`,LIGHT['--muted']);txt(ctx,'2021 | 2025',W-M,y,`400 ${Math.round(14*s)}px ${FB}`,LIGHT['--muted'],'right');
+  y+=9*s;ctx.fillStyle=LIGHT['--coral'];ctx.fillRect(M,y,iw,1.2*s);y+=26*s;
+  // kicker + title
+  if(!cross){
+    const kk=v.t.toUpperCase();txt(ctx,kk,M,y,`700 ${Math.round(15*s)}px ${FB}`,LIGHT['--coral']);ctx.font=`700 ${Math.round(15*s)}px ${FB}`;
+    txt(ctx,'  ·  '+unitTxt(v,ci),M+ctx.measureText(kk).width,y,`italic 400 ${Math.round(15*s)}px ${FB}`,LIGHT['--coral']);
+    y=para(ctx,v.d,M,y+36*s,iw,`500 ${Math.round(34*s)}px ${FD}`,LIGHT['--fg'],39*s,2)-26*s;
+  }else{
+    if(!XS){txt(ctx,'No hay suficientes UPL con dato en ambos indicadores.',M,y+40*s,`500 ${Math.round(24*s)}px ${FB}`,LIGHT['--ink']);return finishExport()}
+    txt(ctx,'CRUCE DE INDICADORES POR UPL',M,y,`700 ${Math.round(15*s)}px ${FB}`,LIGHT['--coral']);y+=20*s;
+    txt(ctx,mode==='bv'?'Mapa bivariado por terciles':'Cada punto es una UPL; líneas punteadas: Bogotá',M,y,`italic 400 ${Math.round(15*s)}px ${FB}`,LIGHT['--coral']);y+=40*s;
+    const ML={a:'2021',b:'2025',d:'variación 2021–2025'};
+    const ax=(k,vv,c,m)=>`${k} (${ML[m]}): ${vv.cats.length>1?vv.cats[c]+' · ':''}${vv.d}`;
+    y=para(ctx,ax('X',XS.vx,XS.cx,XS.mX),M,y,iw,`500 ${Math.round(26*s)}px ${FD}`,LIGHT['--fg'],31*s,2);
+    y=para(ctx,ax('Y',XS.vy,XS.cy,XS.mY),M,y+2*s,iw,`500 ${Math.round(26*s)}px ${FD}`,LIGHT['--fg'],31*s,2)+2*s;
+  }
+  // footer (measure first, draw last)
+  const foot=footText(mode,v);ctx.font=`italic 400 ${Math.round(12*s)}px ${FB}`;const fl=wrap(ctx,foot,iw);const fh=fl.length*15*s+10*s;
+  const yEnd=H-M*.6-fh;
+  // body
+  const vP=mode==='pl'?['a','b']:mode==='tr'?['a','b','d']:['d'];const groups=[];
+  if(!cross){if(vP.includes('a'))groups.push([{head:1,label:'2021 y 2025 (escala común):'},...seqLegend(v)]);
+    if(vP.includes('d'))groups.push([{head:1,label:(isMoney(v)?'Variación % nominal:':v.u==='%'?'Variación en puntos porcentuales:':'Diferencia:')},...varLegend(v)]);}
+  const legH=cross?52*s:legendRow(ctx,groups,M,0,iw,s,true)+8*s;const top=y+14*s,bot=yEnd-legH;
+  if(mode==='pl'||mode==='tr'||mode==='va'){
+    const panels=mode==='pl'?['a','b']:mode==='tr'?['a','b','d']:['d'];
+    const stacked=!wide&&mode==='tr';
+    const n=panels.length,gap=26*s;let pw=(iw-gap*(n-1))/n;const head=78*s;
+    if(mode==='va'&&wide)pw=iw*.6;
+    panels.forEach((p,k)=>{
+      let px=M+k*(pw+gap),py=top,ph=bot-top;
+      if(stacked){// 4:5 with three: 2 on top row, var below wide
+        if(p==='d'){px=M;py=top+(bot-top)/2+6*s;pw=iw;ph=(bot-top)/2-6*s}else{const w2=(iw-gap)/2;px=M+k*(w2+gap);pw=w2;ph=(bot-top)/2-6*s}}
+      ctx.fillStyle=p==='d'?LIGHT['--fg']:LIGHT['--coral'];ctx.fillRect(px,py,pw,1.2*s);
+      let big,sub;if(p==='d'){const chB=change(v,{a:B[0],ca:B[1],b:B[2],cb:B[3]});big=varTxt(v,chgVal(v,chB));sub='Bogotá'+(chB&&chB.sig!=='nd'?(chB.sig==='ns'?' · sin cambio significativo':' · cambio significativo'):'')}
+      else{const x=p==='a'?B[0]:B[2],c=p==='a'?B[1]:B[3];big=fmt(v,x);sub='Bogotá'+(c?` · CV ${nf1.format(c)} %`:'')}
+      const fs=Math.round((n===3&&!stacked?38:46)*s);
+      const hatch=$('#hatch').checked,dim=$('#dimns').checked;
+      drawMapC(ctx,[px,py+8*s,pw,ph-8*s],i=>{const c=cell(v,ci,i);if(p==='d'){const ch=change(v,c);return {color:varColor(chgVal(v,ch)),alpha:dim&&ch&&ch.sig==='ns'?.35:1}}
+        const x=p==='a'?c.a:c.b,cvv=p==='a'?c.ca:c.cb;return {color:colorOf(x),hatch:hatch&&x!=null&&cvv>15}},s,'end');
+      // header drawn over the empty upper-left corner of the panel, with a paper halo
+      const halo=(t,x,yy,font,col)=>{ctx.font=font;ctx.textAlign='left';ctx.lineJoin='round';ctx.lineWidth=7*s;ctx.strokeStyle=LIGHT['--bg'];ctx.strokeText(t,x,yy);ctx.fillStyle=col;ctx.fillText(t,x,yy)};
+      halo(p==='a'?'2021':p==='b'?'2025':'VARIACIÓN 2021–2025',px,py+28*s,`700 ${Math.round(15*s)}px ${FB}`,p==='d'?LIGHT['--fg']:LIGHT['--coral']);
+      halo(big,px,py+28*s+fs*1.02,`600 ${fs}px ${FD}`,LIGHT['--fg']);
+      halo(sub,px,py+28*s+fs*1.02+20*s,`italic 400 ${Math.round(14*s)}px ${FB}`,LIGHT['--muted']);
+    });
+    if(mode==='va'&&wide){// side stats
+      const sx=M+pw+40*s,sw2=iw-pw-40*s;const sc=sigCounts(v,ci);let yy=top+10*s;
+      [[sc.up,'UPL con aumento significativo','--d5'],[sc.down,'UPL con disminución significativa','--d1'],[sc.ns,'UPL sin cambio significativo','--muted']].forEach(([nn,l,c])=>{
+        txt(ctx,String(nn),sx,yy+58*s,`600 ${Math.round(64*s)}px ${FD}`,LIGHT[c]);txt(ctx,l,sx,yy+82*s,`500 ${Math.round(16*s)}px ${FB}`,LIGHT['--ink']);yy+=118*s});
+      if(sc.nd)txt(ctx,`${sc.nd} sin prueba (falta CV)`,sx,yy+10*s,`italic 400 ${Math.round(14*s)}px ${FB}`,LIGHT['--muted']);
+    }
+    legendRow(ctx,groups,M,bot+20*s,iw,s);
+  }else if(mode==='sc'){
+    drawScatterC(ctx,[M,top,iw,bot-top-8*s],s);
+    para(ctx,`${XS.n} UPL. Correlación de Pearson r = ${nf2.format(XS.r)} (Spearman ${nf2.format(XS.rho)}): relación ${XS.str}${Math.abs(XS.r)>=.2?(XS.r>0?', directa':', inversa'):''}. Asociación entre territorios, no entre hogares.`,M,bot+18*s,iw,`500 ${Math.round(15*s)}px ${FB}`,LIGHT['--ink'],19*s,2);
+  }else if(mode==='bv'){
+    const mw=wide?iw*.58:iw,mh=wide?bot-top+legH:bot-top-120*s;
+    drawMapC(ctx,[M,top,mw,mh],i=>{const p=XS.P.find(q=>q.i===i);return {color:p?`var(--b${cls(p.x,XS.tq)}${cls(p.y,XS.tqy)})`:'var(--nodata)'}},s);
+    const lx=wide?M+mw+40*s:M,ly=wide?top+20*s:top+mh+20*s,cs=30*s;
+    for(let yy=3;yy>=1;yy--)for(let xx=1;xx<=3;xx++){ctx.fillStyle=LIGHT[`--b${xx}${yy}`];ctx.fillRect(lx+(xx-1)*(cs+3*s)+28*s,ly+(3-yy)*(cs+3*s),cs,cs)}
+    txt(ctx,'X →',lx+28*s+1.5*cs,ly+3*(cs+3*s)+18*s,`600 ${Math.round(14*s)}px ${FB}`,LIGHT['--ink'],'center');
+    ctx.save();ctx.translate(lx+16*s,ly+1.5*cs);ctx.rotate(-Math.PI/2);txt(ctx,'Y →',0,0,`600 ${Math.round(14*s)}px ${FB}`,LIGHT['--ink'],'center');ctx.restore();
+    const tx0=wide?lx:lx+28*s+3*(cs+3*s)+24*s,ty0=wide?ly+3*(cs+3*s)+56*s:ly+14*s,tw=wide?iw-mw-40*s:iw-(tx0-M);
+    para(ctx,`Terciles de las UPL en cada indicador. Rojo intenso: X alto, Y bajo. Azul intenso: Y alto, X bajo. Oscuro: alto en ambos. Claro: bajo en ambos.\nr de Pearson = ${nf2.format(XS.r)} (${XS.n} UPL).`,tx0,ty0,tw,`500 ${Math.round(15*s)}px ${FB}`,LIGHT['--ink'],20*s,8);
+  }
+  // footer
+  ctx.fillStyle=LIGHT['--coral'];ctx.fillRect(M,yEnd,iw,1*s);fl.forEach((l,k)=>txt(ctx,l,M,yEnd+18*s+k*15*s,`italic 400 ${Math.round(12*s)}px ${FB}`,LIGHT['--muted']));
+  finishExport();
+}
+function drawScatterC(ctx,box,s){
+  const [bx0,by0,bw,bh]=box,ml=70*s,mb=40*s,mt=6*s,mr=10*s;const {x0,x1,y0,y1,tx,ty,P,vx,vy,mX,mY}=XS;
+  const X=x=>bx0+ml+(x-x0)/(x1-x0)*(bw-ml-mr),Y=y=>by0+bh-mb-(y-y0)/(y1-y0)*(bh-mt-mb);
+  ctx.lineWidth=1;ctx.strokeStyle=LIGHT['--line'];
+  tx.forEach(t=>{ctx.beginPath();ctx.moveTo(X(t),by0+mt);ctx.lineTo(X(t),by0+bh-mb);ctx.stroke();txt(ctx,mfmt(vx,t,mX),X(t),by0+bh-mb+20*s,`400 ${Math.round(13*s)}px ${FB}`,LIGHT['--muted'],'center')});
+  ty.forEach(t=>{ctx.beginPath();ctx.moveTo(bx0+ml,Y(t));ctx.lineTo(bx0+bw-mr,Y(t));ctx.stroke();txt(ctx,mfmt(vy,t,mY),bx0+ml-8*s,Y(t)+4*s,`400 ${Math.round(13*s)}px ${FB}`,LIGHT['--muted'],'right')});
+  txt(ctx,'Eje X →',bx0+bw-mr,by0+bh-6*s,`600 ${Math.round(13*s)}px ${FB}`,LIGHT['--ink'],'right');
+  ctx.save();ctx.translate(bx0+14*s,by0+mt);ctx.rotate(-Math.PI/2);txt(ctx,'← Eje Y',0,0,`600 ${Math.round(13*s)}px ${FB}`,LIGHT['--ink'],'right');ctx.restore();
+  ctx.setLineDash([5*s,4*s]);ctx.strokeStyle=LIGHT['--coral'];ctx.lineWidth=1.4*s;
+  if(XS.bx!=null){ctx.beginPath();ctx.moveTo(X(XS.bx),by0+mt);ctx.lineTo(X(XS.bx),by0+bh-mb);ctx.stroke()}
+  if(XS.by!=null){ctx.beginPath();ctx.moveTo(bx0+ml,Y(XS.by));ctx.lineTo(bx0+bw-mr,Y(XS.by));ctx.stroke()}
+  ctx.setLineDash([]);
+  P.forEach(p=>{ctx.beginPath();ctx.arc(X(p.x),Y(p.y),8*s,0,7);ctx.fillStyle=LIGHT[`--b${cls(p.x,XS.tq)}${cls(p.y,XS.tqy)}`];ctx.fill();ctx.lineWidth=1.5*s;ctx.strokeStyle=st.sel===p.i?LIGHT['--fg']:LIGHT['--bg'];ctx.stroke()});
+  ctx.font=`600 ${Math.round(12.5*s)}px ${FB}`;ctx.textAlign='left';ctx.lineJoin='round';
+  // greedy label placement: outliers first, right then left; skip labels that would collide
+  const mx=P.reduce((q,p)=>q+X(p.x),0)/P.length,my=P.reduce((q,p)=>q+Y(p.y),0)/P.length;const fh=13*s,boxes=P.map(p=>[X(p.x)-8*s,Y(p.y)-8*s,X(p.x)+8*s,Y(p.y)+8*s]);
+  const hit=(r)=>boxes.some(b=>r[0]<b[2]&&r[2]>b[0]&&r[1]<b[3]&&r[3]>b[1]);
+  [...P].sort((p,q)=>Math.hypot(X(q.x)-mx,Y(q.y)-my)-Math.hypot(X(p.x)-mx,Y(p.y)-my)).sort((p,q)=>(q.i===st.sel)-(p.i===st.sel)).forEach(p=>{const t=shortName(p.u.n),w=ctx.measureText(t).width,px=X(p.x),py=Y(p.y);
+    const cands=[[px+11*s,py+4*s,'left'],[px-11*s,py+4*s,'right'],[px-w/2,py-12*s,'left'],[px-w/2,py+20*s,'left']];
+    for(const [lx,ly,al] of cands){const x0=al==='right'?lx-w:lx,r=[x0-1,ly-fh+2*s,x0+w+1,ly+3*s];if(r[0]<bx0+ml||r[2]>bx0+bw)continue;
+      const own=boxes.indexOf(boxes.find((b,k)=>P[k]===p));const others=boxes.filter((b,k)=>P[k]!==p);if(others.some(b=>r[0]<b[2]&&r[2]>b[0]&&r[1]<b[3]&&r[3]>b[1]))continue;
+      ctx.textAlign=al;ctx.lineWidth=3*s;ctx.strokeStyle=LIGHT['--bg'];ctx.strokeText(t,lx,ly);ctx.fillStyle=LIGHT['--fg'];ctx.fillText(t,lx,ly);boxes.push(r);break}});
+  ctx.textAlign='left';
+}
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+function footText(mode,v){
+  const parts=['Fuente: SDP y DANE, Encuesta Multipropósito 2021 y 2025 (2025 provisional). Cálculos propios por UPL (Decreto 555 de 2021).'];
+  if(mode==='pl'||mode==='tr')parts.push('2021 y 2025 comparten escala (quintiles).'+($('#hatch').checked?' Rayado: CV > 15 %, cifra poco precisa.':''));
+  if(mode==='tr'||mode==='va')parts.push((isMoney(v)?'Variación porcentual nominal (pesos corrientes, sin descontar inflación).':v.u==='%'?'Variación en puntos porcentuales.':'Diferencia simple.')+' Cambio significativo: prueba z al 95 % con los CV publicados.'+($('#dimns').checked?' Atenuadas: sin cambio significativo.':'')+` ${cap(PAL_D[$('#palD').value].dn)}: baja; ${PAL_D[$('#palD').value].up}: sube.`);
+  if(mode==='sc')parts.push('Por espacio, algunas UPL del grupo central no llevan nombre.');
+  if(mode==='sc'||mode==='bv')parts.push('Cruce ecológico entre promedios de UPL: no indica que los mismos hogares tengan ambas condiciones.');
+  const n=notes(v);if(n&&!(mode==='sc'||mode==='bv'))parts.push(n.split('. ')[0].replace(/\.$/,'')+'.');
+  return parts.join(' ');
+}
+function finishExport(){const t=threadText();$('#expText').value=t}
+function threadText(){
+  const mode=$('#expMode').value;
+  if(mode==='sc'||mode==='bv'){if(!XS)return '';const ML={a:'2021',b:'2025',d:'variación 2021–2025'};
+    return `Cruce por UPL de Bogotá: ${XS.vx.d.toLowerCase()} (${ML[XS.mX]}) frente a ${XS.vy.d.toLowerCase()} (${ML[XS.mY]}). Correlación r = ${nf2.format(XS.r)}, relación ${XS.str}. Es una asociación entre territorios, no entre hogares. Fuente: EM 2021 y 2025 (SDP, DANE).`}
+  const v=V[st.vi],ci=st.ci,B=v.bog[ci],chB=change(v,{a:B[0],ca:B[1],b:B[2],cb:B[3]}),sc=sigCounts(v,ci);
+  const cat=v.u==='%'&&v.cats.length>1?` (${v.cats[ci]})`:'';
+  return `${v.d}${cat}, Bogotá: ${fmt(v,B[0])} en 2021 y ${fmt(v,B[2])} en 2025 (${varTxt(v,chgVal(v,chB))}${chB&&chB.sig==='ns'?', sin cambio significativo':chB&&chB.sig!=='nd'?', cambio significativo':''}). Por UPL: ${sc.up} suben y ${sc.down} bajan de forma significativa; ${sc.ns} sin cambio significativo.${isMoney(v)?' Pesos corrientes.':''} Fuente: EM 2021 y 2025 (SDP, DANE; 2025 provisional).`;
+}
+async function saveExport(){
+  const cv=$('#expCanvas'),msg=$('#expMsg');const mode=$('#expMode').value,f=$('#expFmt').value;
+  const id=mode==='sc'||mode==='bv'?(XS?XS.vx.id+'_x_'+XS.vy.id:'cruce'):V[st.vi].id;
+  const name=`upl_${id}_${{pl:'planos',tr:'tres-planos',va:'variacion',sc:'dispersion',bv:'bivariado'}[mode]}_${{'169':'16x9','45':'4x5','11':'1x1'}[f]}.png`.replace(/[^\w.-]+/g,'_');
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  const dl=window.claude?.use?await window.claude.use('downloads'):null;
+  if(dl){try{await dl.save({filename:name,data:blob});msg.textContent='Imagen guardada: '+name}catch(e){msg.textContent=e&&e.code==='declined'?'Descarga cancelada.':'No se pudo guardar aquí. Haga clic derecho sobre la vista previa y elija «Guardar imagen como…».'}}
+  else{try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent='Descarga iniciada: '+name}catch(e){msg.textContent='Haga clic derecho sobre la vista previa y elija «Guardar imagen como…».'}}
+}
+function initExport(){
+  ['#expMode','#expFmt','#expBg'].forEach(s=>$(s).addEventListener('change',drawExport));
+  $('#expSave').addEventListener('click',saveExport);
+  document.querySelectorAll('[data-exp]').forEach(b=>b.addEventListener('click',()=>{$('#expMode').value=b.dataset.exp;drawExport();$('#exportar').scrollIntoView({behavior:'smooth',block:'start'})}));
+  if(document.fonts)document.fonts.ready.then(()=>{hatchPat=null;queueExport()});
+}
+
+
+// ---------- palettes (sequential for the years, diverging for the change) ----------
+const PAL_S={naranja:{n:'Naranjas (predeterminada)',c:null},azules:{n:'Azules',c:['#deebf7','#9ecae1','#5aa2d6','#2b6cb0','#0b2f66']},verdes:{n:'Verdes',c:['#e5f5e0','#a1d99b','#5fb56a','#238b45','#00441b']},
+  morados:{n:'Morados',c:['#efedf5','#c2bfe0','#9e9ac8','#6a51a3','#3f007d']},coralmarino:{n:'Coral a azul marino',c:['#fbe3d6','#f4a582','#e8594a','#8e3b6b','#2a2a6e']},
+  viridis:{n:'Viridis',c:['#fde725','#5ec962','#21918c','#3b528b','#440154']},magma:{n:'Magma',c:['#fcfdbf','#fc8961','#b73779','#51127c','#000004']},grises:{n:'Grises',c:['#ececec','#bdbdbd','#8f8f8f','#5e5e5e','#252525']}};
+const PAL_D={azulrojo:{n:'Azul baja / rojo sube (predeterminada)',c:null,dn:'azul',up:'rojo'},verdemorado:{n:'Verde baja / morado sube',c:['#1b7837','#8fcf8a','#efe9de','#c2a5cf','#762a83'],dn:'verde',up:'morado'},
+  turquesamarron:{n:'Turquesa baja / marrón sube',c:['#01665e','#80cdc1','#efe9de','#dfc27d','#8c510a'],dn:'turquesa',up:'marrón'},
+  moradonaranja:{n:'Morado baja / naranja sube',c:['#4b2991','#b2abd2','#efe9de','#fdb863','#d95f02'],dn:'morado',up:'naranja'},
+  rojoazul:{n:'Rojo baja / azul sube (invertida)',c:['#c9372c','#f1a089','#efe9de','#8fbde3','#24589c'],dn:'rojo',up:'azul'}};
+const LIGHT_DEF={};
+function applyPal(){
+  const sk=$('#palS').value,dk=$('#palD').value,root=document.documentElement;
+  SW.forEach((k,i)=>{const c=PAL_S[sk].c;if(c)root.style.setProperty(k,c[i]);else root.style.removeProperty(k)});
+  DW.forEach((k,i)=>{const c=PAL_D[dk].c;if(c&&i!==2)root.style.setProperty(k,c[i]);else root.style.removeProperty(k)});
+  $('#palPrev').innerHTML='<span>'+SW.map(k=>`<i style="background:var(${k})"></i>`).join('')+'</span><span>'+DW.map(k=>`<i style="background:var(${k})"></i>`).join('')+'</span>';
+  try{localStorage.setItem('upl_pal',JSON.stringify([sk,dk]))}catch(e){}
+}
+function initPal(){
+  $('#palS').innerHTML=Object.entries(PAL_S).map(([k,p])=>`<option value="${k}">${p.n}</option>`).join('');
+  $('#palD').innerHTML=Object.entries(PAL_D).map(([k,p])=>`<option value="${k}">${p.n}</option>`).join('');
+  try{const s=JSON.parse(localStorage.getItem('upl_pal')||'null');if(s){if(PAL_S[s[0]])$('#palS').value=s[0];if(PAL_D[s[1]])$('#palD').value=s[1]}}catch(e){}
+  applyPal();['#palS','#palD'].forEach(s=>$(s).addEventListener('change',()=>{applyPal();render()}));
+}
+
+function renderSelbar(){const el=$('#selbar');if(st.sel==null||!V.length){el.hidden=true;return}
+  const v=V[st.vi],u=U[st.sel],c=cell(v,st.ci,st.sel),ch=change(v,c);el.hidden=false;
+  el.innerHTML=`<span class="num-b">${unum(u)}</span><b>${u.n}</b><span class="v">2021 <strong>${fmt(v,c.a)}</strong></span><span class="v">2025 <strong>${fmt(v,c.b)}</strong></span><span class="v">Cambio <strong>${chgTxt(v,ch)}</strong></span>${sigChip(ch)}<span class="sp"></span><button class="btn" type="button" id="selGo">Detalle ↓</button><button class="btn" type="button" id="selX" aria-label="Quitar selección">✕</button>`;
+  $('#selGo').addEventListener('click',()=>$('#detail').scrollIntoView({behavior:'smooth',block:'start'}));
+  $('#selX').addEventListener('click',()=>{st.sel=null;render()});
+}
+function initMobile(){
+  const narrow=window.matchMedia('(max-width:700px)');
+  $('#opts').open=!narrow.matches;narrow.addEventListener?.('change',e=>{$('#opts').open=!e.matches});
+  if(narrow.matches&&$('#labels').value==='nm')$('#labels').value='num';
+  document.querySelectorAll('.ptabs button').forEach(b=>b.addEventListener('click',()=>{$('#planes').dataset.tab=b.dataset.t;document.querySelectorAll('.ptabs button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'))}));
+}
+fetch('data.json').then(r=>r.json()).then(d=>{V=d;$('#nInd').textContent=V.length;init()}).catch(()=>{$('#indTitle').textContent='No se pudieron cargar los datos del visor. Recargue la página.'});
+})();
+</script>
+</body></html>

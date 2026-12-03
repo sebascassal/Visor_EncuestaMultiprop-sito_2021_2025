@@ -1,0 +1,164 @@
+<div class="wrap">
+  <div class="run"><span>Encuesta Multipropósito · <i>Bogotá por Unidades de Planeamiento Local</i></span><span>2021 | 2025</span></div>
+  <header class="hero">
+    <div>
+      <div class="kick"><b>Visor comparado</b><i>Dos años, un mismo plano</i></div>
+      <h1>Bogotá por UPL: 2021 frente a 2025</h1>
+      <p class="sub">Elija un tema y un indicador. Los planos de 2021 y 2025 comparten la escala de color; el tercero muestra la variación entre ambos años. <i>Haga clic en una UPL para ver su detalle.</i></p>
+      <p style="margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px"><button class="btn" id="goFichas" type="button">Ir a las fichas de localidad ↓</button><a class="btn" href="#exportar">Exportar imágenes ↓</a><a class="btn" href="#metodo">Nota metodológica ↓</a></p>
+    </div>
+    <div class="figs">
+      <div class="fig"><strong>33</strong><span>UPL</span><em>30 urbanas y 3 rurales</em></div>
+      <div class="fig"><strong id="nInd">723</strong><span>indicadores</span><em>comparables entre años</em></div>
+      <div class="fig"><strong>19</strong><span>fichas</span><em>de localidad 2025</em></div>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="Selección del indicador">
+    <label for="tema">Tema<select id="tema"></select></label>
+    <label for="q">Indicador
+      <input type="search" id="q" placeholder="Buscar: arriendo, internet, pobreza…" autocomplete="off">
+      <select id="ind"></select>
+    </label>
+    <label for="cat">Categoría que se mapea<select id="cat"></select></label>
+    <details class="opts" id="opts"><summary>Opciones de visualización</summary>
+    <div class="toggles">
+      <label><input type="checkbox" id="hatch" checked> Rayar CV &gt; 15 %</label>
+      <label><input type="checkbox" id="rural"> Bogotá completa (con zona rural)</label>
+      <label><input type="checkbox" id="dimns" checked> Atenuar cambios no significativos</label>
+      <label>Paleta de los años <select id="palS"></select></label>
+      <label>Paleta de la variación <select id="palD"></select></label>
+      <span class="palprev" id="palPrev" aria-hidden="true"></span>
+      <label>Etiquetas <select id="labels"><option value="nm">Nombres</option><option value="num">Números</option><option value="no">Ninguna</option></select></label>
+    </div>
+    </details>
+  </section>
+
+  <section class="ind" aria-live="polite">
+    <div class="kick" style="margin:0"><b>Indicador</b><i>Lo que muestran los planos</i></div>
+    <h2 id="indTitle">Cargando datos…</h2>
+    <div class="chips" id="indChips"></div>
+    <p class="note" id="indNote"></p>
+  </section>
+
+  <div class="ptabs" role="tablist" aria-label="Plano visible">
+    <button type="button" role="tab" data-t="a" aria-selected="true">2021</button><button type="button" role="tab" data-t="b" aria-selected="false">2025</button><button type="button" role="tab" data-t="d" aria-selected="false">Variación</button><button type="button" role="tab" data-t="all" aria-selected="false">Los tres</button>
+  </div>
+  <section class="planes" id="planes" data-tab="a">
+    <div class="plane" data-p="a"><div class="plane-h"><span class="yr">2021</span><div class="bogfig" id="bog21"></div></div><svg class="map" id="m21" role="img" aria-label="Plano de UPL, 2021"></svg></div>
+    <div class="plane" data-p="b"><div class="plane-h"><span class="yr">2025</span><div class="bogfig" id="bog25"></div></div><svg class="map" id="m25" role="img" aria-label="Plano de UPL, 2025"></svg></div>
+    <div class="plane var" data-p="d"><div class="plane-h"><span class="yr">Variación 2021–2025</span><div class="bogfig" id="bogvar"></div></div><svg class="map" id="mvar" role="img" aria-label="Plano de UPL, variación 2021 a 2025"></svg></div>
+  </section>
+  <div class="selbar" id="selbar" hidden></div>
+  <div class="legends"><div class="legend" id="legend"></div><div class="legend" id="legendVar"></div></div>
+  <div class="toggles expq"><span class="expl">Exportar imagen:</span><button class="btn" type="button" data-exp="pl">2021 y 2025</button><button class="btn" type="button" data-exp="va">Variación</button><button class="btn" type="button" data-exp="tr">Los tres planos</button></div>
+
+  <section class="below">
+    <div class="card"><div class="kick"><b>Detalle</b><i>Bogotá o la UPL elegida</i></div><div id="detail"></div></div>
+    <div class="card">
+      <div class="kick"><b>Las 33 UPL</b><i>Ordene por cualquier columna</i></div>
+      <div class="tbl"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="card cross" id="cruce">
+    <div>
+      <div class="kick"><b>Cruce de indicadores</b><i>Dos variables, un mismo territorio</i></div>
+      <p class="note">Elija un indicador para cada eje, de cualquier tema, y si cada uno se mide en 2021, en 2025 o como variación. Es un cruce entre promedios territoriales: muestra qué UPL combinan ambas situaciones, no cuántas personas u hogares las tienen a la vez (para eso se necesitan los microdatos).</p>
+    </div>
+    <div class="ctl">
+      <span class="axb" aria-hidden="true">X</span>
+      <label for="temaX">Tema del eje X<select id="temaX"></select></label>
+      <label for="qX">Indicador del eje X
+        <input type="search" id="qX" placeholder="Buscar indicador…" autocomplete="off">
+        <select id="indX"></select>
+      </label>
+      <label for="catX">Categoría X<select id="catX"></select></label>
+      <label for="medX">Medida X<select id="medX"><option value="b">Valor 2025</option><option value="a">Valor 2021</option><option value="d">Variación 2021–2025</option></select></label>
+    </div>
+    <div class="ctl">
+      <span class="axb" aria-hidden="true">Y</span>
+      <label for="temaY">Tema del eje Y<select id="temaY"></select></label>
+      <label for="qY">Indicador del eje Y
+        <input type="search" id="qY" placeholder="Buscar indicador…" autocomplete="off">
+        <select id="indY"></select>
+      </label>
+      <label for="catY">Categoría Y<select id="catY"></select></label>
+      <label for="medY">Medida Y<select id="medY"><option value="b">Valor 2025</option><option value="a">Valor 2021</option><option value="d">Variación 2021–2025</option></select></label>
+    </div>
+    <div class="toggles"><button class="btn" type="button" id="useTop">Usar en X el indicador de los planos</button><button class="btn" type="button" id="swapXY">Intercambiar ejes</button><span class="expl">Exportar:</span><button class="btn" type="button" data-exp="sc">Dispersión</button><button class="btn" type="button" data-exp="bv">Mapa bivariado</button></div>
+    <div class="xgrid">
+      <div><svg class="sc" id="scatter" viewBox="0 0 560 400" role="img" aria-label="Diagrama de dispersión por UPL"></svg><p class="note stat" id="corr"></p></div>
+      <div style="display:grid;gap:8px">
+        <svg class="map" id="mbv" role="img" aria-label="Mapa bivariado por UPL"></svg>
+        <div class="bvleg" id="bvleg"></div>
+      </div>
+    </div>
+    <div class="quads" id="quads"></div>
+  </section>
+
+  <section class="card" id="exportar">
+    <div class="kick"><b>Exportar imagen</b><i>Imágenes autoexplicativas para compartir o publicar</i></div>
+    <div id="exp" class="expgrid">
+      <div class="expctl">
+        <label for="expMode">Contenido<select id="expMode">
+          <option value="pl">Planos 2021 y 2025</option><option value="va">Variación 2021–2025</option><option value="tr">Los tres planos</option>
+          <option value="sc">Cruce: dispersión</option><option value="bv">Cruce: mapa bivariado</option></select></label>
+        <label for="expFmt">Formato<select id="expFmt"><option value="169">Horizontal 16:9 (1600 × 900)</option><option value="45">Vertical 4:5 (1080 × 1350)</option><option value="11">Cuadrado 1:1 (1080 × 1080)</option></select></label>
+        <label for="expBg">Fondo<select id="expBg"><option value="light">Claro (papel)</option><option value="dark">Oscuro (azul noche)</option></select></label>
+        <p class="note">La imagen usa el indicador, la categoría, las etiquetas, el rayado de CV y la UPL elegida tal como están en el visor, y añade título, unidades, escala, valor de Bogotá, fuente y notas de lectura. Se exporta al doble de resolución.</p>
+        <p><button class="btn primary" type="button" id="expSave">Descargar PNG</button></p>
+        <p class="note" id="expMsg" aria-live="polite"></p>
+        <label for="expText">Texto descriptivo sugerido (pie de imagen o texto alternativo)<textarea id="expText" rows="6"></textarea></label>
+      </div>
+      <div class="expprev"><canvas id="expCanvas" aria-label="Vista previa de la imagen a exportar"></canvas></div>
+    </div>
+  </section>
+
+  <section class="card fichas" id="fichas">
+    <div class="kick" style="margin:0"><b>Fichas de localidad 2025</b><i>Secretaría Distrital de Planeación, cifras preliminares</i></div>
+    <div class="bar">
+      <select id="loc" aria-label="Localidad"></select>
+      <button class="btn" id="resumen" type="button">Ranking de las 19 localidades</button>
+    </div>
+    <p class="note" id="locNote">Elija una localidad para ver su ficha (SDP, cifras 2025 preliminares) y resaltar en los planos las UPL que la cubren.</p>
+    <div class="pages" id="pages"></div>
+  </section>
+
+  <section class="card metodo" id="metodo">
+    <div class="kick"><b>Nota metodológica</b><i>Cómo se construyó el visor y cómo leerlo</i></div>
+    <div class="mcols">
+      <div>
+        <h4>1. Fuentes</h4>
+        <p>Encuesta Multipropósito (EM) de Bogotá, de la Secretaría Distrital de Planeación (SDP) y el DANE. Para 2021 se usaron los cuadros de salida por UPL con coeficiente de variación (cálculos del 13 de septiembre de 2023) y los indicadores compuestos por UPL. Para 2025 se usaron la salida general con CV (cálculos del 25 de octubre de 2026) y las variables adicionales con CV (22 de octubre de 2026). <b>Las cifras de 2025 son provisionales.</b> Las fichas de localidad son las de SDP 2025, también preliminares. El visor no recalcula nada desde microdatos: reproduce las cifras publicadas.</p>
+        <h4>2. Unidad territorial</h4>
+        <p>Se usan las 33 Unidades de Planeamiento Local (UPL) del Decreto 555 de 2021: 30 urbanas y 3 rurales (Sumapaz, Cuenca del Tunjuelo y Cerros Orientales). La UPL es la única desagregación publicada en ambos años: 2021 no trae localidades en la base principal, y 2025 agrega localidades y UTIEM, que no tienen par en 2021. Los límites vienen de Datos Abiertos Bogotá y se simplificaron solo para dibujarlos. Las localidades que cubre cada UPL se calcularon por superposición de áreas: se listan las que ocupan al menos el 3 % de la UPL y se resaltan las que ocupan al menos el 5 %.</p>
+        <h4>2a. De dónde sale el dato UPL de 2021</h4>
+        <p>Las UPL nacen con el POT (Decreto 555, diciembre de 2021), así que la EM 2021 no se diseñó ni se recolectó por UPL: según la ficha del DANE (catálogo de microdatos 743), su muestra se estratificó en 80 UPZ y 15 grupos de UPZ en la cabecera de Bogotá, y por localidad en la zona rural. Las tablas por UPL de 2021 son un <b>reprocesamiento posterior de los microdatos hecho por SDP</b>, con fecha de cálculo del 13 de septiembre de 2023 (los compuestos «cantidad», del 6 de octubre de 2023). Así lo indican los cuadros: «Fuente: DANE y SDP… Cálculos: SDP-Dirección de Información y Estadísticas». SDP pide precaución con Cuenca del Tunjuelo, Cerros Orientales y Torca porque «tienen una menor correspondencia con las UPZ de la encuesta». Eso sugiere que cada hogar se asignó a una UPL según su UPZ de muestra, y que en esas tres UPL los límites no coinciden bien con las UPZ. Ni los archivos ni la documentación pública revisada del DANE describen ese procedimiento, así que conviene confirmarlo con SDP.</p>
+        <p>Esto tiene tres consecuencias. Primero, en 2021 la UPL es un <b>dominio no planeado</b>: el número de hogares por UPL no se controló en el diseño y los factores de expansión siguen calibrados a las proyecciones por localidad y UPZ (Censo 2018), no por UPL. Por eso cabe esperar CV más altos que en las localidades, sobre todo en las UPL con pocos hogares en la muestra. Segundo, el CV de SDP (método de conglomerado último) mide el error de muestreo, pero no el error de asignar a una UPL una UPZ que en realidad cae en dos; ese sesgo puede pesar justo en las tres UPL señaladas. Tercero, en la zona rural de 2021 se hizo censo en seis de las ocho localidades con ruralidad y no hay CV, así que en las UPL rurales la prueba de significancia queda incompleta. En 2025, en cambio, la salida trae UPL urbanas y rurales y UTIEM como desagregaciones propias, lo que apunta a un diseño que ya considera las UPL. Esa asimetría también entra en la comparación.</p>
+        <h4>3. Comparabilidad</h4>
+        <p>De 861 preguntas en 2021 y 783 en 2025, 686 son comparables: 643 idénticas, 9 recodificadas con el mismo concepto y 34 con categorías distintas, de las que solo se muestran las categorías comunes. El visor reúne 723 indicadores entre preguntas, indicadores compuestos y 37 componentes de gasto del hogar. Quedan fuera 175 preguntas que solo existen en 2021 y 97 que solo existen en 2025. 2025 no publica los agregados de gasto, por lo que solo se comparan componentes.</p>
+      </div>
+      <div>
+        <h4>4. Variación entre años</h4>
+        <p>En los porcentajes, la variación es la diferencia en <b>puntos porcentuales</b> (2025 menos 2021). En los montos en pesos se usa la <b>variación porcentual nominal</b>: las cifras están en pesos corrientes de cada año, así que el cambio incluye la inflación (para un cambio real hay que deflactar con el IPC). En los demás promedios se usa la diferencia simple. En el plano de variación, el azul indica que el valor baja y el rojo que sube; el color no dice si el cambio es bueno o malo.</p>
+        <h4>5. Precisión (CV)</h4>
+        <p>El coeficiente de variación (CV) mide el error de muestreo relativo de cada cifra. Siguiendo el criterio del DANE, un CV de hasta 15 % se considera aceptable, y por encima de ese valor la cifra es poco precisa. Esas cifras aparecen rayadas en los planos y en rojo en la tabla. Alrededor del 35 % de las cifras por UPL de 2025 y el 31 % de las de 2021 superan el 15 %. Torca, Sumapaz, Cuenca del Tunjuelo y Cerros Orientales son las UPL menos precisas, y SDP pide precaución con Torca, Cuenca del Tunjuelo y Cerros Orientales en 2021. Un 0 publicado sin CV se trata como dato faltante.</p>
+        <h4>6. Prueba de significancia</h4>
+        <p>Cada cambio se contrasta con z = 100·(b − a) / √((a·CV<sub>a</sub>)² + (b·CV<sub>b</sub>)²), con los CV en porcentaje. Si |z| ≥ 1,96, el cambio es significativo al 95 %. Es una aproximación: trata las dos muestras como independientes y no usa el diseño muestral completo. Además, con 33 UPL por indicador, cabe esperar uno o dos «cambios significativos» por puro azar. Sin CV en alguno de los años no se hace la prueba.</p>
+      </div>
+      <div>
+        <h4>7. Escalas de color</h4>
+        <p>Los planos de 2021 y 2025 comparten una misma escala de cinco clases, formada por los quintiles de todas las cifras de UPL de los dos años, de modo que un mismo color significa lo mismo en ambos. La variación usa una escala divergente simétrica centrada en cero. Sus cortes están en el 10 % y el 50 % del percentil 85 del cambio absoluto, y los cambios sin significancia pueden atenuarse.</p>
+        <h4>8. Indicadores que piden cautela</h4>
+        <p>La <b>tasa de desempleo de 2021</b> no se publica por UPL; se deriva como 1 − TO/TGP y por eso no tiene CV ni prueba. En 2025 la TD usa otros denominadores. En el <b>ingreso per cápita</b>, 2021 usa n_ingpcugaj8 y 2025 n_ingpcugaj13: hay que confirmar con SDP que el ajuste sea el mismo. La <b>pobreza monetaria</b> de 2021 corresponde a un año pospandemia. La <b>seguridad alimentaria</b> se midió con ELCSA en 2021 y con FIES en 2025, que son escalas distintas, así que no se compara. Los compuestos UPL de 2021 rotulan «No» como «NA»; en el visor eso ya está corregido.</p>
+        <h4>9. Cruce de indicadores</h4>
+        <p>El cruce compara promedios de UPL, es decir, es un análisis ecológico. Una correlación alta indica que las UPL con más X tienden a tener más (o menos) Y, pero <b>no que los mismos hogares o personas tengan ambas condiciones</b>; para eso se necesitan los microdatos. El mapa bivariado clasifica cada indicador en terciles de las UPL, y los cuadrantes comparan cada UPL con el valor de Bogotá. Con 33 observaciones, la correlación es sensible a valores extremos como Sumapaz: conviene leer también la de Spearman.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">Fuentes: SDP y DANE, Encuesta Multipropósito 2021 (cálculos 2023-09-13) y 2025 (cálculos 2026-10-25, provisionales); límites de UPL del Decreto 555 de 2021 (Datos Abiertos Bogotá), simplificados para el visor. Cambio significativo: prueba aproximada al 95 % con los CV publicados de ambos años. Los montos están en pesos corrientes. SDP pide precaución con Torca, Cuenca del Tunjuelo y Cerros Orientales en 2021.</p>
+</div>
+<div class="tip" id="tip" hidden></div>
+<div class="lb" id="lb" hidden><img id="lbImg" alt="Página de la ficha ampliada"><button class="btn" id="lbClose" type="button">Cerrar</button></div>
