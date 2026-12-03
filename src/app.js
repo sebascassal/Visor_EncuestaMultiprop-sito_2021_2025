@@ -370,7 +370,9 @@ function drawMapC(ctx,box,fill,s,align,ov){
   U.forEach((u,i)=>{if(lm==='no'&&st.sel!==i)return;const x=ox+u.c[0]*k,y=oy+u.c[1]*k;
     if(lm==='num'){const r=Math.max(8,10*s);ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=LIGHT['--navy'];ctx.fill();txt(ctx,String(unum(u)),x,y+r*.42,`600 ${Math.round(r*1.15)}px ${FD}`,LIGHT['--bg'],'center')}
     else{ctx.font=`600 ${Math.round(Math.max(9,10.5*s*Math.min(1.25,k*vw/430)))}px ${FB}`;ctx.textAlign='center';ctx.lineWidth=3*s;ctx.strokeStyle=LIGHT['--bg'];ctx.lineJoin='round';ctx.strokeText(u.n,x,y);ctx.fillStyle=LIGHT['--fg'];ctx.fillText(u.n,x,y)}});
-  if(ov)ov.forEach((f,i)=>{if(!f.badge)return;const u=U[i],x=ox+u.c[0]*k,y=oy+u.c[1]*k-(lm==='num'?15:13)*s;ctx.font=`700 ${Math.round(13*s)}px ${FB}`;ctx.textAlign='center';ctx.lineWidth=3.4*s;ctx.strokeStyle=LIGHT['--bg'];ctx.strokeText(f.badge,x,y);ctx.fillStyle=LIGHT['--fg'];ctx.fillText(f.badge,x,y)});
+  if(ov)ov.forEach((f,i)=>{if(!f.badge)return;const u=U[i],x=ox+u.c[0]*k,y=oy+u.c[1]*k-(lm==='num'?17:15)*s;const fs=Math.round(12.5*s);ctx.font=`700 ${fs}px ${FB}`;const tw=ctx.measureText(f.badge).width,bw=tw+10*s,bh=fs+6*s;
+    ctx.beginPath();ctx.roundRect?ctx.roundRect(x-bw/2,y-bh+3*s,bw,bh,bh/2):ctx.rect(x-bw/2,y-bh+3*s,bw,bh);ctx.fillStyle=LIGHT['--fg'];ctx.fill();ctx.lineWidth=1.5*s;ctx.strokeStyle=LIGHT['--bg'];ctx.stroke();
+    ctx.textAlign='center';ctx.fillStyle=LIGHT['--bg'];ctx.fillText(f.badge,x,y-1*s)});
   ctx.restore();
 }
 let devK=1;
@@ -423,7 +425,7 @@ function drawExport(){
   const vP=mode==='pl'?['a','b']:mode==='tr'?['a','b','d']:['d'];const groups=[];
   if(!cross){if(vP.includes('a'))groups.push([{head:1,label:'2021 y 2025 (escala común):'},...seqLegend(v)]);
     if(vP.includes('d'))groups.push([{head:1,label:(isMoney(v)?'Variación % nominal:':v.u==='%'?'Variación en puntos porcentuales:':'Diferencia:')},...varLegend(v)]);
-    if(vP.includes('d')&&$('#showX').checked&&extremes(v,ci).ok)groups.push([{head:1,label:'Cambios destacados:'},{label:'▲1–3 mayores aumentos'},{label:'▼1–3 mayores disminuciones'},{label:'! atípico (z robusta ≥ 2)'},{label:'⇄ en sentido contrario a Bogotá (trazo discontinuo)'}]);}
+    if(extremes(v,ci).ok)groups.push([{head:1,label:'Cambios destacados:'},{label:'▲1–3 mayores aumentos'},{label:'▼1–3 mayores disminuciones'},{label:'! atípico (z robusta ≥ 2)'},{label:'⇄ en sentido contrario a Bogotá (trazo discontinuo)'}]);}
   const legH=cross?52*s:legendRow(ctx,groups,M,0,iw,s,true)+8*s;
   const rkBelow=mode==='pl'||mode==='tr'||(mode==='va'&&!wide&&!story),rkH=rkBelow?drawRank(ctx,v,ci,M,0,iw,s,true)+10*s:0;
   const top=y+14*s,bot=yEnd-legH-rkH;
@@ -444,7 +446,7 @@ function drawExport(){
       const fs=Math.round((n===3&&!stacked?38:46)*s);
       const hatch=$('#hatch').checked,dim=$('#dimns').checked;
       drawMapC(ctx,[px,py+8*s,pw,ph-8*s],i=>{const c=cell(v,ci,i);if(p==='d'){const ch=change(v,c);return {color:varColor(chgVal(v,ch)),alpha:dim&&ch&&ch.sig==='ns'?.35:1}}
-        const x=p==='a'?c.a:c.b,cvv=p==='a'?c.ca:c.cb;return {color:colorOf(x),hatch:hatch&&x!=null&&cvv>15}},s,'end',p==='d'&&$('#showX').checked?extremes(v,ci).flag:null);
+        const x=p==='a'?c.a:c.b,cvv=p==='a'?c.ca:c.cb;return {color:colorOf(x),hatch:hatch&&x!=null&&cvv>15}},s,'end',extremes(v,ci).flag);
       // header drawn over the empty upper-left corner of the panel, with a paper halo
       const halo=(t,x,yy,font,col)=>{ctx.font=font;ctx.textAlign='left';ctx.lineJoin='round';ctx.lineWidth=7*s;ctx.strokeStyle=LIGHT['--bg'];ctx.strokeText(t,x,yy);ctx.fillStyle=col;ctx.fillText(t,x,yy)};
       halo(p==='a'?'2021':p==='b'?'2025':'VARIACIÓN 2021–2025',px,py+28*s,`700 ${Math.round(15*s)}px ${FB}`,p==='d'?LIGHT['--fg']:LIGHT['--coral']);
