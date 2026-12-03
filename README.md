@@ -12,7 +12,7 @@ Visor interactivo que compara los resultados de la **Encuesta Multipropósito (E
 - **Cambios destacados**: en el plano de variación se marcan las 3 UPL con mayor aumento y las 3 con mayor disminución, las atípicas (z robusta ≥ 2 frente a la mediana de las UPL) y las que cambian en sentido contrario a Bogotá, con un panel que las lista.
 - **Cruce de indicadores**: dispersión y mapa bivariado por terciles, con correlaciones de Pearson y Spearman y cuadrantes frente a Bogotá.
 - **Fichas de localidad 2025** (SDP) enlazadas desde cada UPL.
-- **Exportación PNG** en 16:9, 4:5 o 1:1, fondo claro u oscuro, con título, unidades, escala, valor de Bogotá, fuente y notas de lectura.
+- **Exportación PNG** en 16:9, 4:5, 1:1 o historia de Instagram 9:16 (1080 × 1920, con franjas seguras de 250 px arriba y 320 px abajo), fondo claro u oscuro, con título, unidades, escala, valor de Bogotá, fuente y notas de lectura.
 - **Paletas seleccionables** para los años y para la variación, y versión optimizada para celular.
 
 ## Estructura del repositorio

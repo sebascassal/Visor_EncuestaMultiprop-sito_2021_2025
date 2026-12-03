@@ -345,7 +345,7 @@ const DARK_BASE={...LIGHT,'--bg':'#16172c','--soft':'#24264a','--fg':'#ecebff','
 function setExportTheme(){const dark=$('#expBg')&&$('#expBg').value==='dark';Object.assign(LIGHT,dark?DARK_BASE:LIGHT_BASE);
   const sc=PAL_S[$('#palS').value]?.c,dc=PAL_D[$('#palD').value]?.c;if(sc)SW.forEach((k,i)=>LIGHT[k]=sc[i]);if(dc)DW.forEach((k,i)=>{if(!(dark&&i===2))LIGHT[k]=dc[i]});hatchPat=null}
 const C=s=>{const m=/var\((--[\w-]+)\)/.exec(s);return m?LIGHT[m[1]]:(LIGHT[s]||s)};
-const FMT={'169':[1600,900],'45':[1080,1350],'11':[1080,1080]};
+const FMT={'169':[1600,900],'45':[1080,1350],'11':[1080,1080],'916':[1080,1920]};
 const FD='"Oswald","Arial Narrow",sans-serif',FB='"Barlow",system-ui,sans-serif';
 let expTimer=null,hatchPat=null;
 function queueExport(){if($('#exp')&&!$('#exp').hidden){clearTimeout(expTimer);expTimer=setTimeout(drawExport,120)}}
@@ -395,11 +395,12 @@ function sigCounts(v,ci){const c={up:0,down:0,ns:0,nd:0};U.forEach((u,i)=>{const
 function drawExport(){
   const cv=$('#expCanvas');if(!cv||!V.length)return;const mode=$('#expMode').value,[W,H]=FMT[$('#expFmt').value];
   setExportTheme();devK=2;cv.width=W*devK;cv.height=H*devK;const ctx=cv.getContext('2d');ctx.setTransform(devK,0,0,devK,0,0);
-  const s=Math.sqrt(W*H)/1100,M=Math.round(54*s),iw=W-2*M;const wide=W/H>1.3;
+  const story=H/W>1.6,SAT=story?250:0,SAB=story?320:0;// historias: franjas seguras arriba y abajo (interfaz de Instagram)
+  const s=story?1.12:Math.sqrt(W*H)/1100,M=Math.round(54*s),iw=W-2*M;const wide=W/H>1.3;
   ctx.fillStyle=LIGHT['--bg'];ctx.fillRect(0,0,W,H);
   const v=V[st.vi],ci=st.ci,B=v.bog[ci];const cross=mode==='sc'||mode==='bv';
   // running head
-  let y=M*.75;txt(ctx,'Encuesta Multipropósito · Bogotá por UPL',M,y,`italic 400 ${Math.round(14*s)}px ${FB}`,LIGHT['--muted']);txt(ctx,'2021 | 2025',W-M,y,`400 ${Math.round(14*s)}px ${FB}`,LIGHT['--muted'],'right');
+  let y=SAT+M*.75;txt(ctx,'Encuesta Multipropósito · Bogotá por UPL',M,y,`italic 400 ${Math.round(14*s)}px ${FB}`,LIGHT['--muted']);txt(ctx,'2021 | 2025',W-M,y,`400 ${Math.round(14*s)}px ${FB}`,LIGHT['--muted'],'right');
   y+=9*s;ctx.fillStyle=LIGHT['--coral'];ctx.fillRect(M,y,iw,1.2*s);y+=26*s;
   // kicker + title
   if(!cross){
@@ -417,7 +418,7 @@ function drawExport(){
   }
   // footer (measure first, draw last)
   const foot=footText(mode,v);ctx.font=`italic 400 ${Math.round(12*s)}px ${FB}`;const fl=wrap(ctx,foot,iw);const fh=fl.length*15*s+10*s;
-  const yEnd=H-M*.6-fh;
+  const yEnd=H-M*.6-fh-SAB;
   // body
   const vP=mode==='pl'?['a','b']:mode==='tr'?['a','b','d']:['d'];const groups=[];
   if(!cross){if(vP.includes('a'))groups.push([{head:1,label:'2021 y 2025 (escala común):'},...seqLegend(v)]);
@@ -426,11 +427,13 @@ function drawExport(){
   const legH=cross?52*s:legendRow(ctx,groups,M,0,iw,s,true)+8*s;const top=y+14*s,bot=yEnd-legH;
   if(mode==='pl'||mode==='tr'||mode==='va'){
     const panels=mode==='pl'?['a','b']:mode==='tr'?['a','b','d']:['d'];
-    const stacked=!wide&&mode==='tr';
+    const stacked=!wide&&mode==='tr',vstack=story&&mode==='pl',vaS=story&&mode==='va';
     const n=panels.length,gap=26*s;let pw=(iw-gap*(n-1))/n;const head=78*s;
     if(mode==='va'&&wide)pw=iw*.6;
     panels.forEach((p,k)=>{
       let px=M+k*(pw+gap),py=top,ph=bot-top;
+      if(vstack){px=M;pw=iw;ph=(bot-top-gap)/2;py=top+k*(ph+gap)}
+      if(vaS)ph=(bot-top)*.64;
       if(stacked){// 4:5 with three: 2 on top row, var below wide
         if(p==='d'){px=M;py=top+(bot-top)/2+6*s;pw=iw;ph=(bot-top)/2-6*s}else{const w2=(iw-gap)/2;px=M+k*(w2+gap);pw=w2;ph=(bot-top)/2-6*s}}
       ctx.fillStyle=p==='d'?LIGHT['--fg']:LIGHT['--coral'];ctx.fillRect(px,py,pw,1.2*s);
@@ -446,6 +449,17 @@ function drawExport(){
       halo(big,px,py+28*s+fs*1.02,`600 ${fs}px ${FD}`,LIGHT['--fg']);
       halo(sub,px,py+28*s+fs*1.02+20*s,`italic 400 ${Math.round(14*s)}px ${FB}`,LIGHT['--muted']);
     });
+    if(vaS){// historias: cifras y rankings debajo del plano
+      const sc=sigCounts(v,ci);let yy=top+(bot-top)*.64+30*s;const cw=iw/3;
+      [[sc.up,'con aumento significativo','--d5'],[sc.down,'con disminución significativa','--d1'],[sc.ns,'sin cambio significativo','--muted']].forEach(([nn,l,c],k)=>{
+        txt(ctx,String(nn),M+k*cw,yy+54*s,`600 ${Math.round(60*s)}px ${FD}`,LIGHT[c]);para(ctx,'UPL '+l,M+k*cw,yy+80*s,cw-16*s,`500 ${Math.round(15*s)}px ${FB}`,LIGHT['--ink'],18*s,2)});
+      yy+=140*s;const X=extremes(v,ci);
+      if($('#showX').checked&&X.ok){const c2=(iw-30*s)/2;
+        [['Mayores aumentos',X.up,'▲'],['Mayores disminuciones',X.down,'▼']].forEach(([h,L,b],k)=>{const sx=M+k*(c2+30*s);let y2=yy;
+          txt(ctx,h.toUpperCase(),sx,y2,`700 ${Math.round(13*s)}px ${FB}`,LIGHT['--coral']);y2+=22*s;
+          if(!L.length)txt(ctx,'Ninguna significativa',sx,y2,`italic 400 ${Math.round(14*s)}px ${FB}`,LIGHT['--muted']);
+          L.forEach((r,j)=>{if(y2>bot-4*s)return;const tg=(r.atip?' !':'')+(r.contra?' ⇄':'');txt(ctx,`${b}${j+1} ${U[r.i].n}`,sx,y2,`500 ${Math.round(15*s)}px ${FB}`,LIGHT['--ink']);txt(ctx,varTxt(v,r.x)+tg,sx+c2,y2,`600 ${Math.round(15*s)}px ${FB}`,LIGHT['--fg'],'right');y2+=21*s})})}
+    }
     if(mode==='va'&&wide){// side stats
       const sx=M+pw+40*s,sw2=iw-pw-40*s;const sc=sigCounts(v,ci);let yy=top+10*s;
       [[sc.up,'UPL con aumento significativo','--d5'],[sc.down,'UPL con disminución significativa','--d1'],[sc.ns,'UPL sin cambio significativo','--muted']].forEach(([nn,l,c])=>{
@@ -519,7 +533,7 @@ function threadText(){
 async function saveExport(){
   const cv=$('#expCanvas'),msg=$('#expMsg');const mode=$('#expMode').value,f=$('#expFmt').value;
   const id=mode==='sc'||mode==='bv'?(XS?XS.vx.id+'_x_'+XS.vy.id:'cruce'):V[st.vi].id;
-  const name=`upl_${id}_${{pl:'planos',tr:'tres-planos',va:'variacion',sc:'dispersion',bv:'bivariado'}[mode]}_${{'169':'16x9','45':'4x5','11':'1x1'}[f]}.png`.replace(/[^\w.-]+/g,'_');
+  const name=`upl_${id}_${{pl:'planos',tr:'tres-planos',va:'variacion',sc:'dispersion',bv:'bivariado'}[mode]}_${{'169':'16x9','45':'4x5','11':'1x1','916':'historia-9x16'}[f]}.png`.replace(/[^\w.-]+/g,'_');
   const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
   const dl=window.claude?.use?await window.claude.use('downloads'):null;
   if(dl){try{await dl.save({filename:name,data:blob});msg.textContent='Imagen guardada: '+name}catch(e){msg.textContent=e&&e.code==='declined'?'Descarga cancelada.':'No se pudo guardar aquí. Haga clic derecho sobre la vista previa y elija «Guardar imagen como…».'}}
